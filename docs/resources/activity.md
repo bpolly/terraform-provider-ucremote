@@ -44,16 +44,17 @@ resource "ucremote_activity" "watch_tv" {
 
 ### Optional
 
-- `description` (Map of String) Localised descriptions keyed by language code.
-- `icon` (String) Icon identifier, e.g. `uc:tv` or `custom:file.png`.
+- `description` (Map of String) Localised descriptions keyed by language code. Omit to clear.
+- `icon` (String) Icon identifier, e.g. `uc:tv` or `custom:file.png`. Omit to clear.
 - `off_sequence` (Attributes List) Steps run when the activity stops. Compared exactly, step by step; order matters. Defaults to an empty sequence. (see [below for nested schema](#nestedatt--off_sequence))
 - `on_sequence` (Attributes List) Steps run when the activity starts. Compared exactly, step by step; order matters. Defaults to an empty sequence. (see [below for nested schema](#nestedatt--on_sequence))
-- `prevent_sleep` (Boolean) Prevent the remote from sleeping while the activity is on.
-- `ready_check` (Boolean) Check that sequence entities are available before running on/off sequences.
+- `prevent_sleep` (Boolean) Prevent the remote from sleeping while the activity is on. Defaults to `false`.
+- `ready_check` (Boolean) Check that sequence entities are available before running on/off sequences. Defaults to `true` (the remote's default).
 - `touch_slider` (Attributes) Remote 3 touch slider. Omit to leave unchanged. (see [below for nested schema](#nestedatt--touch_slider))
 
 ### Read-Only
 
+- `firmware` (String) Remote firmware (`core <version>, api <version>`) when this resource was last planned for a change. If the remote updates its firmware between `terraform plan` and `terraform apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it. Empty after import until the next change.
 - `id` (String) Activity entity ID.
 
 <a id="nestedatt--off_sequence"></a>

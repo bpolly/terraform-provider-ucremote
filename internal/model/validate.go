@@ -137,7 +137,7 @@ func ValidateParams(c client.Command, md client.CommandMetadata, entity *client.
 			}
 			continue
 		}
-		valid := true
+		var valid bool
 		switch p.Type {
 		case "number":
 			f, ok := number(v)

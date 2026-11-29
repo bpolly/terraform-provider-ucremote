@@ -36,6 +36,7 @@ resource "ucremote_activity_button" "volume_up" {
 
 ### Read-Only
 
+- `firmware` (String) Remote firmware (`core <version>, api <version>`) when this resource was last planned for a change. If the remote updates its firmware between `terraform plan` and `terraform apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it. Empty after import until the next change.
 - `id` (String) `<activity_id>/<button>`.
 
 <a id="nestedatt--long_press"></a>

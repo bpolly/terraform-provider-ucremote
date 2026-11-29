@@ -26,6 +26,7 @@ type buttonResource struct{ data *providerData }
 
 type buttonModel struct {
 	ID         types.String `tfsdk:"id"`
+	Firmware   types.String `tfsdk:"firmware"`
 	ActivityID types.String `tfsdk:"activity_id"`
 	Button     types.String `tfsdk:"button"`
 	ShortPress types.Object `tfsdk:"short_press"`
@@ -40,6 +41,7 @@ func (r *buttonResource) Schema(_ context.Context, _ resource.SchemaRequest, res
 	resp.Schema = schema.Schema{
 		Description: "One physical button mapping of an activity. The resource owns both presses of the button: an omitted press is cleared. Destroying it unmaps the button.",
 		Attributes: map[string]schema.Attribute{
+			"firmware": firmwareAttribute(),
 			"id": schema.StringAttribute{
 				Computed: true, Description: "`<activity_id>/<button>`.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
@@ -77,12 +79,15 @@ func (r *buttonResource) ModifyPlan(ctx context.Context, req resource.ModifyPlan
 	if !planHasChanges(req) || r.data == nil || r.data.client == nil {
 		return
 	}
+	planFirmware(ctx, r.data, resp, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	var plan buttonModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() || plan.ActivityID.IsUnknown() {
 		return
 	}
-	recordFirmware(ctx, r.data, resp.Private, &resp.Diagnostics)
 	var cmds []plannedCommand
 	for _, p := range []struct {
 		name string
@@ -242,9 +247,6 @@ func (r *buttonResource) Update(ctx context.Context, req resource.UpdateRequest,
 	}
 	var plan buttonModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	if !checkFirmware(ctx, r.data, req.Private, &resp.Diagnostics) {
-		return
-	}
 	r.apply(ctx, &plan, true, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return

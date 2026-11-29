@@ -3,6 +3,7 @@ package provider
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"strconv"
 	"sync"
@@ -39,9 +40,8 @@ type providerModel struct {
 type providerData struct {
 	client *client.Client
 
-	indexOnce sync.Once
-	index     map[string]client.IncludedEntity
-	indexErr  error
+	indexMu sync.Mutex
+	index   map[string]client.IncludedEntity // nil until built successfully
 }
 
 func (p *ucProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
@@ -89,10 +89,20 @@ func (p *ucProvider) Configure(ctx context.Context, req provider.ConfigureReques
 		key = cfg.APIKey.ValueString()
 	}
 	readOnly := false
-	if v, err := strconv.ParseBool(os.Getenv("UC_READ_ONLY")); err == nil {
+	if env := os.Getenv("UC_READ_ONLY"); env != "" {
+		v, err := strconv.ParseBool(env)
+		if err != nil {
+			// Fail closed: a typo must never silently enable writes.
+			resp.Diagnostics.AddAttributeError(path.Root("read_only"), "Invalid UC_READ_ONLY",
+				fmt.Sprintf("UC_READ_ONLY=%q is not a boolean; use true or false.", env))
+			return
+		}
 		readOnly = v
 	}
-	if !cfg.ReadOnly.IsNull() && !cfg.ReadOnly.IsUnknown() {
+	switch {
+	case cfg.ReadOnly.IsUnknown():
+		readOnly = true // not known until apply: refuse writes rather than guess
+	case !cfg.ReadOnly.IsNull():
 		readOnly = cfg.ReadOnly.ValueBool()
 	}
 	if host == "" {
@@ -135,42 +145,44 @@ func (p *ucProvider) DataSources(_ context.Context) []func() datasource.DataSour
 // every activity and macro. /entities/{id} omits entity_commands; this is the
 // remote's own command metadata for entities already used elsewhere.
 func (d *providerData) includedIndex(ctx context.Context) (map[string]client.IncludedEntity, error) {
-	d.indexOnce.Do(func() {
-		d.index = map[string]client.IncludedEntity{}
-		acts, err := d.client.ListActivities(ctx)
+	d.indexMu.Lock()
+	defer d.indexMu.Unlock()
+	if d.index != nil {
+		return d.index, nil
+	}
+	// Built into a local map and cached only on success, so a transient
+	// failure is retried by the next caller.
+	index := map[string]client.IncludedEntity{}
+	acts, err := d.client.ListActivities(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for _, s := range acts {
+		a, err := d.client.GetActivity(ctx, s.EntityID)
 		if err != nil {
-			d.indexErr = err
-			return
+			return nil, err
 		}
-		for _, s := range acts {
-			a, err := d.client.GetActivity(ctx, s.EntityID)
-			if err != nil {
-				d.indexErr = err
-				return
-			}
-			d.addIncluded(a.Options.IncludedEntities)
-		}
-		macros, err := d.client.ListMacros(ctx)
+		addIncluded(index, a.Options.IncludedEntities)
+	}
+	macros, err := d.client.ListMacros(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for _, s := range macros {
+		m, err := d.client.GetMacro(ctx, s.EntityID)
 		if err != nil {
-			d.indexErr = err
-			return
+			return nil, err
 		}
-		for _, s := range macros {
-			m, err := d.client.GetMacro(ctx, s.EntityID)
-			if err != nil {
-				d.indexErr = err
-				return
-			}
-			d.addIncluded(m.Options.IncludedEntities)
-		}
-	})
-	return d.index, d.indexErr
+		addIncluded(index, m.Options.IncludedEntities)
+	}
+	d.index = index
+	return index, nil
 }
 
-func (d *providerData) addIncluded(list []client.IncludedEntity) {
+func addIncluded(index map[string]client.IncludedEntity, list []client.IncludedEntity) {
 	for _, e := range list {
-		if _, seen := d.index[e.EntityID]; !seen && e.EntityCommands != nil {
-			d.index[e.EntityID] = e
+		if _, seen := index[e.EntityID]; !seen && e.EntityCommands != nil {
+			index[e.EntityID] = e
 		}
 	}
 }

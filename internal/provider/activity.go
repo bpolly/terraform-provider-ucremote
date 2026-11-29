@@ -9,8 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -33,6 +32,7 @@ type activityResource struct{ data *providerData }
 
 type activityModel struct {
 	ID           types.String `tfsdk:"id"`
+	Firmware     types.String `tfsdk:"firmware"`
 	Name         types.Map    `tfsdk:"name"`
 	Icon         types.String `tfsdk:"icon"`
 	Description  types.Map    `tfsdk:"description"`
@@ -64,6 +64,7 @@ func (r *activityResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 	resp.Schema = schema.Schema{
 		Description: "An activity: its entity membership, options and on/off sequences. Button mappings and pages are managed by `ucremote_activity_button` and `ucremote_activity_page`. Fields this resource does not model (e.g. `error_policy`, `voice_assistant`) are preserved on update.",
 		Attributes: map[string]schema.Attribute{
+			"firmware": firmwareAttribute(),
 			"id": schema.StringAttribute{
 				Computed:      true,
 				Description:   "Activity entity ID.",
@@ -74,35 +75,24 @@ func (r *activityResource) Schema(_ context.Context, _ resource.SchemaRequest, r
 				Required:    true,
 				Description: "Localised names keyed by language code, e.g. `{ en = \"Watch TV\" }`.",
 			},
-			"icon": schema.StringAttribute{
-				Optional:      true,
-				Computed:      true,
-				Description:   "Icon identifier, e.g. `uc:tv` or `custom:file.png`.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
-			},
-			"description": schema.MapAttribute{
-				ElementType:   types.StringType,
-				Optional:      true,
-				Computed:      true,
-				Description:   "Localised descriptions keyed by language code.",
-				PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()},
-			},
+			"icon":        iconAttribute("Icon identifier, e.g. `uc:tv` or `custom:file.png`."),
+			"description": descriptionAttribute(),
 			"entity_ids": schema.SetAttribute{
 				ElementType: types.StringType,
 				Required:    true,
 				Description: "Member entities. A set: the remote canonicalises the order, so reordering never causes a diff. Every entity used by a sequence, button or page must be a member.",
 			},
 			"prevent_sleep": schema.BoolAttribute{
-				Optional:      true,
-				Computed:      true,
-				Description:   "Prevent the remote from sleeping while the activity is on.",
-				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(false),
+				Description: "Prevent the remote from sleeping while the activity is on. Defaults to `false`.",
 			},
 			"ready_check": schema.BoolAttribute{
-				Optional:      true,
-				Computed:      true,
-				Description:   "Check that sequence entities are available before running on/off sequences.",
-				PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
+				Optional:    true,
+				Computed:    true,
+				Default:     booldefault.StaticBool(true),
+				Description: "Check that sequence entities are available before running on/off sequences. Defaults to `true` (the remote's default).",
 			},
 			"touch_slider": schema.SingleNestedAttribute{
 				Optional:      true,
@@ -133,12 +123,12 @@ func (r *activityResource) ModifyPlan(ctx context.Context, req resource.ModifyPl
 	if !planHasChanges(req) || r.data == nil || r.data.client == nil {
 		return
 	}
-	var plan activityModel
-	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	planFirmware(ctx, r.data, resp, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	recordFirmware(ctx, r.data, resp.Private, &resp.Diagnostics)
+	var plan activityModel
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -198,10 +188,18 @@ func (r *activityResource) desired(ctx context.Context, plan activityModel) (map
 	name, d := mapStrings(ctx, plan.Name)
 	diags.Append(d...)
 	top["name"] = name
-	if !plan.Icon.IsNull() && !plan.Icon.IsUnknown() {
+	// Omitted icon/description are cleared: Core clears icon with "" and
+	// description with {} (null is ignored).
+	switch {
+	case plan.Icon.IsNull():
+		top["icon"] = ""
+	case !plan.Icon.IsUnknown():
 		top["icon"] = plan.Icon.ValueString()
 	}
-	if !plan.Description.IsNull() && !plan.Description.IsUnknown() {
+	switch {
+	case plan.Description.IsNull():
+		top["description"] = map[string]string{}
+	case !plan.Description.IsUnknown():
 		desc, d := mapStrings(ctx, plan.Description)
 		diags.Append(d...)
 		top["description"] = desc
@@ -259,10 +257,11 @@ func (r *activityResource) Create(ctx context.Context, req resource.CreateReques
 		return
 	}
 	createReq := map[string]any{"name": top["name"], "options": map[string]any{"entity_ids": opts["entity_ids"]}}
-	for _, k := range []string{"icon", "description"} {
-		if v, ok := top[k]; ok {
-			createReq[k] = v
-		}
+	if v, ok := top["icon"].(string); ok && v != "" {
+		createReq["icon"] = v
+	}
+	if v, ok := top["description"].(map[string]string); ok && len(v) > 0 {
+		createReq["description"] = v
 	}
 	created, err := r.data.client.CreateActivity(ctx, createReq)
 	if err != nil {
@@ -334,13 +333,12 @@ func activityToState(ctx context.Context, a *client.Activity, m *activityModel) 
 	var diags diag.Diagnostics
 	m.ID = types.StringValue(a.EntityID)
 	m.Name = langMap(a.Name)
-	m.Icon = strPtrValue(a.Icon)
-	// Core omits an empty description on some versions and returns {} on
-	// others; both mean "no description".
-	m.Description = langMap(nonNilLang(a.Description))
+	m.Icon = nonEmptyString(a.Icon)
+	m.Description = langMapOrNull(a.Description)
 	m.EntityIDs = stringSet(a.EntityIDs())
-	m.PreventSleep = boolPtrValue(a.Options.PreventSleep)
-	m.ReadyCheck = boolPtrValue(a.Options.ReadyCheck)
+	// Absent flags mean the remote's defaults, matching the schema defaults.
+	m.PreventSleep = types.BoolValue(a.Options.PreventSleep != nil && *a.Options.PreventSleep)
+	m.ReadyCheck = types.BoolValue(a.Options.ReadyCheck == nil || *a.Options.ReadyCheck)
 	if ts := a.Options.TouchSlider; ts != nil {
 		v := map[string]attr.Value{"enabled": types.BoolValue(ts.Enabled), "entity_id": types.StringNull(), "feature": types.StringNull()}
 		if ts.Target != nil {
@@ -375,9 +373,6 @@ func (r *activityResource) Update(ctx context.Context, req resource.UpdateReques
 	}
 	var plan activityModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	if !checkFirmware(ctx, r.data, req.Private, &resp.Diagnostics) {
-		return
-	}
 	top, opts, d := r.desired(ctx, plan)
 	resp.Diagnostics.Append(d...)
 	if resp.Diagnostics.HasError() {

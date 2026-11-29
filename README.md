@@ -4,7 +4,11 @@ Terraform provider for the [Unfolded Circle](https://www.unfoldedcircle.com/) Re
 
 It manages the parts of the remote that change most: **activities, macros, physical button mappings and activity pages**. Integrations, entities, docks and backups are out of scope; use the web configurator or a separate tool for those.
 
-> Unofficial; not affiliated with Unfolded Circle. Not yet published to the Terraform Registry. The layout (goreleaser, `terraform-registry-manifest.json`, `docs/`) is ready for that.
+> Unofficial; not affiliated with Unfolded Circle.
+
+[![Tests](https://github.com/bpolly/terraform-provider-ucremote/actions/workflows/test.yml/badge.svg)](https://github.com/bpolly/terraform-provider-ucremote/actions/workflows/test.yml)
+
+Requires Terraform 1.5 or later (for `import {}` and `check` blocks).
 
 ## Resources and data sources
 
@@ -26,7 +30,10 @@ All resources support `terraform import` and `import {}` blocks. See [`docs/`](d
 ```hcl
 terraform {
   required_providers {
-    ucremote = { source = "bpolly/ucremote" }
+    ucremote = {
+      source  = "bpolly/ucremote"
+      version = "~> 0.1"
+    }
   }
 }
 
@@ -36,7 +43,15 @@ provider "ucremote" {
 }
 ```
 
-Create an API key with the Core-API (`POST /api/auth/api_keys`) or your existing tooling, and pass it through `UC_API_KEY`.
+Create an API key using the web-configurator PIN shown on the remote, and pass it through `UC_API_KEY`:
+
+```sh
+curl -u web-configurator:PIN -X POST http://192.0.2.10/api/auth/api_keys \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"terraform","scopes":["admin"]}'
+```
+
+The remote's API is plain HTTP, so the key crosses your LAN unencrypted. See [SECURITY.md](SECURITY.md).
 
 ### Adopting an existing remote
 
@@ -68,13 +83,16 @@ These follow from how the remote's Core behaves:
 - **Buttons and pages serialise per activity.** They write the same activity document, so writes to one activity are serialised with a per-activity lock. Each resource only reads and writes its own button or page.
 - `ucremote_activity_button` owns both presses of its button: a press that is not configured is cleared on apply. Destroying the resource unmaps the button.
 - New pages are appended; page order is not managed.
-- **Errors.** An unreachable remote produces an error that names the likely cause: the remote is asleep, or on macOS the process running Terraform lacks Local Network permission. Write errors say that the outcome is unknown. Firmware is recorded at plan time. If the remote auto-updated before apply, the apply stops and asks for a new plan.
+- **Omitted means cleared.** Removing `icon`, `description` or a page `name` from configuration clears it on the remote; removing `prevent_sleep` or `ready_check` resets it to the remote's default (`false` / `true`). `touch_slider` is the exception: omit it to leave it unchanged.
+- Page items keep their `show_name` / `show_label` / `show_unit` display flags (set in the web configurator) across updates; these flags are not managed.
+- **Errors.** An unreachable remote produces an error that names the likely cause: the remote is asleep, or on macOS the process running Terraform lacks Local Network permission. If the connection fails during a write, the error says that the outcome is unknown; run `terraform plan` to see what the remote holds. **Firmware changes stop the apply.** Each changed resource records the remote's firmware in its `firmware` attribute at plan time. If the remote auto-updates between `plan` and `apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it.
 - Command `params` are a JSON string (use `jsonencode`). Numbers round-trip exactly, so `50` stays `50`. `params = {}` from the remote is treated as no params.
 
 ## Development
 
 ```sh
 make build vet test           # unit tests, no remote needed
+golangci-lint run ./...       # lint (CI pins the version)
 make sim-up                   # UC Core Simulator in Docker (unfoldedcircle/core-simulator)
 make testacc                  # acceptance tests against the simulator
 make docs                     # regenerate docs/ with tfplugindocs
@@ -94,6 +112,10 @@ provider_installation {
   direct {}
 }
 ```
+
+## Contributing
+
+Issues and pull requests are welcome. CI runs lint, unit tests, `govulncheck`, a `docs/` drift check and the acceptance suite against the simulator on Terraform 1.5 and latest. Record user-visible changes in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

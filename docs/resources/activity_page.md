@@ -38,10 +38,11 @@ resource "ucremote_activity_page" "lights" {
 - `grid_height` (Number) Grid rows (Remote 3 default 6).
 - `grid_width` (Number) Grid columns (Remote 3 default 4).
 - `items` (Attributes List) Grid items, in the order the remote stores them. (see [below for nested schema](#nestedatt--items))
-- `name` (String) Page name.
+- `name` (String) Page name. Omit to clear.
 
 ### Read-Only
 
+- `firmware` (String) Remote firmware (`core <version>, api <version>`) when this resource was last planned for a change. If the remote updates its firmware between `terraform plan` and `terraform apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it. Empty after import until the next change.
 - `id` (String) `<activity_id>/<page_id>`.
 - `page_id` (String) Page ID assigned by the remote (`main` for the default page).
 

@@ -7,7 +7,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -28,6 +27,7 @@ type macroResource struct{ data *providerData }
 
 type macroModel struct {
 	ID          types.String `tfsdk:"id"`
+	Firmware    types.String `tfsdk:"firmware"`
 	Name        types.Map    `tfsdk:"name"`
 	Icon        types.String `tfsdk:"icon"`
 	Description types.Map    `tfsdk:"description"`
@@ -43,20 +43,15 @@ func (r *macroResource) Schema(_ context.Context, _ resource.SchemaRequest, resp
 	resp.Schema = schema.Schema{
 		Description: "A macro: a named command sequence that activities, buttons and pages can run with `macro.run`.",
 		Attributes: map[string]schema.Attribute{
+			"firmware": firmwareAttribute(),
 			"id": schema.StringAttribute{
 				Computed:      true,
 				Description:   "Macro entity ID.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
-			"name": schema.MapAttribute{ElementType: types.StringType, Required: true, Description: "Localised names keyed by language code."},
-			"icon": schema.StringAttribute{
-				Optional: true, Computed: true, Description: "Icon identifier.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
-			},
-			"description": schema.MapAttribute{
-				ElementType: types.StringType, Optional: true, Computed: true, Description: "Localised descriptions.",
-				PlanModifiers: []planmodifier.Map{mapplanmodifier.UseStateForUnknown()},
-			},
+			"name":        schema.MapAttribute{ElementType: types.StringType, Required: true, Description: "Localised names keyed by language code."},
+			"icon":        iconAttribute("Icon identifier."),
+			"description": descriptionAttribute(),
 			"entity_ids": schema.SetAttribute{
 				ElementType: types.StringType, Required: true,
 				Description: "Member entities (a set; order is canonicalised by the remote). Every entity used in the sequence must be a member.",
@@ -78,12 +73,15 @@ func (r *macroResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanR
 	if !planHasChanges(req) || r.data == nil || r.data.client == nil {
 		return
 	}
+	planFirmware(ctx, r.data, resp, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	var plan macroModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	recordFirmware(ctx, r.data, resp.Private, &resp.Diagnostics)
 	vc := validationContext{Kind: "macro", MembersAuthoritative: true}
 	if !plan.EntityIDs.IsUnknown() && !setHasUnknown(plan.EntityIDs) {
 		ids, d := setStrings(ctx, plan.EntityIDs)
@@ -117,10 +115,18 @@ func (r *macroResource) desired(ctx context.Context, plan macroModel) (map[strin
 	name, d := mapStrings(ctx, plan.Name)
 	diags.Append(d...)
 	top["name"] = name
-	if !plan.Icon.IsNull() && !plan.Icon.IsUnknown() {
+	// Omitted icon/description are cleared: Core clears icon with "" and
+	// description with {} (null is ignored).
+	switch {
+	case plan.Icon.IsNull():
+		top["icon"] = ""
+	case !plan.Icon.IsUnknown():
 		top["icon"] = plan.Icon.ValueString()
 	}
-	if !plan.Description.IsNull() && !plan.Description.IsUnknown() {
+	switch {
+	case plan.Description.IsNull():
+		top["description"] = map[string]string{}
+	case !plan.Description.IsUnknown():
 		desc, d := mapStrings(ctx, plan.Description)
 		diags.Append(d...)
 		top["description"] = desc
@@ -159,10 +165,11 @@ func (r *macroResource) Create(ctx context.Context, req resource.CreateRequest, 
 		return
 	}
 	createReq := map[string]any{"name": top["name"], "options": map[string]any{"entity_ids": opts["entity_ids"]}}
-	for _, k := range []string{"icon", "description"} {
-		if v, ok := top[k]; ok {
-			createReq[k] = v
-		}
+	if v, ok := top["icon"].(string); ok && v != "" {
+		createReq["icon"] = v
+	}
+	if v, ok := top["description"].(map[string]string); ok && len(v) > 0 {
+		createReq["description"] = v
 	}
 	created, err := r.data.client.CreateMacro(ctx, createReq)
 	if err != nil {
@@ -193,10 +200,8 @@ func macroToState(ctx context.Context, m *client.Macro, out *macroModel) diag.Di
 	var diags diag.Diagnostics
 	out.ID = types.StringValue(m.EntityID)
 	out.Name = langMap(m.Name)
-	out.Icon = strPtrValue(m.Icon)
-	// Core omits an empty description on some versions and returns {} on
-	// others; both mean "no description".
-	out.Description = langMap(nonNilLang(m.Description))
+	out.Icon = nonEmptyString(m.Icon)
+	out.Description = langMapOrNull(m.Description)
 	out.EntityIDs = stringSet(m.EntityIDs())
 	prior, d := stepsFromList(ctx, out.Sequence)
 	diags.Append(d...)
@@ -235,9 +240,6 @@ func (r *macroResource) Update(ctx context.Context, req resource.UpdateRequest, 
 	}
 	var plan macroModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	if !checkFirmware(ctx, r.data, req.Private, &resp.Diagnostics) {
-		return
-	}
 	top, opts, d := r.desired(ctx, plan)
 	resp.Diagnostics.Append(d...)
 	if resp.Diagnostics.HasError() {
