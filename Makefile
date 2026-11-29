@@ -22,7 +22,7 @@ sim-up:
 	@for i in $$(seq 1 60); do curl -sf $(SIM_HOST)/api/pub/version >/dev/null && exit 0; sleep 2; done; echo "simulator did not start"; exit 1
 
 sim-down:
-	docker compose -f sim/compose.yaml down
+	docker compose -f sim/compose.yaml down -v
 
 # Regenerate the Core-API client from api/core-api.json. oapi-codegen cannot
 # format the spec's regex "format" values, so they are moved to "pattern"
