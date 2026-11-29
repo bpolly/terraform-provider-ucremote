@@ -1,7 +1,7 @@
 SIM_HOST ?= http://localhost:18080
 BIN_DIR  ?= $(HOME)/.terraform.d/ucremote-dev
 
-.PHONY: build vet test testacc sim-up sim-down generate docs install-local
+.PHONY: build vet test testacc sim-up sim-down update-spec generate docs install-local
 
 build:
 	go build ./...
