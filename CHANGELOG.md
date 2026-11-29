@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [Unreleased]
+
+## [0.1.0] - 2026-11-29
 
 First public release.
 
@@ -31,3 +33,6 @@ First public release.
 - A transient failure while loading command metadata is no longer cached for the rest of the run.
 - A firmware update between `plan` and `apply` now reliably stops the apply. The remote's firmware is recorded in a new computed `firmware` attribute; the previous check compared against a value Terraform re-planned moments before the write.
 - Removing `icon` or `description` (activities, macros) or `name` (pages) from configuration now clears it on the remote instead of keeping the old value. Removing `prevent_sleep` / `ready_check` resets them to `false` / `true`. Empty values (`icon = ""`, `description = {}`) are rejected; omit the attribute instead.
+
+[Unreleased]: https://github.com/bpolly/terraform-provider-ucremote/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/bpolly/terraform-provider-ucremote/releases/tag/v0.1.0
