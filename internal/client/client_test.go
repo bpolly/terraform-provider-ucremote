@@ -107,23 +107,6 @@ func TestUnreachable(t *testing.T) {
 	}
 }
 
-func TestFirmwareCheck(t *testing.T) {
-	core := "1.0.0"
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		_, _ = fmt.Fprintf(w, `{"model":"UCR3","api":"0.57.2","core":%q}`, core)
-	}))
-	defer srv.Close()
-	c, _ := New(Config{Host: srv.URL, APIKey: "k"})
-	ctx := context.Background()
-	if err := c.CheckFirmware(ctx, "0.57.2", "1.0.0"); err != nil {
-		t.Fatal(err)
-	}
-	core = "1.1.0"
-	if err := c.CheckFirmware(ctx, "0.57.2", "1.0.0"); err == nil || !strings.Contains(err.Error(), "firmware changed") {
-		t.Fatalf("firmware change not detected: %v", err)
-	}
-}
-
 func TestPagination(t *testing.T) {
 	const total = 230
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -83,9 +83,9 @@ These follow from how the remote's Core behaves:
 - **Buttons and pages serialise per activity.** They write the same activity document, so writes to one activity are serialised with a per-activity lock. Each resource only reads and writes its own button or page.
 - `ucremote_activity_button` owns both presses of its button: a press that is not configured is cleared on apply. Destroying the resource unmaps the button.
 - New pages are appended; page order is not managed.
-- Removing an optional attribute such as `icon`, `description` or a page `name` from configuration leaves the remote's current value in place; set it explicitly to change it.
+- **Omitted means cleared.** Removing `icon`, `description` or a page `name` from configuration clears it on the remote; removing `prevent_sleep` or `ready_check` resets it to the remote's default (`false` / `true`). `touch_slider` is the exception: omit it to leave it unchanged.
 - Page items keep their `show_name` / `show_label` / `show_unit` display flags (set in the web configurator) across updates; these flags are not managed.
-- **Errors.** An unreachable remote produces an error that names the likely cause: the remote is asleep, or on macOS the process running Terraform lacks Local Network permission. If the connection fails during a write, the error says that the outcome is unknown; run `terraform plan` to see what the remote holds. Plans are not tied to a firmware version: if the remote auto-updates between `plan` and `apply`, re-run `plan` before applying.
+- **Errors.** An unreachable remote produces an error that names the likely cause: the remote is asleep, or on macOS the process running Terraform lacks Local Network permission. If the connection fails during a write, the error says that the outcome is unknown; run `terraform plan` to see what the remote holds. **Firmware changes stop the apply.** Each changed resource records the remote's firmware in its `firmware` attribute at plan time. If the remote auto-updates between `plan` and `apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it.
 - Command `params` are a JSON string (use `jsonencode`). Numbers round-trip exactly, so `50` stays `50`. `params = {}` from the remote is treated as no params.
 
 ## Development

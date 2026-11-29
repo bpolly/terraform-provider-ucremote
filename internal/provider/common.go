@@ -7,6 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/objectvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -270,13 +271,6 @@ func strPtrValue(s *string) types.String {
 	return types.StringValue(*s)
 }
 
-func boolPtrValue(b *bool) types.Bool {
-	if b == nil {
-		return types.BoolNull()
-	}
-	return types.BoolValue(*b)
-}
-
 // ---- configure helpers ----
 
 func configureData(raw any, diags *diag.Diagnostics) *providerData {
@@ -311,48 +305,28 @@ func splitID(id, what string) (string, string, error) {
 
 // ---- firmware guard via private state ----
 
-const fwKey = "firmware"
-
-type privateGetter interface {
-	GetKey(ctx context.Context, key string) ([]byte, diag.Diagnostics)
-}
-
-type privateSetter interface {
-	SetKey(ctx context.Context, key string, value []byte) diag.Diagnostics
-}
-
-// recordFirmware stores the remote's API/core version in planned private
-// state so apply can detect a firmware update between plan and apply.
-func recordFirmware(ctx context.Context, d *providerData, p privateSetter, diags *diag.Diagnostics) {
-	if d == nil || d.client == nil || p == nil {
-		return
+// firmwareAttribute is the remote's firmware as of the last plan that changed
+// this resource. Terraform plans every resource again during apply; if the
+// remote updated itself in between, the value differs from the saved plan and
+// Terraform refuses to apply ("Provider produced inconsistent final plan").
+func firmwareAttribute() schema.StringAttribute {
+	return schema.StringAttribute{
+		Computed: true,
+		Description: "Remote firmware (`core <version>, api <version>`) when this resource was last planned for a change. " +
+			"If the remote updates its firmware between `terraform plan` and `terraform apply`, Terraform stops with " +
+			"\"Provider produced inconsistent final plan\" for `firmware`; run `terraform plan` again and review it. " +
+			"Empty after import until the next change.",
 	}
+}
+
+// planFirmware sets the planned firmware attribute for a create or update.
+func planFirmware(ctx context.Context, d *providerData, resp *resource.ModifyPlanResponse, diags *diag.Diagnostics) {
 	v, err := d.client.Version(ctx)
 	if err != nil {
 		diags.AddError("Cannot reach remote", err.Error())
 		return
 	}
-	diags.Append(p.SetKey(ctx, fwKey, []byte(fmt.Sprintf(`{"api":%q,"core":%q}`, v.API, v.Core)))...)
-}
-
-func checkFirmware(ctx context.Context, d *providerData, p privateGetter, diags *diag.Diagnostics) bool {
-	if p == nil {
-		return true
-	}
-	raw, dd := p.GetKey(ctx, fwKey)
-	diags.Append(dd...)
-	if len(raw) == 0 {
-		return true
-	}
-	var v client.Version
-	if err := client.Decode(raw, &v); err != nil {
-		return true
-	}
-	if err := d.client.CheckFirmware(ctx, v.API, v.Core); err != nil {
-		diags.AddError("Remote firmware changed", err.Error())
-		return false
-	}
-	return true
+	diags.Append(resp.Plan.SetAttribute(ctx, path.Root("firmware"), fmt.Sprintf("core %s, api %s", v.Core, v.API))...)
 }
 
 // planHasChanges reports whether a ModifyPlan request is a create/update.
@@ -371,11 +345,41 @@ func setHasUnknown(s types.Set) bool {
 	return false
 }
 
-func nonNilLang(m map[string]string) map[string]string {
-	if m == nil {
-		return map[string]string{}
+// langMapOrNull maps an absent or empty localised map to null. Core omits an
+// empty description on some versions and returns {} on others.
+func langMapOrNull(m map[string]string) types.Map {
+	if len(m) == 0 {
+		return types.MapNull(types.StringType)
 	}
-	return m
+	return langMap(m)
+}
+
+// nonEmptyString maps an absent or empty string to null.
+func nonEmptyString(s *string) types.String {
+	if s == nil || *s == "" {
+		return types.StringNull()
+	}
+	return types.StringValue(*s)
+}
+
+// iconAttribute is an optional icon. Omitting it clears the icon.
+func iconAttribute(desc string) schema.StringAttribute {
+	return schema.StringAttribute{
+		Optional:    true,
+		Description: desc + " Omit to clear.",
+		Validators:  []validator.String{stringvalidator.LengthAtLeast(1)},
+	}
+}
+
+// descriptionAttribute is an optional localised description. Omitting it
+// clears the description.
+func descriptionAttribute() schema.MapAttribute {
+	return schema.MapAttribute{
+		ElementType: types.StringType,
+		Optional:    true,
+		Description: "Localised descriptions keyed by language code. Omit to clear.",
+		Validators:  []validator.Map{mapvalidator.SizeAtLeast(1)},
+	}
 }
 
 // jsonObject rejects params that are valid JSON but not an object (for

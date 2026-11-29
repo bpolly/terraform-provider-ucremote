@@ -29,3 +29,5 @@ First public release.
 - Setting only one of `grid_width` / `grid_height` is rejected at plan time.
 - `ucremote-export` no longer produces duplicate or invalid resource names (for example "TV", "TV", "TV 2", macros starting with a digit, or page names that collide across activities), and checks for existing files before writing any.
 - A transient failure while loading command metadata is no longer cached for the rest of the run.
+- A firmware update between `plan` and `apply` now reliably stops the apply. The remote's firmware is recorded in a new computed `firmware` attribute; the previous check compared against a value Terraform re-planned moments before the write.
+- Removing `icon` or `description` (activities, macros) or `name` (pages) from configuration now clears it on the remote instead of keeping the old value. Removing `prevent_sleep` / `ready_check` resets them to `false` / `true`. Empty values (`icon = ""`, `description = {}`) are rejected; omit the attribute instead.

@@ -257,24 +257,6 @@ func (c *Client) Version(ctx context.Context) (*Version, error) {
 	return c.version, nil
 }
 
-// CheckFirmware returns an error when the remote's API/core version differs
-// from the one recorded at plan time. Core can change silently (auto-update),
-// and a change mid-run can invalidate validated plans.
-func (c *Client) CheckFirmware(ctx context.Context, expectAPI, expectCore string) error {
-	c.versionMu.Lock()
-	c.version = nil
-	c.versionMu.Unlock()
-	v, err := c.Version(ctx)
-	if err != nil {
-		return err
-	}
-	if (expectAPI != "" && v.API != expectAPI) || (expectCore != "" && v.Core != expectCore) {
-		return fmt.Errorf("remote firmware changed (api %s -> %s, core %s -> %s); run terraform plan again and review it before applying",
-			expectAPI, v.API, expectCore, v.Core)
-	}
-	return nil
-}
-
 // ---- activities ----
 
 // ListActivities lists activity summaries.

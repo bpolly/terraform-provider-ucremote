@@ -36,6 +36,7 @@ type pageResource struct{ data *providerData }
 
 type pageModel struct {
 	ID         types.String `tfsdk:"id"`
+	Firmware   types.String `tfsdk:"firmware"`
 	ActivityID types.String `tfsdk:"activity_id"`
 	PageID     types.String `tfsdk:"page_id"`
 	Name       types.String `tfsdk:"name"`
@@ -87,6 +88,7 @@ func (r *pageResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 	resp.Schema = schema.Schema{
 		Description: "One user interface page of an activity, with its grid items. Page order on the remote is not managed (new pages are appended).",
 		Attributes: map[string]schema.Attribute{
+			"firmware": firmwareAttribute(),
 			"id": schema.StringAttribute{
 				Computed: true, Description: "`<activity_id>/<page_id>`.",
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
@@ -100,8 +102,8 @@ func (r *pageResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
 			},
 			"name": schema.StringAttribute{
-				Optional: true, Computed: true, Description: "Page name.",
-				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+				Optional: true, Description: "Page name. Omit to clear.",
+				Validators: []validator.String{stringvalidator.LengthAtLeast(1)},
 			},
 			"grid_width": schema.Int64Attribute{
 				Optional: true, Computed: true, Description: "Grid columns (Remote 3 default 4).",
@@ -162,12 +164,15 @@ func (r *pageResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRe
 	if !planHasChanges(req) || r.data == nil || r.data.client == nil {
 		return
 	}
+	planFirmware(ctx, r.data, resp, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	var plan pageModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() || plan.ActivityID.IsUnknown() || plan.Items.IsUnknown() {
 		return
 	}
-	recordFirmware(ctx, r.data, resp.Private, &resp.Diagnostics)
 	var items []itemModel
 	resp.Diagnostics.Append(plan.Items.ElementsAs(ctx, &items, false)...)
 	var cmds []plannedCommand
@@ -271,7 +276,10 @@ func (r *pageResource) body(ctx context.Context, plan pageModel) (map[string]any
 		diags.AddError("Invalid items", err.Error())
 	}
 	body := map[string]any{"items": api}
-	if !plan.Name.IsNull() && !plan.Name.IsUnknown() {
+	switch {
+	case plan.Name.IsNull():
+		body["name"] = "" // Core clears the name with "" (null is ignored)
+	case !plan.Name.IsUnknown():
 		body["name"] = plan.Name.ValueString()
 	}
 	if !plan.GridWidth.IsUnknown() && !plan.GridHeight.IsUnknown() && !plan.GridWidth.IsNull() && !plan.GridHeight.IsNull() {
@@ -301,7 +309,7 @@ func (r *pageResource) read(ctx context.Context, m *pageModel, diags *diag.Diagn
 	}
 	m.ID = types.StringValue(m.ActivityID.ValueString() + "/" + p.PageID)
 	m.PageID = types.StringValue(p.PageID)
-	m.Name = strPtrValue(p.Name)
+	m.Name = nonEmptyString(p.Name)
 	m.GridWidth = types.Int64Value(p.Grid.Width)
 	m.GridHeight = types.Int64Value(p.Grid.Height)
 	l, err := itemsToList(p.Items, prior)
@@ -327,6 +335,9 @@ func (r *pageResource) Create(ctx context.Context, req resource.CreateRequest, r
 	act := plan.ActivityID.ValueString()
 	unlock := r.data.client.Lock(act)
 	defer unlock()
+	if body["name"] == "" {
+		delete(body, "name")
+	}
 	if _, ok := body["grid"]; !ok {
 		body["grid"] = client.GridSize{Width: 4, Height: 6}
 	}
@@ -371,9 +382,6 @@ func (r *pageResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	}
 	var plan pageModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
-	if !checkFirmware(ctx, r.data, req.Private, &resp.Diagnostics) {
-		return
-	}
 	body, d := r.body(ctx, plan)
 	resp.Diagnostics.Append(d...)
 	if resp.Diagnostics.HasError() {

@@ -199,7 +199,7 @@ func Generate(snap *Snapshot) (Files, error) {
 				name := g.pageNames.Name(n + " " + label)
 				fmt.Fprintf(&pages, "resource \"ucremote_activity_page\" %q {\n", name)
 				fmt.Fprintf(&pages, "  activity_id = %s.id\n", ref)
-				if p.Name != nil {
+				if p.Name != nil && *p.Name != "" {
 					fmt.Fprintf(&pages, "  name = %s\n", Quote(*p.Name))
 				}
 				fmt.Fprintf(&pages, "  grid_width = %d\n  grid_height = %d\n", p.Grid.Width, p.Grid.Height)
@@ -271,10 +271,10 @@ func sanitizeComment(s string) string {
 
 func writeTop(b *strings.Builder, name map[string]string, icon *string, desc map[string]string) {
 	fmt.Fprintf(b, "  name = %s\n", Render(name))
-	if icon != nil {
+	if icon != nil && *icon != "" {
 		fmt.Fprintf(b, "  icon = %s\n", Quote(*icon))
 	}
-	if desc != nil {
+	if len(desc) > 0 {
 		fmt.Fprintf(b, "  description = %s\n", Render(desc))
 	}
 }
