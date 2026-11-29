@@ -69,7 +69,7 @@ func simRequest(method, path, user, pass, key string, body any, out any) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode > 299 {
 		return fmt.Errorf("%s %s: HTTP %d", method, path, resp.StatusCode)
 	}

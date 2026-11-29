@@ -31,7 +31,7 @@ func TestReadOnlyGuardBlocksWrites(t *testing.T) {
 			writes.Add(1)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		fmt.Fprint(w, `{"entity_id":"a","name":{"en":"A"},"options":{}}`)
+		_, _ = fmt.Fprint(w, `{"entity_id":"a","name":{"en":"A"},"options":{}}`)
 	}))
 	defer srv.Close()
 	c, err := New(Config{Host: srv.URL, APIKey: "k", ReadOnly: true})
@@ -63,7 +63,7 @@ func TestAuthAndErrors(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer secret" {
 			w.WriteHeader(401)
-			fmt.Fprint(w, `{"code":"UNAUTHORIZED","message":"bad key"}`)
+			_, _ = fmt.Fprint(w, `{"code":"UNAUTHORIZED","message":"bad key"}`)
 			return
 		}
 		if strings.HasSuffix(r.URL.Path, "/missing") {
@@ -71,7 +71,7 @@ func TestAuthAndErrors(t *testing.T) {
 			return
 		}
 		w.WriteHeader(400)
-		fmt.Fprint(w, `{"code":"BAD_REQUEST","message":"Missing remote.send parameter: repeat"}`)
+		_, _ = fmt.Fprint(w, `{"code":"BAD_REQUEST","message":"Missing remote.send parameter: repeat"}`)
 	}))
 	defer srv.Close()
 	ctx := context.Background()
@@ -110,7 +110,7 @@ func TestUnreachable(t *testing.T) {
 func TestFirmwareCheck(t *testing.T) {
 	core := "1.0.0"
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintf(w, `{"model":"UCR3","api":"0.57.2","core":%q}`, core)
+		_, _ = fmt.Fprintf(w, `{"model":"UCR3","api":"0.57.2","core":%q}`, core)
 	}))
 	defer srv.Close()
 	c, _ := New(Config{Host: srv.URL, APIKey: "k"})
@@ -128,14 +128,14 @@ func TestPagination(t *testing.T) {
 	const total = 230
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var page, limit int
-		fmt.Sscan(r.URL.Query().Get("page"), &page)
-		fmt.Sscan(r.URL.Query().Get("limit"), &limit)
+		_, _ = fmt.Sscan(r.URL.Query().Get("page"), &page)
+		_, _ = fmt.Sscan(r.URL.Query().Get("limit"), &limit)
 		w.Header().Set("Pagination-Count", fmt.Sprint(total))
 		var items []string
 		for i := (page - 1) * limit; i < page*limit && i < total; i++ {
 			items = append(items, fmt.Sprintf(`{"entity_id":"e%d","entity_type":"light","integration_id":"i","name":{}}`, i))
 		}
-		fmt.Fprintf(w, "[%s]", strings.Join(items, ","))
+		_, _ = fmt.Fprintf(w, "[%s]", strings.Join(items, ","))
 	}))
 	defer srv.Close()
 	c, _ := New(Config{Host: srv.URL, APIKey: "k"})
