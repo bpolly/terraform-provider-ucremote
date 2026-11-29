@@ -44,12 +44,13 @@ resource "ucremote_macro" "fix_inputs" {
 
 ### Optional
 
-- `description` (Map of String) Localised descriptions.
-- `icon` (String) Icon identifier.
+- `description` (Map of String) Localised descriptions keyed by language code. Omit to clear.
+- `icon` (String) Icon identifier. Omit to clear.
 - `sequence` (Attributes List) Steps run by the macro. Compared exactly, step by step; order matters. Defaults to an empty sequence. (see [below for nested schema](#nestedatt--sequence))
 
 ### Read-Only
 
+- `firmware` (String) Remote firmware (`core <version>, api <version>`) when this resource was last planned for a change. If the remote updates its firmware between `terraform plan` and `terraform apply`, Terraform stops with "Provider produced inconsistent final plan" for `firmware`; run `terraform plan` again and review it. Empty after import until the next change.
 - `id` (String) Macro entity ID.
 
 <a id="nestedatt--sequence"></a>

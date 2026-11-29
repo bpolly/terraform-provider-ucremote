@@ -14,7 +14,7 @@ import (
 func TestSlugAndNamer(t *testing.T) {
 	cases := map[string]string{"Watch Apple TV": "watch_apple_tv", "  Fix: PS5!! ": "fix_ps5", "4K Movie": "n_4k_movie", "": "x", "Ünïcode": "n_code"}
 	for in, want := range cases {
-		if got := Slug(in); got != want && !(in == "Ünïcode") {
+		if got := Slug(in); got != want {
 			t.Errorf("Slug(%q) = %q, want %q", in, got, want)
 		}
 	}
@@ -123,5 +123,62 @@ func TestRenderNumbersExactly(t *testing.T) {
 	}
 	if got := Render(map[string]any{"has space": "v", "for": 1}); got != `{ "for" = 1, "has space" = "v" }` {
 		t.Fatalf("keys: %s", got)
+	}
+}
+
+func TestNamerNeverRepeats(t *testing.T) {
+	n := Namer{}
+	seen := map[string]bool{}
+	for _, s := range []string{"TV", "TV", "TV 2", "tv_2", "TV"} {
+		got := n.Name(s)
+		if seen[got] {
+			t.Fatalf("Name(%q) = %q, already handed out", s, got)
+		}
+		seen[got] = true
+	}
+}
+
+// Hostile or awkward names from the remote must still produce unique,
+// parseable configuration.
+func TestGenerateAwkwardNames(t *testing.T) {
+	var s Snapshot
+	must := func(src string, v any) {
+		if err := client.Decode([]byte(src), v); err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(`[{"entity_id":"a1","name":{"en":"TV"},"options":{
+	    "button_mapping":[{"button":"X\n}\nresource \"null_resource\" \"pwn\" {\n","short_press":{"entity_id":"e","cmd_id":"c"}}],
+	    "user_interface":{"pages":[{"page_id":"p1","name":"Main Remote","grid":{"width":4,"height":6}}]}}},
+	  {"entity_id":"a2","name":{"en":"TV Main"},"options":{
+	    "user_interface":{"pages":[{"page_id":"p2","name":"Remote","grid":{"width":4,"height":6}}]}}}]`, &s.Activities)
+	must(`[{"entity_id":"m1","name":{"en":"4K Movie"},"options":{}},{"entity_id":"m2","name":{"en":"TV"},"options":{}},
+	  {"entity_id":"m3","name":{"en":"TV"},"options":{}},{"entity_id":"m4","name":{"en":"TV 2"},"options":{}}]`, &s.Macros)
+	files, err := Generate(&s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, src := range files {
+		parse(t, name, src)
+	}
+	for name, src := range files {
+		if strings.Contains(string(src), `resource "null_resource"`) {
+			t.Fatalf("button name injected a block into %s:\n%s", name, src)
+		}
+	}
+	imports := string(files["gen_imports.tf"])
+	tos := map[string]bool{}
+	for _, line := range strings.Split(imports, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "to ") {
+			continue
+		}
+		if tos[line] {
+			t.Errorf("duplicate import target %q:\n%s", line, imports)
+		}
+		tos[line] = true
+	}
+	if !strings.Contains(imports, "ucremote_macro.n_4k_movie") {
+		t.Errorf("digit-leading macro not guarded:\n%s", imports)
 	}
 }

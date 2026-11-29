@@ -6,6 +6,9 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/hashicorp/hcl/v2"
+	"github.com/hashicorp/hcl/v2/hclsyntax"
+
 	"github.com/bpolly/terraform-provider-ucremote/internal/client"
 )
 
@@ -59,8 +62,21 @@ func Load(ctx context.Context, src Source) (*Snapshot, error) {
 	if s.Entities, err = src.ListEntities(ctx, "", ""); err != nil {
 		return nil, err
 	}
-	sort.Slice(s.Activities, func(i, j int) bool { return displayName(s.Activities[i].Name) < displayName(s.Activities[j].Name) })
-	sort.Slice(s.Macros, func(i, j int) bool { return displayName(s.Macros[i].Name) < displayName(s.Macros[j].Name) })
+	// Sort by display name, then ID, so generated names are stable across runs.
+	sort.Slice(s.Activities, func(i, j int) bool {
+		a, b := s.Activities[i], s.Activities[j]
+		if na, nb := displayName(a.Name), displayName(b.Name); na != nb {
+			return na < nb
+		}
+		return a.EntityID < b.EntityID
+	})
+	sort.Slice(s.Macros, func(i, j int) bool {
+		a, b := s.Macros[i], s.Macros[j]
+		if na, nb := displayName(a.Name), displayName(b.Name); na != nb {
+			return na < nb
+		}
+		return a.EntityID < b.EntityID
+	})
 	return s, nil
 }
 
@@ -68,15 +84,15 @@ func Load(ctx context.Context, src Source) (*Snapshot, error) {
 type Files map[string][]byte
 
 type generator struct {
-	snap       *Snapshot
-	entityRefs map[string]Expr // entity id -> expression
-	macroRefs  map[string]Expr // macro id -> resource reference
-	locals     map[string]string
-	localNames map[string]string // entity id -> local key
-	names      Namer
-	localNamer Namer
-	entities   map[string]client.Entity
-	included   map[string]client.IncludedEntity
+	snap                                         *Snapshot
+	entityRefs                                   map[string]Expr // entity id -> expression
+	macroRefs                                    map[string]Expr // macro id -> resource reference
+	locals                                       map[string]string
+	localNames                                   map[string]string // entity id -> local key
+	macroNames, actNames, buttonNames, pageNames Namer
+	localNamer                                   Namer
+	entities                                     map[string]client.Entity
+	included                                     map[string]client.IncludedEntity
 }
 
 // Generate renders the snapshot as Terraform configuration plus import
@@ -86,7 +102,7 @@ func Generate(snap *Snapshot) (Files, error) {
 	g := &generator{
 		snap: snap, entityRefs: map[string]Expr{}, macroRefs: map[string]Expr{},
 		locals: map[string]string{}, localNames: map[string]string{},
-		names: Namer{}, localNamer: Namer{},
+		macroNames: Namer{}, actNames: Namer{}, buttonNames: Namer{}, pageNames: Namer{}, localNamer: Namer{},
 		entities: map[string]client.Entity{}, included: map[string]client.IncludedEntity{},
 	}
 	for _, e := range snap.Entities {
@@ -104,8 +120,7 @@ func Generate(snap *Snapshot) (Files, error) {
 	}
 	macroNames := map[string]string{}
 	for _, m := range snap.Macros {
-		n := g.names.Name("macro " + displayName(m.Name))
-		n = strings.TrimPrefix(n, "macro_")
+		n := g.macroNames.Name(displayName(m.Name))
 		macroNames[m.EntityID] = n
 		g.macroRefs[m.EntityID] = Expr("ucremote_macro." + n + ".id")
 	}
@@ -124,7 +139,7 @@ func Generate(snap *Snapshot) (Files, error) {
 	}
 
 	for _, a := range snap.Activities {
-		n := g.names.Name(displayName(a.Name))
+		n := g.actNames.Name(displayName(a.Name))
 		ref := "ucremote_activity." + n
 		fmt.Fprintf(&acts, "resource \"ucremote_activity\" %q {\n", n)
 		writeTop(&acts, a.Name, a.Icon, a.Description)
@@ -158,7 +173,7 @@ func Generate(snap *Snapshot) (Files, error) {
 			if b.ShortPress == nil && b.LongPress == nil {
 				continue
 			}
-			bn := n + "_" + strings.ToLower(b.Button)
+			bn := g.buttonNames.Name(n + " " + b.Button)
 			fmt.Fprintf(&buttons, "resource \"ucremote_activity_button\" %q {\n", bn)
 			fmt.Fprintf(&buttons, "  activity_id = %s.id\n", ref)
 			fmt.Fprintf(&buttons, "  button = %s\n", Quote(b.Button))
@@ -173,7 +188,6 @@ func Generate(snap *Snapshot) (Files, error) {
 		}
 
 		if a.Options.UserInterface != nil {
-			pn := Namer{}
 			for _, p := range a.Options.UserInterface.Pages {
 				label := p.PageID
 				if p.Name != nil && *p.Name != "" {
@@ -182,10 +196,10 @@ func Generate(snap *Snapshot) (Files, error) {
 				if p.PageID == "main" {
 					label = "main"
 				}
-				name := n + "_" + pn.Name(label)
+				name := g.pageNames.Name(n + " " + label)
 				fmt.Fprintf(&pages, "resource \"ucremote_activity_page\" %q {\n", name)
 				fmt.Fprintf(&pages, "  activity_id = %s.id\n", ref)
-				if p.Name != nil {
+				if p.Name != nil && *p.Name != "" {
 					fmt.Fprintf(&pages, "  name = %s\n", Quote(*p.Name))
 				}
 				fmt.Fprintf(&pages, "  grid_width = %d\n  grid_height = %d\n", p.Grid.Width, p.Grid.Height)
@@ -234,12 +248,20 @@ check "entities_exist" {
 		}
 		out[name] = Format(header + body)
 	}
+
 	add("gen_entities.tf", ents.String())
 	add("gen_macros.tf", macros.String())
 	add("gen_activities.tf", acts.String())
 	add("gen_buttons.tf", buttons.String())
 	add("gen_pages.tf", pages.String())
 	add("gen_imports.tf", imports.String())
+	// Remote-supplied text ends up in these files; refuse to emit anything
+	// that does not parse rather than trusting the quoting alone.
+	for name, src := range out {
+		if _, diags := hclsyntax.ParseConfig(src, name, hcl.InitialPos); diags.HasErrors() {
+			return nil, fmt.Errorf("generated %s is not valid HCL (please report this): %s", name, diags.Error())
+		}
+	}
 	return out, nil
 }
 
@@ -249,10 +271,10 @@ func sanitizeComment(s string) string {
 
 func writeTop(b *strings.Builder, name map[string]string, icon *string, desc map[string]string) {
 	fmt.Fprintf(b, "  name = %s\n", Render(name))
-	if icon != nil {
+	if icon != nil && *icon != "" {
 		fmt.Fprintf(b, "  icon = %s\n", Quote(*icon))
 	}
-	if desc != nil {
+	if len(desc) > 0 {
 		fmt.Fprintf(b, "  description = %s\n", Render(desc))
 	}
 }

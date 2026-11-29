@@ -5,17 +5,23 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
+	"net/http/httptest"
+	"net/http/httputil"
+	"net/url"
 	"os"
 	"regexp"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
 	"github.com/bpolly/terraform-provider-ucremote/internal/client"
@@ -69,7 +75,7 @@ func simRequest(method, path, user, pass, key string, body any, out any) error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode > 299 {
 		return fmt.Errorf("%s %s: HTTP %d", method, path, resp.StatusCode)
 	}
@@ -259,11 +265,11 @@ func TestAccLifecycle(t *testing.T) {
 					checkLiveButton("VOLUME_UP", true, false),
 				),
 			},
-			{ResourceName: "ucremote_activity.a", ImportState: true, ImportStateVerify: true},
-			{ResourceName: "ucremote_macro.m", ImportState: true, ImportStateVerify: true},
-			{ResourceName: "ucremote_activity_button.vol", ImportState: true, ImportStateVerify: true},
-			{ResourceName: "ucremote_activity_button.mute", ImportState: true, ImportStateVerify: true},
-			{ResourceName: "ucremote_activity_page.p", ImportState: true, ImportStateVerify: true},
+			{ResourceName: "ucremote_activity.a", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"firmware"}},
+			{ResourceName: "ucremote_macro.m", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"firmware"}},
+			{ResourceName: "ucremote_activity_button.vol", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"firmware"}},
+			{ResourceName: "ucremote_activity_button.mute", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"firmware"}},
+			{ResourceName: "ucremote_activity_page.p", ImportState: true, ImportStateVerify: true, ImportStateVerifyIgnore: []string{"firmware"}},
 		},
 	})
 }
@@ -471,3 +477,177 @@ data "ucremote_entity" "tv" { entity_id = %q }
 }
 
 var _ = context.Background
+
+// firmwareProxy forwards to the simulator but, once bumped, reports a
+// different core version on /api/pub/version, as after an auto-update.
+type firmwareProxy struct {
+	*httptest.Server
+	bumped atomic.Bool
+}
+
+func newFirmwareProxy(t *testing.T) *firmwareProxy {
+	t.Helper()
+	target, err := url.Parse(accHost)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := &firmwareProxy{}
+	rp := httputil.NewSingleHostReverseProxy(target)
+	rp.ModifyResponse = func(resp *http.Response) error {
+		if resp.Request.URL.Path != "/api/pub/version" || !p.bumped.Load() {
+			return nil
+		}
+		var v map[string]any
+		if err := json.NewDecoder(resp.Body).Decode(&v); err != nil {
+			return err
+		}
+		_ = resp.Body.Close()
+		v["core"] = fmt.Sprint(v["core"]) + "-updated"
+		b, _ := json.Marshal(v)
+		resp.Body = io.NopCloser(bytes.NewReader(b))
+		resp.ContentLength = int64(len(b))
+		resp.Header.Set("Content-Length", fmt.Sprint(len(b)))
+		return nil
+	}
+	p.Server = httptest.NewServer(rp)
+	t.Cleanup(p.Close)
+	return p
+}
+
+// bumpFirmware is a pre-apply plan check that "updates" the remote's
+// firmware between plan and apply.
+type bumpFirmware struct{ p *firmwareProxy }
+
+func (b bumpFirmware) CheckPlan(_ context.Context, _ plancheck.CheckPlanRequest, _ *plancheck.CheckPlanResponse) {
+	b.p.bumped.Store(true)
+}
+
+func TestAccFirmwareChangeBetweenPlanAndApply(t *testing.T) {
+	accSetup(t)
+	proxy := newFirmwareProxy(t)
+	cfg := func(icon string) string {
+		return fmt.Sprintf(`
+provider "ucremote" {
+  host    = %q
+  api_key = %q
+}
+resource "ucremote_macro" "m" {
+  name       = { en = "Acc Firmware" }
+  icon       = %q
+  entity_ids = []
+}`, proxy.URL, accKey, icon)
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6Factories(),
+		Steps: []resource.TestStep{
+			{
+				Config: cfg("uc:movie"),
+				Check:  resource.TestMatchResourceAttr("ucremote_macro.m", "firmware", regexp.MustCompile(`^core .+, api .+$`)),
+			},
+			{
+				// The saved plan recorded the old firmware; apply must refuse it.
+				Config:           cfg("uc:tv"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{bumpFirmware{proxy}}},
+				ExpectError:      regexp.MustCompile(`(?s)inconsistent final plan.*firmware`),
+			},
+			{
+				// A fresh plan against the new firmware applies normally.
+				Config: cfg("uc:tv"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("ucremote_macro.m", "icon", "uc:tv"),
+					resource.TestMatchResourceAttr("ucremote_macro.m", "firmware", regexp.MustCompile(`-updated, api `)),
+				),
+			},
+		},
+	})
+}
+
+// Removing an optional attribute from configuration clears it on the remote
+// (or resets it to the remote's default), rather than leaving it in place.
+func TestAccRemovingAttributesClearsThem(t *testing.T) {
+	accSetup(t)
+	full := providerBlock() + `
+resource "ucremote_macro" "m" {
+  name        = { en = "Acc Clear Macro" }
+  icon        = "uc:movie"
+  description = { en = "macro description" }
+  entity_ids  = []
+}
+resource "ucremote_activity" "a" {
+  name          = { en = "Acc Clear" }
+  icon          = "uc:tv"
+  description   = { en = "activity description" }
+  entity_ids    = []
+  prevent_sleep = true
+  ready_check   = false
+}
+resource "ucremote_activity_page" "p" {
+  activity_id = ucremote_activity.a.id
+  name        = "Named page"
+}`
+	bare := providerBlock() + `
+resource "ucremote_macro" "m" {
+  name       = { en = "Acc Clear Macro" }
+  entity_ids = []
+}
+resource "ucremote_activity" "a" {
+  name       = { en = "Acc Clear" }
+  entity_ids = []
+}
+resource "ucremote_activity_page" "p" {
+  activity_id = ucremote_activity.a.id
+}`
+	liveCleared := func(s *terraform.State) error {
+		var a, m map[string]any
+		if err := simRequest("GET", "/activities/"+s.RootModule().Resources["ucremote_activity.a"].Primary.ID, "", "", accKey, nil, &a); err != nil {
+			return err
+		}
+		if err := simRequest("GET", "/macros/"+s.RootModule().Resources["ucremote_macro.m"].Primary.ID, "", "", accKey, nil, &m); err != nil {
+			return err
+		}
+		for kind, d := range map[string]map[string]any{"activity": a, "macro": m} {
+			if v, ok := d["icon"]; ok && v != "" && v != nil {
+				return fmt.Errorf("%s icon still %v on the remote", kind, v)
+			}
+			if v, ok := d["description"].(map[string]any); ok && len(v) > 0 {
+				return fmt.Errorf("%s description still %v on the remote", kind, v)
+			}
+		}
+		opts, _ := a["options"].(map[string]any)
+		if opts["prevent_sleep"] == true || opts["ready_check"] == false {
+			return fmt.Errorf("activity flags not reset to defaults: prevent_sleep=%v ready_check=%v", opts["prevent_sleep"], opts["ready_check"])
+		}
+		return nil
+	}
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6Factories(),
+		Steps: []resource.TestStep{
+			{
+				Config: full,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("ucremote_activity.a", "icon", "uc:tv"),
+					resource.TestCheckResourceAttr("ucremote_activity.a", "prevent_sleep", "true"),
+					resource.TestCheckResourceAttr("ucremote_activity.a", "ready_check", "false"),
+					resource.TestCheckResourceAttr("ucremote_macro.m", "description.en", "macro description"),
+					resource.TestCheckResourceAttr("ucremote_activity_page.p", "name", "Named page"),
+				),
+			},
+			{
+				Config: bare,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("ucremote_activity.a", "icon"),
+					resource.TestCheckNoResourceAttr("ucremote_activity.a", "description.%"),
+					resource.TestCheckResourceAttr("ucremote_activity.a", "prevent_sleep", "false"),
+					resource.TestCheckResourceAttr("ucremote_activity.a", "ready_check", "true"),
+					resource.TestCheckNoResourceAttr("ucremote_macro.m", "icon"),
+					resource.TestCheckNoResourceAttr("ucremote_macro.m", "description.%"),
+					resource.TestCheckNoResourceAttr("ucremote_activity_page.p", "name"),
+					liveCleared,
+				),
+			},
+			// The bare configuration is stable: a second plan is empty
+			// (the framework checks this after every step).
+			{Config: bare, PlanOnly: true},
+		},
+	})
+}

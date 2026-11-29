@@ -1,0 +1,41 @@
+---
+page_title: "Provider: Unfolded Circle Remote (ucremote)"
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# ucremote Provider
+
+{{ .Description | trimspace }}
+
+The provider manages **activities, macros, physical button mappings and activity pages**. Integrations, entities, docks and backups are out of scope.
+
+~> This provider is unofficial and not affiliated with Unfolded Circle.
+
+## Example Usage
+
+{{ tffile "examples/provider/provider.tf" }}
+
+## Authentication
+
+The provider authenticates with a Core-API key sent as a Bearer token. Create one using the web-configurator PIN shown on the remote:
+
+```sh
+curl -u web-configurator:PIN -X POST http://192.0.2.10/api/auth/api_keys \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"terraform","scopes":["admin"]}'
+```
+
+The key is shown only once. If the response says the key is not active, approve it on the remote. Pass it through the `UC_API_KEY` environment variable rather than writing it in configuration.
+
+## Security considerations
+
+- The remote serves its API over plain HTTP on the local network, so the API key is sent unencrypted. Only use the provider on a network you trust.
+- The provider never follows HTTP redirects, so the key cannot be forwarded to another host.
+- `read_only = true` (or `UC_READ_ONLY=true`) refuses every POST/PUT/PATCH/DELETE at the HTTP layer. Use it while adopting an existing remote.
+
+## Connectivity
+
+If the remote is unreachable, it is usually asleep: wake it and retry. On macOS, the process running Terraform (your terminal or IDE) also needs **Local Network** permission (System Settings → Privacy & Security → Local Network).
+
+{{ .SchemaMarkdown | trimspace }}
