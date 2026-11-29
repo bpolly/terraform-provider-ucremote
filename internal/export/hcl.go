@@ -151,16 +151,18 @@ func Slug(s string) string {
 }
 
 // Namer hands out unique identifiers.
-type Namer map[string]int
+type Namer map[string]bool
 
-// Name returns a unique slug for s.
+// Name returns a slug for s that this Namer has not returned before. A
+// suffixed candidate is checked too, so "TV", "TV", "TV 2" cannot collide.
 func (n Namer) Name(s string) string {
 	base := Slug(s)
-	n[base]++
-	if n[base] == 1 {
-		return base
+	cand := base
+	for i := 2; n[cand]; i++ {
+		cand = fmt.Sprintf("%s_%d", base, i)
 	}
-	return fmt.Sprintf("%s_%d", base, n[base])
+	n[cand] = true
+	return cand
 }
 
 // Format runs hclwrite's formatter.

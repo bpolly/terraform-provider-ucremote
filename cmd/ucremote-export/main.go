@@ -60,11 +60,16 @@ func run(host, out string, force bool) error {
 		names = append(names, n)
 	}
 	sort.Strings(names)
+	if !force {
+		for _, n := range names {
+			p := filepath.Join(out, n)
+			if _, err := os.Stat(p); err == nil {
+				return fmt.Errorf("%s exists; use -force to overwrite", p)
+			}
+		}
+	}
 	for _, n := range names {
 		p := filepath.Join(out, n)
-		if _, err := os.Stat(p); err == nil && !force {
-			return fmt.Errorf("%s exists; use -force to overwrite", p)
-		}
 		if err := os.WriteFile(p, files[n], 0o644); err != nil {
 			return err
 		}
