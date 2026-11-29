@@ -65,9 +65,8 @@ type Client struct {
 
 	locks sync.Map // activity id -> *sync.Mutex
 
-	catalogOnce sync.Once
-	catalog     map[string]CommandMetadata
-	catalogErr  error
+	catalogMu sync.Mutex
+	catalog   map[string]CommandMetadata // nil until fetched successfully
 
 	versionMu sync.Mutex
 	version   *Version
@@ -160,7 +159,7 @@ func (c *Client) do(method, path string, call func() (*http.Response, error), ou
 	if err != nil {
 		return nil, transportError(method, path, c.Host(), err)
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<20))
 	if err != nil {
 		return nil, transportError(method, path, c.Host(), err)
@@ -549,19 +548,26 @@ func (c *Client) ListIntegrations(ctx context.Context) ([]Integration, error) {
 	})
 }
 
-// CommandCatalog returns /cfg/entity/commands keyed by command id (cached).
+// CommandCatalog returns /cfg/entity/commands keyed by command id. Only a
+// successful response is cached, so a transient failure is retried.
 func (c *Client) CommandCatalog(ctx context.Context) (map[string]CommandMetadata, error) {
-	c.catalogOnce.Do(func() {
-		var list []CommandMetadata
-		_, c.catalogErr = c.do("GET", "/cfg/entity/commands", func() (*http.Response, error) {
-			return c.api.GetEntityCommandMetadata(ctx)
-		}, &list)
-		c.catalog = map[string]CommandMetadata{}
-		for _, m := range list {
-			c.catalog[m.ID] = m
-		}
-	})
-	return c.catalog, c.catalogErr
+	c.catalogMu.Lock()
+	defer c.catalogMu.Unlock()
+	if c.catalog != nil {
+		return c.catalog, nil
+	}
+	var list []CommandMetadata
+	if _, err := c.do("GET", "/cfg/entity/commands", func() (*http.Response, error) {
+		return c.api.GetEntityCommandMetadata(ctx)
+	}, &list); err != nil {
+		return nil, err
+	}
+	catalog := make(map[string]CommandMetadata, len(list))
+	for _, m := range list {
+		catalog[m.ID] = m
+	}
+	c.catalog = catalog
+	return catalog, nil
 }
 
 // IsNotFound reports whether err is an HTTP 404.

@@ -63,6 +63,7 @@ func commandAttributes(entityRequired bool) map[string]schema.Attribute {
 			CustomType:  jsontypes.NormalizedType{},
 			Optional:    true,
 			Description: "Command parameters as a JSON object, e.g. `jsonencode({ source = \"HDMI 1\" })`. Omit for commands without parameters.",
+			Validators:  []validator.String{jsonObject{}},
 		},
 	}
 }
@@ -375,4 +376,20 @@ func nonNilLang(m map[string]string) map[string]string {
 		return map[string]string{}
 	}
 	return m
+}
+
+// jsonObject rejects params that are valid JSON but not an object (for
+// example "null" or "[1]"), so the mistake surfaces at plan, not apply.
+type jsonObject struct{}
+
+func (jsonObject) Description(context.Context) string         { return "must be a JSON object" }
+func (jsonObject) MarkdownDescription(context.Context) string { return "must be a JSON object" }
+
+func (jsonObject) ValidateString(_ context.Context, req validator.StringRequest, resp *validator.StringResponse) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+	if _, err := model.ParamsFromJSON(req.ConfigValue.ValueString()); err != nil {
+		resp.Diagnostics.AddAttributeError(req.Path, "Invalid params", err.Error())
+	}
 }

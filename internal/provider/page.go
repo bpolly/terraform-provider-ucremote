@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -23,8 +24,9 @@ import (
 )
 
 var (
-	_ resource.ResourceWithImportState = (*pageResource)(nil)
-	_ resource.ResourceWithModifyPlan  = (*pageResource)(nil)
+	_ resource.ResourceWithImportState      = (*pageResource)(nil)
+	_ resource.ResourceWithModifyPlan       = (*pageResource)(nil)
+	_ resource.ResourceWithConfigValidators = (*pageResource)(nil)
 )
 
 // NewActivityPageResource returns the ucremote_activity_page resource.
@@ -68,6 +70,13 @@ var itemAttrTypes = map[string]attr.Type{
 	"width":           types.Int64Type,
 	"height":          types.Int64Type,
 	"command":         types.ObjectType{AttrTypes: commandAttrTypes},
+}
+
+// ConfigValidators rejects a half-specified grid at plan time.
+func (r *pageResource) ConfigValidators(context.Context) []resource.ConfigValidator {
+	return []resource.ConfigValidator{
+		resourcevalidator.RequiredTogether(path.MatchRoot("grid_width"), path.MatchRoot("grid_height")),
+	}
 }
 
 func (r *pageResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -268,7 +277,9 @@ func (r *pageResource) body(ctx context.Context, plan pageModel) (map[string]any
 	if !plan.GridWidth.IsUnknown() && !plan.GridHeight.IsUnknown() && !plan.GridWidth.IsNull() && !plan.GridHeight.IsNull() {
 		body["grid"] = client.GridSize{Width: plan.GridWidth.ValueInt64(), Height: plan.GridHeight.ValueInt64()}
 	} else if !plan.GridWidth.IsUnknown() || !plan.GridHeight.IsUnknown() {
-		if !(plan.GridWidth.IsNull() && plan.GridHeight.IsNull()) && !(plan.GridWidth.IsUnknown() && plan.GridHeight.IsUnknown()) {
+		bothNull := plan.GridWidth.IsNull() && plan.GridHeight.IsNull()
+		bothUnknown := plan.GridWidth.IsUnknown() && plan.GridHeight.IsUnknown()
+		if !bothNull && !bothUnknown {
 			diags.AddError("Incomplete grid", "Set both grid_width and grid_height, or neither.")
 		}
 	}
@@ -371,6 +382,16 @@ func (r *pageResource) Update(ctx context.Context, req resource.UpdateRequest, r
 	act := plan.ActivityID.ValueString()
 	unlock := r.data.client.Lock(act)
 	defer unlock()
+	// show_name / show_label / show_unit are not modelled; carry them over
+	// from the live page so replacing items does not reset them.
+	live, err := r.data.client.GetPage(ctx, act, plan.PageID.ValueString())
+	if err != nil {
+		resp.Diagnostics.AddError("Cannot read page before update", err.Error())
+		return
+	}
+	if items, ok := body["items"].([]client.Item); ok {
+		preserveItemFlags(live.Items, items)
+	}
 	if err := r.data.client.UpdatePage(ctx, act, plan.PageID.ValueString(), body); err != nil {
 		resp.Diagnostics.AddError("Cannot update page", err.Error())
 		return
@@ -397,3 +418,30 @@ func (r *pageResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 }
 
 var _ = model.IsDefaultSize
+
+// preserveItemFlags copies the unmodelled display flags of select and sensor
+// items from live onto items, matched by entity ID.
+func preserveItemFlags(live, items []client.Item) {
+	sel := map[string]*client.ItemSelect{}
+	sen := map[string]*client.ItemSensor{}
+	for _, it := range live {
+		if it.Select != nil {
+			sel[it.Select.SelectID] = it.Select
+		}
+		if it.Sensor != nil {
+			sen[it.Sensor.SensorID] = it.Sensor
+		}
+	}
+	for i := range items {
+		if s := items[i].Select; s != nil {
+			if l, ok := sel[s.SelectID]; ok {
+				s.ShowName = l.ShowName
+			}
+		}
+		if s := items[i].Sensor; s != nil {
+			if l, ok := sen[s.SensorID]; ok {
+				s.ShowLabel, s.ShowUnit = l.ShowLabel, l.ShowUnit
+			}
+		}
+	}
+}
