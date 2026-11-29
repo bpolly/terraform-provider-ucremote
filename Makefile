@@ -1,7 +1,7 @@
 SIM_HOST ?= http://localhost:18080
 BIN_DIR  ?= $(HOME)/.terraform.d/ucremote-dev
 
-.PHONY: build vet test testacc sim-up sim-down generate docs install-local
+.PHONY: build vet test testacc sim-up sim-down update-spec generate docs install-local
 
 build:
 	go build ./...
@@ -27,6 +27,9 @@ sim-down:
 # Regenerate the Core-API client from api/core-api.json. oapi-codegen cannot
 # format the spec's regex "format" values, so they are moved to "pattern"
 # first (scripts/sanitize-spec.py; no semantic change for the client).
+update-spec: ## re-vendor the UC Core-API spec (REF=<core-api sha>, default latest) and regenerate
+	scripts/update-spec.sh $(REF)
+
 generate:
 	python3 scripts/sanitize-spec.py api/core-api.json > $(TMPDIR)/ucremote-core-api.json
 	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 -config internal/coreapi/oapi.yaml $(TMPDIR)/ucremote-core-api.json
