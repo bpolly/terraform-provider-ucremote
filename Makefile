@@ -32,7 +32,7 @@ generate:
 	go run github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.9.0 -config internal/coreapi/oapi.yaml $(TMPDIR)/ucremote-core-api.json
 
 docs:
-	go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@latest generate --provider-name ucremote
+	go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs@v0.25.0 generate --provider-name ucremote
 
 install-local:
 	mkdir -p $(BIN_DIR)
