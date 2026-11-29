@@ -107,6 +107,84 @@ func (e CfgIpv4Type) Valid() bool {
 	}
 }
 
+// Defines values for CfgWebviewColorScheme.
+const (
+	CfgWebviewColorSchemeDark  CfgWebviewColorScheme = "dark"
+	CfgWebviewColorSchemeLight CfgWebviewColorScheme = "light"
+)
+
+// Valid indicates whether the value is a known member of the CfgWebviewColorScheme enum.
+func (e CfgWebviewColorScheme) Valid() bool {
+	switch e {
+	case CfgWebviewColorSchemeDark:
+		return true
+	case CfgWebviewColorSchemeLight:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CfgWebviewWebsiteData.
+const (
+	CfgWebviewWebsiteDataClearAllOnClose   CfgWebviewWebsiteData = "clear_all_on_close"
+	CfgWebviewWebsiteDataClearCacheOnClose CfgWebviewWebsiteData = "clear_cache_on_close"
+	CfgWebviewWebsiteDataKeep              CfgWebviewWebsiteData = "keep"
+)
+
+// Valid indicates whether the value is a known member of the CfgWebviewWebsiteData enum.
+func (e CfgWebviewWebsiteData) Valid() bool {
+	switch e {
+	case CfgWebviewWebsiteDataClearAllOnClose:
+		return true
+	case CfgWebviewWebsiteDataClearCacheOnClose:
+		return true
+	case CfgWebviewWebsiteDataKeep:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CfgWebviewUpdateColorScheme.
+const (
+	CfgWebviewUpdateColorSchemeDark  CfgWebviewUpdateColorScheme = "dark"
+	CfgWebviewUpdateColorSchemeLight CfgWebviewUpdateColorScheme = "light"
+)
+
+// Valid indicates whether the value is a known member of the CfgWebviewUpdateColorScheme enum.
+func (e CfgWebviewUpdateColorScheme) Valid() bool {
+	switch e {
+	case CfgWebviewUpdateColorSchemeDark:
+		return true
+	case CfgWebviewUpdateColorSchemeLight:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CfgWebviewUpdateWebsiteData.
+const (
+	CfgWebviewUpdateWebsiteDataClearAllOnClose   CfgWebviewUpdateWebsiteData = "clear_all_on_close"
+	CfgWebviewUpdateWebsiteDataClearCacheOnClose CfgWebviewUpdateWebsiteData = "clear_cache_on_close"
+	CfgWebviewUpdateWebsiteDataKeep              CfgWebviewUpdateWebsiteData = "keep"
+)
+
+// Valid indicates whether the value is a known member of the CfgWebviewUpdateWebsiteData enum.
+func (e CfgWebviewUpdateWebsiteData) Valid() bool {
+	switch e {
+	case CfgWebviewUpdateWebsiteDataClearAllOnClose:
+		return true
+	case CfgWebviewUpdateWebsiteDataClearCacheOnClose:
+		return true
+	case CfgWebviewUpdateWebsiteDataKeep:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeviceButtonGroup.
 const (
 	Keypad          DeviceButtonGroup = "keypad"
@@ -236,6 +314,24 @@ func (e EntityCmdParamEnumType) Valid() bool {
 	}
 }
 
+// Defines values for EntityCmdParamNumberLimitsSource.
+const (
+	EntityCmdParamNumberLimitsSourceAttributes EntityCmdParamNumberLimitsSource = "attributes"
+	EntityCmdParamNumberLimitsSourceOptions    EntityCmdParamNumberLimitsSource = "options"
+)
+
+// Valid indicates whether the value is a known member of the EntityCmdParamNumberLimitsSource enum.
+func (e EntityCmdParamNumberLimitsSource) Valid() bool {
+	switch e {
+	case EntityCmdParamNumberLimitsSourceAttributes:
+		return true
+	case EntityCmdParamNumberLimitsSourceOptions:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EntityCmdParamNumberType.
 const (
 	EntityCmdParamNumberTypeBool      EntityCmdParamNumberType = "bool"
@@ -292,16 +388,16 @@ func (e EntityCmdParamRegexType) Valid() bool {
 
 // Defines values for EntityCmdParamSelectionItemsSource.
 const (
-	Attributes EntityCmdParamSelectionItemsSource = "attributes"
-	Options    EntityCmdParamSelectionItemsSource = "options"
+	EntityCmdParamSelectionItemsSourceAttributes EntityCmdParamSelectionItemsSource = "attributes"
+	EntityCmdParamSelectionItemsSourceOptions    EntityCmdParamSelectionItemsSource = "options"
 )
 
 // Valid indicates whether the value is a known member of the EntityCmdParamSelectionItemsSource enum.
 func (e EntityCmdParamSelectionItemsSource) Valid() bool {
 	switch e {
-	case Attributes:
+	case EntityCmdParamSelectionItemsSourceAttributes:
 		return true
-	case Options:
+	case EntityCmdParamSelectionItemsSourceOptions:
 		return true
 	default:
 		return false
@@ -335,6 +431,24 @@ func (e EntityCmdParamSelectionType) Valid() bool {
 	}
 }
 
+// Defines values for EntityPowerState.
+const (
+	EntityPowerStateOFF EntityPowerState = "OFF"
+	EntityPowerStateON  EntityPowerState = "ON"
+)
+
+// Valid indicates whether the value is a known member of the EntityPowerState enum.
+func (e EntityPowerState) Valid() bool {
+	switch e {
+	case EntityPowerStateOFF:
+		return true
+	case EntityPowerStateON:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EntityType.
 const (
 	EntityTypeActivity       EntityType = "activity"
@@ -345,11 +459,13 @@ const (
 	EntityTypeLight          EntityType = "light"
 	EntityTypeMacro          EntityType = "macro"
 	EntityTypeMediaPlayer    EntityType = "media_player"
+	EntityTypeNumber         EntityType = "number"
 	EntityTypeRemote         EntityType = "remote"
 	EntityTypeSelect         EntityType = "select"
 	EntityTypeSensor         EntityType = "sensor"
 	EntityTypeSwitch         EntityType = "switch"
 	EntityTypeVoiceAssistant EntityType = "voice_assistant"
+	EntityTypeWebview        EntityType = "webview"
 )
 
 // Valid indicates whether the value is a known member of the EntityType enum.
@@ -371,6 +487,8 @@ func (e EntityType) Valid() bool {
 		return true
 	case EntityTypeMediaPlayer:
 		return true
+	case EntityTypeNumber:
+		return true
 	case EntityTypeRemote:
 		return true
 	case EntityTypeSelect:
@@ -380,6 +498,8 @@ func (e EntityType) Valid() bool {
 	case EntityTypeSwitch:
 		return true
 	case EntityTypeVoiceAssistant:
+		return true
+	case EntityTypeWebview:
 		return true
 	default:
 		return false
@@ -430,10 +550,15 @@ func (e IntegrationDriverType) Valid() bool {
 
 // Defines values for IntegrationSetupError.
 const (
+	IntegrationSetupErrorABORTED            IntegrationSetupError = "ABORTED"
+	IntegrationSetupErrorALREADYCONFIGURED  IntegrationSetupError = "ALREADY_CONFIGURED"
 	IntegrationSetupErrorAUTHORIZATIONERROR IntegrationSetupError = "AUTHORIZATION_ERROR"
 	IntegrationSetupErrorCONNECTIONREFUSED  IntegrationSetupError = "CONNECTION_REFUSED"
+	IntegrationSetupErrorDRIVERUNAVAILABLE  IntegrationSetupError = "DRIVER_UNAVAILABLE"
+	IntegrationSetupErrorINVALIDINPUT       IntegrationSetupError = "INVALID_INPUT"
 	IntegrationSetupErrorNONE               IntegrationSetupError = "NONE"
 	IntegrationSetupErrorNOTFOUND           IntegrationSetupError = "NOT_FOUND"
+	IntegrationSetupErrorNOTSUPPORTED       IntegrationSetupError = "NOT_SUPPORTED"
 	IntegrationSetupErrorOTHER              IntegrationSetupError = "OTHER"
 	IntegrationSetupErrorTIMEOUT            IntegrationSetupError = "TIMEOUT"
 )
@@ -441,13 +566,23 @@ const (
 // Valid indicates whether the value is a known member of the IntegrationSetupError enum.
 func (e IntegrationSetupError) Valid() bool {
 	switch e {
+	case IntegrationSetupErrorABORTED:
+		return true
+	case IntegrationSetupErrorALREADYCONFIGURED:
+		return true
 	case IntegrationSetupErrorAUTHORIZATIONERROR:
 		return true
 	case IntegrationSetupErrorCONNECTIONREFUSED:
 		return true
+	case IntegrationSetupErrorDRIVERUNAVAILABLE:
+		return true
+	case IntegrationSetupErrorINVALIDINPUT:
+		return true
 	case IntegrationSetupErrorNONE:
 		return true
 	case IntegrationSetupErrorNOTFOUND:
+		return true
+	case IntegrationSetupErrorNOTSUPPORTED:
 		return true
 	case IntegrationSetupErrorOTHER:
 		return true
@@ -458,9 +593,28 @@ func (e IntegrationSetupError) Valid() bool {
 	}
 }
 
+// Defines values for IntegrationSetupInfoSetupLimitReason.
+const (
+	BATTERY    IntegrationSetupInfoSetupLimitReason = "BATTERY"
+	LOWBATTERY IntegrationSetupInfoSetupLimitReason = "LOW_BATTERY"
+)
+
+// Valid indicates whether the value is a known member of the IntegrationSetupInfoSetupLimitReason enum.
+func (e IntegrationSetupInfoSetupLimitReason) Valid() bool {
+	switch e {
+	case BATTERY:
+		return true
+	case LOWBATTERY:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for IntegrationSetupState.
 const (
 	IntegrationSetupStateERROR          IntegrationSetupState = "ERROR"
+	IntegrationSetupStateNEW            IntegrationSetupState = "NEW"
 	IntegrationSetupStateOK             IntegrationSetupState = "OK"
 	IntegrationSetupStateSETUP          IntegrationSetupState = "SETUP"
 	IntegrationSetupStateWAITUSERACTION IntegrationSetupState = "WAIT_USER_ACTION"
@@ -470,6 +624,8 @@ const (
 func (e IntegrationSetupState) Valid() bool {
 	switch e {
 	case IntegrationSetupStateERROR:
+		return true
+	case IntegrationSetupStateNEW:
 		return true
 	case IntegrationSetupStateOK:
 		return true
@@ -605,6 +761,213 @@ func (e MeasurementUnit) Valid() bool {
 	}
 }
 
+// Defines values for NumberWidgetDisplayMode.
+const (
+	NumberWidgetDisplayModeAuto    NumberWidgetDisplayMode = "auto"
+	NumberWidgetDisplayModeSlider  NumberWidgetDisplayMode = "slider"
+	NumberWidgetDisplayModeStepper NumberWidgetDisplayMode = "stepper"
+)
+
+// Valid indicates whether the value is a known member of the NumberWidgetDisplayMode enum.
+func (e NumberWidgetDisplayMode) Valid() bool {
+	switch e {
+	case NumberWidgetDisplayModeAuto:
+		return true
+	case NumberWidgetDisplayModeSlider:
+		return true
+	case NumberWidgetDisplayModeStepper:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessActivityGroupTurnOffUnusedEntities.
+const (
+	ReadinessActivityGroupTurnOffUnusedEntitiesAlways         ReadinessActivityGroupTurnOffUnusedEntities = "always"
+	ReadinessActivityGroupTurnOffUnusedEntitiesInOffSequence  ReadinessActivityGroupTurnOffUnusedEntities = "in_off_sequence"
+	ReadinessActivityGroupTurnOffUnusedEntitiesNever          ReadinessActivityGroupTurnOffUnusedEntities = "never"
+	ReadinessActivityGroupTurnOffUnusedEntitiesRunOffSequence ReadinessActivityGroupTurnOffUnusedEntities = "run_off_sequence"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessActivityGroupTurnOffUnusedEntities enum.
+func (e ReadinessActivityGroupTurnOffUnusedEntities) Valid() bool {
+	switch e {
+	case ReadinessActivityGroupTurnOffUnusedEntitiesAlways:
+		return true
+	case ReadinessActivityGroupTurnOffUnusedEntitiesInOffSequence:
+		return true
+	case ReadinessActivityGroupTurnOffUnusedEntitiesNever:
+		return true
+	case ReadinessActivityGroupTurnOffUnusedEntitiesRunOffSequence:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessGroupMemberState.
+const (
+	ReadinessGroupMemberStateERROR   ReadinessGroupMemberState = "ERROR"
+	ReadinessGroupMemberStateOFF     ReadinessGroupMemberState = "OFF"
+	ReadinessGroupMemberStateON      ReadinessGroupMemberState = "ON"
+	ReadinessGroupMemberStateRUNNING ReadinessGroupMemberState = "RUNNING"
+	ReadinessGroupMemberStateSTOPPED ReadinessGroupMemberState = "STOPPED"
+	ReadinessGroupMemberStateTIMEOUT ReadinessGroupMemberState = "TIMEOUT"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessGroupMemberState enum.
+func (e ReadinessGroupMemberState) Valid() bool {
+	switch e {
+	case ReadinessGroupMemberStateERROR:
+		return true
+	case ReadinessGroupMemberStateOFF:
+		return true
+	case ReadinessGroupMemberStateON:
+		return true
+	case ReadinessGroupMemberStateRUNNING:
+		return true
+	case ReadinessGroupMemberStateSTOPPED:
+		return true
+	case ReadinessGroupMemberStateTIMEOUT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessOmittedStepType.
+const (
+	ReadinessOmittedStepTypeCommand ReadinessOmittedStepType = "command"
+	ReadinessOmittedStepTypeDelay   ReadinessOmittedStepType = "delay"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessOmittedStepType enum.
+func (e ReadinessOmittedStepType) Valid() bool {
+	switch e {
+	case ReadinessOmittedStepTypeCommand:
+		return true
+	case ReadinessOmittedStepTypeDelay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessReasonCode.
+const (
+	ALREADYINSTATE          ReadinessReasonCode = "ALREADY_IN_STATE"
+	BTNOTCONNECTED          ReadinessReasonCode = "BT_NOT_CONNECTED"
+	ENTITYNOTFOUND          ReadinessReasonCode = "ENTITY_NOT_FOUND"
+	ENTITYUNAVAILABLE       ReadinessReasonCode = "ENTITY_UNAVAILABLE"
+	INTEGRATIONDISABLED     ReadinessReasonCode = "INTEGRATION_DISABLED"
+	INTEGRATIONNOTCONNECTED ReadinessReasonCode = "INTEGRATION_NOT_CONNECTED"
+	INTEGRATIONNOTFOUND     ReadinessReasonCode = "INTEGRATION_NOT_FOUND"
+	INVALIDCOMMAND          ReadinessReasonCode = "INVALID_COMMAND"
+	IREMITTERNOTAVAILABLE   ReadinessReasonCode = "IR_EMITTER_NOT_AVAILABLE"
+	NESTINGLIMIT            ReadinessReasonCode = "NESTING_LIMIT"
+	REMOTEIROUTPUTINVALID   ReadinessReasonCode = "REMOTE_IR_OUTPUT_INVALID"
+	REMOTEIROUTPUTMISSING   ReadinessReasonCode = "REMOTE_IR_OUTPUT_MISSING"
+	SEQUENCEALREADYRUNNING  ReadinessReasonCode = "SEQUENCE_ALREADY_RUNNING"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessReasonCode enum.
+func (e ReadinessReasonCode) Valid() bool {
+	switch e {
+	case ALREADYINSTATE:
+		return true
+	case BTNOTCONNECTED:
+		return true
+	case ENTITYNOTFOUND:
+		return true
+	case ENTITYUNAVAILABLE:
+		return true
+	case INTEGRATIONDISABLED:
+		return true
+	case INTEGRATIONNOTCONNECTED:
+		return true
+	case INTEGRATIONNOTFOUND:
+		return true
+	case INVALIDCOMMAND:
+		return true
+	case IREMITTERNOTAVAILABLE:
+		return true
+	case NESTINGLIMIT:
+		return true
+	case REMOTEIROUTPUTINVALID:
+		return true
+	case REMOTEIROUTPUTMISSING:
+		return true
+	case SEQUENCEALREADYRUNNING:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessStepType.
+const (
+	ReadinessStepTypeCommand ReadinessStepType = "command"
+	ReadinessStepTypeDelay   ReadinessStepType = "delay"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessStepType enum.
+func (e ReadinessStepType) Valid() bool {
+	switch e {
+	case ReadinessStepTypeCommand:
+		return true
+	case ReadinessStepTypeDelay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessStepPart.
+const (
+	Sequence   ReadinessStepPart = "sequence"
+	Transition ReadinessStepPart = "transition"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessStepPart enum.
+func (e ReadinessStepPart) Valid() bool {
+	switch e {
+	case Sequence:
+		return true
+	case Transition:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReadinessSwitchFromState.
+const (
+	ReadinessSwitchFromStateERROR   ReadinessSwitchFromState = "ERROR"
+	ReadinessSwitchFromStateON      ReadinessSwitchFromState = "ON"
+	ReadinessSwitchFromStateRUNNING ReadinessSwitchFromState = "RUNNING"
+	ReadinessSwitchFromStateSTOPPED ReadinessSwitchFromState = "STOPPED"
+	ReadinessSwitchFromStateTIMEOUT ReadinessSwitchFromState = "TIMEOUT"
+)
+
+// Valid indicates whether the value is a known member of the ReadinessSwitchFromState enum.
+func (e ReadinessSwitchFromState) Valid() bool {
+	switch e {
+	case ReadinessSwitchFromStateERROR:
+		return true
+	case ReadinessSwitchFromStateON:
+		return true
+	case ReadinessSwitchFromStateRUNNING:
+		return true
+	case ReadinessSwitchFromStateSTOPPED:
+		return true
+	case ReadinessSwitchFromStateTIMEOUT:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoveTurnOnDelays.
 const (
 	RemoveTurnOnDelaysBetweenSkippedCmds RemoveTurnOnDelays = "between_skipped_cmds"
@@ -620,6 +983,99 @@ func (e RemoveTurnOnDelays) Valid() bool {
 	case RemoveTurnOnDelaysNever:
 		return true
 	case RemoveTurnOnDelaysPreviousCmdSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SequenceErrorPolicy.
+const (
+	SequenceErrorPolicyAbort              SequenceErrorPolicy = "abort"
+	SequenceErrorPolicyContinueTransition SequenceErrorPolicy = "continue_transition"
+	SequenceErrorPolicyIgnoreAll          SequenceErrorPolicy = "ignore_all"
+)
+
+// Valid indicates whether the value is a known member of the SequenceErrorPolicy enum.
+func (e SequenceErrorPolicy) Valid() bool {
+	switch e {
+	case SequenceErrorPolicyAbort:
+		return true
+	case SequenceErrorPolicyContinueTransition:
+		return true
+	case SequenceErrorPolicyIgnoreAll:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SequenceProgressStepState.
+const (
+	SequenceProgressStepStateERROR SequenceProgressStepState = "ERROR"
+)
+
+// Valid indicates whether the value is a known member of the SequenceProgressStepState enum.
+func (e SequenceProgressStepState) Valid() bool {
+	switch e {
+	case SequenceProgressStepStateERROR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SequenceProgressStepType.
+const (
+	SequenceProgressStepTypeCommand SequenceProgressStepType = "command"
+	SequenceProgressStepTypeDelay   SequenceProgressStepType = "delay"
+)
+
+// Valid indicates whether the value is a known member of the SequenceProgressStepType enum.
+func (e SequenceProgressStepType) Valid() bool {
+	switch e {
+	case SequenceProgressStepTypeCommand:
+		return true
+	case SequenceProgressStepTypeDelay:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SequenceReadinessEntityType.
+const (
+	SequenceReadinessEntityTypeActivity SequenceReadinessEntityType = "activity"
+	SequenceReadinessEntityTypeMacro    SequenceReadinessEntityType = "macro"
+)
+
+// Valid indicates whether the value is a known member of the SequenceReadinessEntityType enum.
+func (e SequenceReadinessEntityType) Valid() bool {
+	switch e {
+	case SequenceReadinessEntityTypeActivity:
+		return true
+	case SequenceReadinessEntityTypeMacro:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SequenceReadinessErrorPolicy.
+const (
+	SequenceReadinessErrorPolicyAbort              SequenceReadinessErrorPolicy = "abort"
+	SequenceReadinessErrorPolicyContinueTransition SequenceReadinessErrorPolicy = "continue_transition"
+	SequenceReadinessErrorPolicyIgnoreAll          SequenceReadinessErrorPolicy = "ignore_all"
+)
+
+// Valid indicates whether the value is a known member of the SequenceReadinessErrorPolicy enum.
+func (e SequenceReadinessErrorPolicy) Valid() bool {
+	switch e {
+	case SequenceReadinessErrorPolicyAbort:
+		return true
+	case SequenceReadinessErrorPolicyContinueTransition:
+		return true
+	case SequenceReadinessErrorPolicyIgnoreAll:
 		return true
 	default:
 		return false
@@ -659,6 +1115,93 @@ func (e SequenceState) Valid() bool {
 	}
 }
 
+// Defines values for SliderColor.
+const (
+	SliderColorAuto     SliderColor = "auto"
+	SliderColorEntity   SliderColor = "entity"
+	SliderColorGradient SliderColor = "gradient"
+	SliderColorNeutral  SliderColor = "neutral"
+)
+
+// Valid indicates whether the value is a known member of the SliderColor enum.
+func (e SliderColor) Valid() bool {
+	switch e {
+	case SliderColorAuto:
+		return true
+	case SliderColorEntity:
+		return true
+	case SliderColorGradient:
+		return true
+	case SliderColorNeutral:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SliderFill.
+const (
+	SliderFillAuto   SliderFill = "auto"
+	SliderFillCenter SliderFill = "center"
+	SliderFillCursor SliderFill = "cursor"
+	SliderFillStart  SliderFill = "start"
+)
+
+// Valid indicates whether the value is a known member of the SliderFill enum.
+func (e SliderFill) Valid() bool {
+	switch e {
+	case SliderFillAuto:
+		return true
+	case SliderFillCenter:
+		return true
+	case SliderFillCursor:
+		return true
+	case SliderFillStart:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SliderStyle.
+const (
+	Bar     SliderStyle = "bar"
+	Buttons SliderStyle = "buttons"
+	Default SliderStyle = "default"
+)
+
+// Valid indicates whether the value is a known member of the SliderStyle enum.
+func (e SliderStyle) Valid() bool {
+	switch e {
+	case Bar:
+		return true
+	case Buttons:
+		return true
+	case Default:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SliderUpdateMode.
+const (
+	Live      SliderUpdateMode = "live"
+	OnRelease SliderUpdateMode = "on_release"
+)
+
+// Valid indicates whether the value is a known member of the SliderUpdateMode enum.
+func (e SliderUpdateMode) Valid() bool {
+	switch e {
+	case Live:
+		return true
+	case OnRelease:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TurnOffUnusedEntities.
 const (
 	TurnOffUnusedEntitiesAlways         TurnOffUnusedEntities = "always"
@@ -683,14 +1226,59 @@ func (e TurnOffUnusedEntities) Valid() bool {
 	}
 }
 
+// Defines values for UiPageBackgroundAlign.
+const (
+	UiPageBackgroundAlignBottom UiPageBackgroundAlign = "bottom"
+	UiPageBackgroundAlignCenter UiPageBackgroundAlign = "center"
+	UiPageBackgroundAlignTop    UiPageBackgroundAlign = "top"
+)
+
+// Valid indicates whether the value is a known member of the UiPageBackgroundAlign enum.
+func (e UiPageBackgroundAlign) Valid() bool {
+	switch e {
+	case UiPageBackgroundAlignBottom:
+		return true
+	case UiPageBackgroundAlignCenter:
+		return true
+	case UiPageBackgroundAlignTop:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UiPageBackgroundScale.
+const (
+	UiPageBackgroundScaleFill UiPageBackgroundScale = "fill"
+	UiPageBackgroundScaleFit  UiPageBackgroundScale = "fit"
+	UiPageBackgroundScaleNone UiPageBackgroundScale = "none"
+)
+
+// Valid indicates whether the value is a known member of the UiPageBackgroundScale enum.
+func (e UiPageBackgroundScale) Valid() bool {
+	switch e {
+	case UiPageBackgroundScaleFill:
+		return true
+	case UiPageBackgroundScaleFit:
+		return true
+	case UiPageBackgroundScaleNone:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserInterfaceItemType.
 const (
 	UserInterfaceItemTypeIcon        UserInterfaceItemType = "icon"
 	UserInterfaceItemTypeMediaPlayer UserInterfaceItemType = "media_player"
+	UserInterfaceItemTypeNumber      UserInterfaceItemType = "number"
 	UserInterfaceItemTypeNumpad      UserInterfaceItemType = "numpad"
 	UserInterfaceItemTypeSelect      UserInterfaceItemType = "select"
 	UserInterfaceItemTypeSensor      UserInterfaceItemType = "sensor"
+	UserInterfaceItemTypeSlider      UserInterfaceItemType = "slider"
 	UserInterfaceItemTypeText        UserInterfaceItemType = "text"
+	UserInterfaceItemTypeWebview     UserInterfaceItemType = "webview"
 )
 
 // Valid indicates whether the value is a known member of the UserInterfaceItemType enum.
@@ -700,13 +1288,19 @@ func (e UserInterfaceItemType) Valid() bool {
 		return true
 	case UserInterfaceItemTypeMediaPlayer:
 		return true
+	case UserInterfaceItemTypeNumber:
+		return true
 	case UserInterfaceItemTypeNumpad:
 		return true
 	case UserInterfaceItemTypeSelect:
 		return true
 	case UserInterfaceItemTypeSensor:
 		return true
+	case UserInterfaceItemTypeSlider:
+		return true
 	case UserInterfaceItemTypeText:
+		return true
+	case UserInterfaceItemTypeWebview:
 		return true
 	default:
 		return false
@@ -734,21 +1328,306 @@ func (e VoiceAssistantFeature) Valid() bool {
 	}
 }
 
+// Defines values for WebviewButton.
+const (
+	WebviewButtonBACK        WebviewButton = "BACK"
+	WebviewButtonBLUE        WebviewButton = "BLUE"
+	WebviewButtonCHANNELDOWN WebviewButton = "CHANNEL_DOWN"
+	WebviewButtonCHANNELUP   WebviewButton = "CHANNEL_UP"
+	WebviewButtonDPADDOWN    WebviewButton = "DPAD_DOWN"
+	WebviewButtonDPADLEFT    WebviewButton = "DPAD_LEFT"
+	WebviewButtonDPADMIDDLE  WebviewButton = "DPAD_MIDDLE"
+	WebviewButtonDPADRIGHT   WebviewButton = "DPAD_RIGHT"
+	WebviewButtonDPADUP      WebviewButton = "DPAD_UP"
+	WebviewButtonGREEN       WebviewButton = "GREEN"
+	WebviewButtonMENU        WebviewButton = "MENU"
+	WebviewButtonMUTE        WebviewButton = "MUTE"
+	WebviewButtonNEXT        WebviewButton = "NEXT"
+	WebviewButtonPLAY        WebviewButton = "PLAY"
+	WebviewButtonPREV        WebviewButton = "PREV"
+	WebviewButtonRECORD      WebviewButton = "RECORD"
+	WebviewButtonRED         WebviewButton = "RED"
+	WebviewButtonSTOP        WebviewButton = "STOP"
+	WebviewButtonVOLUMEDOWN  WebviewButton = "VOLUME_DOWN"
+	WebviewButtonVOLUMEUP    WebviewButton = "VOLUME_UP"
+	WebviewButtonYELLOW      WebviewButton = "YELLOW"
+)
+
+// Valid indicates whether the value is a known member of the WebviewButton enum.
+func (e WebviewButton) Valid() bool {
+	switch e {
+	case WebviewButtonBACK:
+		return true
+	case WebviewButtonBLUE:
+		return true
+	case WebviewButtonCHANNELDOWN:
+		return true
+	case WebviewButtonCHANNELUP:
+		return true
+	case WebviewButtonDPADDOWN:
+		return true
+	case WebviewButtonDPADLEFT:
+		return true
+	case WebviewButtonDPADMIDDLE:
+		return true
+	case WebviewButtonDPADRIGHT:
+		return true
+	case WebviewButtonDPADUP:
+		return true
+	case WebviewButtonGREEN:
+		return true
+	case WebviewButtonMENU:
+		return true
+	case WebviewButtonMUTE:
+		return true
+	case WebviewButtonNEXT:
+		return true
+	case WebviewButtonPLAY:
+		return true
+	case WebviewButtonPREV:
+		return true
+	case WebviewButtonRECORD:
+		return true
+	case WebviewButtonRED:
+		return true
+	case WebviewButtonSTOP:
+		return true
+	case WebviewButtonVOLUMEDOWN:
+		return true
+	case WebviewButtonVOLUMEUP:
+		return true
+	case WebviewButtonYELLOW:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebviewButtonActionAction.
+const (
+	Function WebviewButtonActionAction = "function"
+	Key      WebviewButtonActionAction = "key"
+	Pass     WebviewButtonActionAction = "pass"
+)
+
+// Valid indicates whether the value is a known member of the WebviewButtonActionAction enum.
+func (e WebviewButtonActionAction) Valid() bool {
+	switch e {
+	case Function:
+		return true
+	case Key:
+		return true
+	case Pass:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebviewButtonFunction.
+const (
+	WebviewButtonFunctionBack             WebviewButtonFunction = "back"
+	WebviewButtonFunctionBackOrClose      WebviewButtonFunction = "back_or_close"
+	WebviewButtonFunctionBottom           WebviewButtonFunction = "bottom"
+	WebviewButtonFunctionClose            WebviewButtonFunction = "close"
+	WebviewButtonFunctionFocusNext        WebviewButtonFunction = "focus_next"
+	WebviewButtonFunctionFocusPrevious    WebviewButtonFunction = "focus_previous"
+	WebviewButtonFunctionForward          WebviewButtonFunction = "forward"
+	WebviewButtonFunctionNone             WebviewButtonFunction = "none"
+	WebviewButtonFunctionPageDown         WebviewButtonFunction = "page_down"
+	WebviewButtonFunctionPageUp           WebviewButtonFunction = "page_up"
+	WebviewButtonFunctionReload           WebviewButtonFunction = "reload"
+	WebviewButtonFunctionScrollDown       WebviewButtonFunction = "scroll_down"
+	WebviewButtonFunctionScrollUp         WebviewButtonFunction = "scroll_up"
+	WebviewButtonFunctionStop             WebviewButtonFunction = "stop"
+	WebviewButtonFunctionToggleNavigation WebviewButtonFunction = "toggle_navigation"
+	WebviewButtonFunctionTop              WebviewButtonFunction = "top"
+	WebviewButtonFunctionZoomIn           WebviewButtonFunction = "zoom_in"
+	WebviewButtonFunctionZoomOut          WebviewButtonFunction = "zoom_out"
+	WebviewButtonFunctionZoomReset        WebviewButtonFunction = "zoom_reset"
+)
+
+// Valid indicates whether the value is a known member of the WebviewButtonFunction enum.
+func (e WebviewButtonFunction) Valid() bool {
+	switch e {
+	case WebviewButtonFunctionBack:
+		return true
+	case WebviewButtonFunctionBackOrClose:
+		return true
+	case WebviewButtonFunctionBottom:
+		return true
+	case WebviewButtonFunctionClose:
+		return true
+	case WebviewButtonFunctionFocusNext:
+		return true
+	case WebviewButtonFunctionFocusPrevious:
+		return true
+	case WebviewButtonFunctionForward:
+		return true
+	case WebviewButtonFunctionNone:
+		return true
+	case WebviewButtonFunctionPageDown:
+		return true
+	case WebviewButtonFunctionPageUp:
+		return true
+	case WebviewButtonFunctionReload:
+		return true
+	case WebviewButtonFunctionScrollDown:
+		return true
+	case WebviewButtonFunctionScrollUp:
+		return true
+	case WebviewButtonFunctionStop:
+		return true
+	case WebviewButtonFunctionToggleNavigation:
+		return true
+	case WebviewButtonFunctionTop:
+		return true
+	case WebviewButtonFunctionZoomIn:
+		return true
+	case WebviewButtonFunctionZoomOut:
+		return true
+	case WebviewButtonFunctionZoomReset:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for WebviewButtonKey.
+const (
+	WebviewButtonKeyArrowDown          WebviewButtonKey = "ArrowDown"
+	WebviewButtonKeyArrowLeft          WebviewButtonKey = "ArrowLeft"
+	WebviewButtonKeyArrowRight         WebviewButtonKey = "ArrowRight"
+	WebviewButtonKeyArrowUp            WebviewButtonKey = "ArrowUp"
+	WebviewButtonKeyAudioVolumeDown    WebviewButtonKey = "AudioVolumeDown"
+	WebviewButtonKeyAudioVolumeMute    WebviewButtonKey = "AudioVolumeMute"
+	WebviewButtonKeyAudioVolumeUp      WebviewButtonKey = "AudioVolumeUp"
+	WebviewButtonKeyBackspace          WebviewButtonKey = "Backspace"
+	WebviewButtonKeyBrowserBack        WebviewButtonKey = "BrowserBack"
+	WebviewButtonKeyBrowserForward     WebviewButtonKey = "BrowserForward"
+	WebviewButtonKeyBrowserRefresh     WebviewButtonKey = "BrowserRefresh"
+	WebviewButtonKeyBrowserStop        WebviewButtonKey = "BrowserStop"
+	WebviewButtonKeyChannelDown        WebviewButtonKey = "ChannelDown"
+	WebviewButtonKeyChannelUp          WebviewButtonKey = "ChannelUp"
+	WebviewButtonKeyColorF0Red         WebviewButtonKey = "ColorF0Red"
+	WebviewButtonKeyColorF1Green       WebviewButtonKey = "ColorF1Green"
+	WebviewButtonKeyColorF2Yellow      WebviewButtonKey = "ColorF2Yellow"
+	WebviewButtonKeyColorF3Blue        WebviewButtonKey = "ColorF3Blue"
+	WebviewButtonKeyContextMenu        WebviewButtonKey = "ContextMenu"
+	WebviewButtonKeyEnd                WebviewButtonKey = "End"
+	WebviewButtonKeyEnter              WebviewButtonKey = "Enter"
+	WebviewButtonKeyEscape             WebviewButtonKey = "Escape"
+	WebviewButtonKeyExit               WebviewButtonKey = "Exit"
+	WebviewButtonKeyHome               WebviewButtonKey = "Home"
+	WebviewButtonKeyMediaFastForward   WebviewButtonKey = "MediaFastForward"
+	WebviewButtonKeyMediaPause         WebviewButtonKey = "MediaPause"
+	WebviewButtonKeyMediaPlay          WebviewButtonKey = "MediaPlay"
+	WebviewButtonKeyMediaPlayPause     WebviewButtonKey = "MediaPlayPause"
+	WebviewButtonKeyMediaRecord        WebviewButtonKey = "MediaRecord"
+	WebviewButtonKeyMediaRewind        WebviewButtonKey = "MediaRewind"
+	WebviewButtonKeyMediaStop          WebviewButtonKey = "MediaStop"
+	WebviewButtonKeyMediaTrackNext     WebviewButtonKey = "MediaTrackNext"
+	WebviewButtonKeyMediaTrackPrevious WebviewButtonKey = "MediaTrackPrevious"
+	WebviewButtonKeyPageDown           WebviewButtonKey = "PageDown"
+	WebviewButtonKeyPageUp             WebviewButtonKey = "PageUp"
+	WebviewButtonKeyTab                WebviewButtonKey = "Tab"
+)
+
+// Valid indicates whether the value is a known member of the WebviewButtonKey enum.
+func (e WebviewButtonKey) Valid() bool {
+	switch e {
+	case WebviewButtonKeyArrowDown:
+		return true
+	case WebviewButtonKeyArrowLeft:
+		return true
+	case WebviewButtonKeyArrowRight:
+		return true
+	case WebviewButtonKeyArrowUp:
+		return true
+	case WebviewButtonKeyAudioVolumeDown:
+		return true
+	case WebviewButtonKeyAudioVolumeMute:
+		return true
+	case WebviewButtonKeyAudioVolumeUp:
+		return true
+	case WebviewButtonKeyBackspace:
+		return true
+	case WebviewButtonKeyBrowserBack:
+		return true
+	case WebviewButtonKeyBrowserForward:
+		return true
+	case WebviewButtonKeyBrowserRefresh:
+		return true
+	case WebviewButtonKeyBrowserStop:
+		return true
+	case WebviewButtonKeyChannelDown:
+		return true
+	case WebviewButtonKeyChannelUp:
+		return true
+	case WebviewButtonKeyColorF0Red:
+		return true
+	case WebviewButtonKeyColorF1Green:
+		return true
+	case WebviewButtonKeyColorF2Yellow:
+		return true
+	case WebviewButtonKeyColorF3Blue:
+		return true
+	case WebviewButtonKeyContextMenu:
+		return true
+	case WebviewButtonKeyEnd:
+		return true
+	case WebviewButtonKeyEnter:
+		return true
+	case WebviewButtonKeyEscape:
+		return true
+	case WebviewButtonKeyExit:
+		return true
+	case WebviewButtonKeyHome:
+		return true
+	case WebviewButtonKeyMediaFastForward:
+		return true
+	case WebviewButtonKeyMediaPause:
+		return true
+	case WebviewButtonKeyMediaPlay:
+		return true
+	case WebviewButtonKeyMediaPlayPause:
+		return true
+	case WebviewButtonKeyMediaRecord:
+		return true
+	case WebviewButtonKeyMediaRewind:
+		return true
+	case WebviewButtonKeyMediaStop:
+		return true
+	case WebviewButtonKeyMediaTrackNext:
+		return true
+	case WebviewButtonKeyMediaTrackPrevious:
+		return true
+	case WebviewButtonKeyPageDown:
+		return true
+	case WebviewButtonKeyPageUp:
+		return true
+	case WebviewButtonKeyTab:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WifiBand.
 const (
-	A    WifiBand = "a"
-	Auto WifiBand = "auto"
-	B    WifiBand = "b"
+	WifiBandA    WifiBand = "a"
+	WifiBandAuto WifiBand = "auto"
+	WifiBandB    WifiBand = "b"
 )
 
 // Valid indicates whether the value is a known member of the WifiBand enum.
 func (e WifiBand) Valid() bool {
 	switch e {
-	case A:
+	case WifiBandA:
 		return true
-	case Auto:
+	case WifiBandAuto:
 		return true
-	case B:
+	case WifiBandB:
 		return true
 	default:
 		return false
@@ -767,6 +1646,78 @@ func (e ButtonPress) Valid() bool {
 	case ButtonPressLongPress:
 		return true
 	case ButtonPressShortPress:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Order.
+const (
+	OrderAsc  Order = "asc"
+	OrderDesc Order = "desc"
+)
+
+// Valid indicates whether the value is a known member of the Order enum.
+func (e Order) Valid() bool {
+	switch e {
+	case OrderAsc:
+		return true
+	case OrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Sort.
+const (
+	SortCreated Sort = "created"
+	SortName    Sort = "name"
+)
+
+// Valid indicates whether the value is a known member of the Sort enum.
+func (e Sort) Valid() bool {
+	switch e {
+	case SortCreated:
+		return true
+	case SortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetActivitiesParamsSort.
+const (
+	GetActivitiesParamsSortCreated GetActivitiesParamsSort = "created"
+	GetActivitiesParamsSortName    GetActivitiesParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetActivitiesParamsSort enum.
+func (e GetActivitiesParamsSort) Valid() bool {
+	switch e {
+	case GetActivitiesParamsSortCreated:
+		return true
+	case GetActivitiesParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetActivitiesParamsOrder.
+const (
+	GetActivitiesParamsOrderAsc  GetActivitiesParamsOrder = "asc"
+	GetActivitiesParamsOrderDesc GetActivitiesParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetActivitiesParamsOrder enum.
+func (e GetActivitiesParamsOrder) Valid() bool {
+	switch e {
+	case GetActivitiesParamsOrderAsc:
+		return true
+	case GetActivitiesParamsOrderDesc:
 		return true
 	default:
 		return false
@@ -809,6 +1760,156 @@ func (e GetActivityButtonPressMappingParamsButtonPress) Valid() bool {
 	}
 }
 
+// Defines values for GetActivityReadinessParamsCommand.
+const (
+	GetActivityReadinessParamsCommandOff   GetActivityReadinessParamsCommand = "off"
+	GetActivityReadinessParamsCommandOn    GetActivityReadinessParamsCommand = "on"
+	GetActivityReadinessParamsCommandStart GetActivityReadinessParamsCommand = "start"
+)
+
+// Valid indicates whether the value is a known member of the GetActivityReadinessParamsCommand enum.
+func (e GetActivityReadinessParamsCommand) Valid() bool {
+	switch e {
+	case GetActivityReadinessParamsCommandOff:
+		return true
+	case GetActivityReadinessParamsCommandOn:
+		return true
+	case GetActivityReadinessParamsCommandStart:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetActivityReadinessParamsErrorPolicy.
+const (
+	GetActivityReadinessParamsErrorPolicyAbort              GetActivityReadinessParamsErrorPolicy = "abort"
+	GetActivityReadinessParamsErrorPolicyContinueTransition GetActivityReadinessParamsErrorPolicy = "continue_transition"
+	GetActivityReadinessParamsErrorPolicyIgnoreAll          GetActivityReadinessParamsErrorPolicy = "ignore_all"
+)
+
+// Valid indicates whether the value is a known member of the GetActivityReadinessParamsErrorPolicy enum.
+func (e GetActivityReadinessParamsErrorPolicy) Valid() bool {
+	switch e {
+	case GetActivityReadinessParamsErrorPolicyAbort:
+		return true
+	case GetActivityReadinessParamsErrorPolicyContinueTransition:
+		return true
+	case GetActivityReadinessParamsErrorPolicyIgnoreAll:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetVoiceAssistantsParamsSort.
+const (
+	GetVoiceAssistantsParamsSortCreated GetVoiceAssistantsParamsSort = "created"
+	GetVoiceAssistantsParamsSortName    GetVoiceAssistantsParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetVoiceAssistantsParamsSort enum.
+func (e GetVoiceAssistantsParamsSort) Valid() bool {
+	switch e {
+	case GetVoiceAssistantsParamsSortCreated:
+		return true
+	case GetVoiceAssistantsParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetVoiceAssistantsParamsOrder.
+const (
+	GetVoiceAssistantsParamsOrderAsc  GetVoiceAssistantsParamsOrder = "asc"
+	GetVoiceAssistantsParamsOrderDesc GetVoiceAssistantsParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetVoiceAssistantsParamsOrder enum.
+func (e GetVoiceAssistantsParamsOrder) Valid() bool {
+	switch e {
+	case GetVoiceAssistantsParamsOrderAsc:
+		return true
+	case GetVoiceAssistantsParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetEntitiesParamsSort.
+const (
+	GetEntitiesParamsSortCreated GetEntitiesParamsSort = "created"
+	GetEntitiesParamsSortName    GetEntitiesParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetEntitiesParamsSort enum.
+func (e GetEntitiesParamsSort) Valid() bool {
+	switch e {
+	case GetEntitiesParamsSortCreated:
+		return true
+	case GetEntitiesParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetEntitiesParamsOrder.
+const (
+	GetEntitiesParamsOrderAsc  GetEntitiesParamsOrder = "asc"
+	GetEntitiesParamsOrderDesc GetEntitiesParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetEntitiesParamsOrder enum.
+func (e GetEntitiesParamsOrder) Valid() bool {
+	switch e {
+	case GetEntitiesParamsOrderAsc:
+		return true
+	case GetEntitiesParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationStatusParamsSort.
+const (
+	GetIntegrationStatusParamsSortCreated GetIntegrationStatusParamsSort = "created"
+	GetIntegrationStatusParamsSortName    GetIntegrationStatusParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationStatusParamsSort enum.
+func (e GetIntegrationStatusParamsSort) Valid() bool {
+	switch e {
+	case GetIntegrationStatusParamsSortCreated:
+		return true
+	case GetIntegrationStatusParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationStatusParamsOrder.
+const (
+	GetIntegrationStatusParamsOrderAsc  GetIntegrationStatusParamsOrder = "asc"
+	GetIntegrationStatusParamsOrderDesc GetIntegrationStatusParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationStatusParamsOrder enum.
+func (e GetIntegrationStatusParamsOrder) Valid() bool {
+	switch e {
+	case GetIntegrationStatusParamsOrderAsc:
+		return true
+	case GetIntegrationStatusParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetIntegrationDriversParamsDriverType.
 const (
 	GetIntegrationDriversParamsDriverTypeCUSTOM   GetIntegrationDriversParamsDriverType = "CUSTOM"
@@ -824,6 +1925,42 @@ func (e GetIntegrationDriversParamsDriverType) Valid() bool {
 	case GetIntegrationDriversParamsDriverTypeEXTERNAL:
 		return true
 	case GetIntegrationDriversParamsDriverTypeLOCAL:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationDriversParamsSort.
+const (
+	GetIntegrationDriversParamsSortCreated GetIntegrationDriversParamsSort = "created"
+	GetIntegrationDriversParamsSortName    GetIntegrationDriversParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationDriversParamsSort enum.
+func (e GetIntegrationDriversParamsSort) Valid() bool {
+	switch e {
+	case GetIntegrationDriversParamsSortCreated:
+		return true
+	case GetIntegrationDriversParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationDriversParamsOrder.
+const (
+	GetIntegrationDriversParamsOrderAsc  GetIntegrationDriversParamsOrder = "asc"
+	GetIntegrationDriversParamsOrderDesc GetIntegrationDriversParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationDriversParamsOrder enum.
+func (e GetIntegrationDriversParamsOrder) Valid() bool {
+	switch e {
+	case GetIntegrationDriversParamsOrderAsc:
+		return true
+	case GetIntegrationDriversParamsOrderDesc:
 		return true
 	default:
 		return false
@@ -853,19 +1990,55 @@ func (e GetIntegrationDriversCountParamsDriverType) Valid() bool {
 
 // Defines values for IntegrationDriverCommandParamsCmd.
 const (
-	CONNECTIONTEST IntegrationDriverCommandParamsCmd = "CONNECTION_TEST"
-	START          IntegrationDriverCommandParamsCmd = "START"
-	STOP           IntegrationDriverCommandParamsCmd = "STOP"
+	IntegrationDriverCommandParamsCmdCONNECTIONTEST IntegrationDriverCommandParamsCmd = "CONNECTION_TEST"
+	IntegrationDriverCommandParamsCmdSTART          IntegrationDriverCommandParamsCmd = "START"
+	IntegrationDriverCommandParamsCmdSTOP           IntegrationDriverCommandParamsCmd = "STOP"
 )
 
 // Valid indicates whether the value is a known member of the IntegrationDriverCommandParamsCmd enum.
 func (e IntegrationDriverCommandParamsCmd) Valid() bool {
 	switch e {
-	case CONNECTIONTEST:
+	case IntegrationDriverCommandParamsCmdCONNECTIONTEST:
 		return true
-	case START:
+	case IntegrationDriverCommandParamsCmdSTART:
 		return true
-	case STOP:
+	case IntegrationDriverCommandParamsCmdSTOP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationsParamsSort.
+const (
+	GetIntegrationsParamsSortCreated GetIntegrationsParamsSort = "created"
+	GetIntegrationsParamsSortName    GetIntegrationsParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationsParamsSort enum.
+func (e GetIntegrationsParamsSort) Valid() bool {
+	switch e {
+	case GetIntegrationsParamsSortCreated:
+		return true
+	case GetIntegrationsParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetIntegrationsParamsOrder.
+const (
+	GetIntegrationsParamsOrderAsc  GetIntegrationsParamsOrder = "asc"
+	GetIntegrationsParamsOrderDesc GetIntegrationsParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetIntegrationsParamsOrder enum.
+func (e GetIntegrationsParamsOrder) Valid() bool {
+	switch e {
+	case GetIntegrationsParamsOrderAsc:
+		return true
+	case GetIntegrationsParamsOrderDesc:
 		return true
 	default:
 		return false
@@ -910,19 +2083,73 @@ func (e ExecuteIntegrationCommandParamsCmd) Valid() bool {
 
 // Defines values for GetAvailableEntitiesFromInstanceParamsFilter.
 const (
-	ALL        GetAvailableEntitiesFromInstanceParamsFilter = "ALL"
-	CONFIGURED GetAvailableEntitiesFromInstanceParamsFilter = "CONFIGURED"
-	NEW        GetAvailableEntitiesFromInstanceParamsFilter = "NEW"
+	GetAvailableEntitiesFromInstanceParamsFilterALL        GetAvailableEntitiesFromInstanceParamsFilter = "ALL"
+	GetAvailableEntitiesFromInstanceParamsFilterCONFIGURED GetAvailableEntitiesFromInstanceParamsFilter = "CONFIGURED"
+	GetAvailableEntitiesFromInstanceParamsFilterNEW        GetAvailableEntitiesFromInstanceParamsFilter = "NEW"
 )
 
 // Valid indicates whether the value is a known member of the GetAvailableEntitiesFromInstanceParamsFilter enum.
 func (e GetAvailableEntitiesFromInstanceParamsFilter) Valid() bool {
 	switch e {
-	case ALL:
+	case GetAvailableEntitiesFromInstanceParamsFilterALL:
 		return true
-	case CONFIGURED:
+	case GetAvailableEntitiesFromInstanceParamsFilterCONFIGURED:
 		return true
-	case NEW:
+	case GetAvailableEntitiesFromInstanceParamsFilterNEW:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMacrosParamsSort.
+const (
+	GetMacrosParamsSortCreated GetMacrosParamsSort = "created"
+	GetMacrosParamsSortName    GetMacrosParamsSort = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetMacrosParamsSort enum.
+func (e GetMacrosParamsSort) Valid() bool {
+	switch e {
+	case GetMacrosParamsSortCreated:
+		return true
+	case GetMacrosParamsSortName:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMacrosParamsOrder.
+const (
+	GetMacrosParamsOrderAsc  GetMacrosParamsOrder = "asc"
+	GetMacrosParamsOrderDesc GetMacrosParamsOrder = "desc"
+)
+
+// Valid indicates whether the value is a known member of the GetMacrosParamsOrder enum.
+func (e GetMacrosParamsOrder) Valid() bool {
+	switch e {
+	case GetMacrosParamsOrderAsc:
+		return true
+	case GetMacrosParamsOrderDesc:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMacroReadinessParamsErrorPolicy.
+const (
+	GetMacroReadinessParamsErrorPolicyAbort     GetMacroReadinessParamsErrorPolicy = "abort"
+	GetMacroReadinessParamsErrorPolicyIgnoreAll GetMacroReadinessParamsErrorPolicy = "ignore_all"
+)
+
+// Valid indicates whether the value is a known member of the GetMacroReadinessParamsErrorPolicy enum.
+func (e GetMacroReadinessParamsErrorPolicy) Valid() bool {
+	switch e {
+	case GetMacroReadinessParamsErrorPolicyAbort:
+		return true
+	case GetMacroReadinessParamsErrorPolicyIgnoreAll:
 		return true
 	default:
 		return false
@@ -999,6 +2226,11 @@ type Activity struct {
 		// Editable - `true` / property missing: activity was created by UC Remote and can be edited.
 		// - `false`: activity was provided by an integration and cannot be edited.
 		Editable *bool `json:"editable,omitempty"`
+
+		// ErrorPolicy How entity command failures are handled when a sequence of this activity runs. Applies when the
+		// `activity.on` / `activity.off` / `activity.start` command carries no `error_policy` parameter; the
+		// command parameter overrides it. Reported as `continue_transition` when nothing is stored.
+		ErrorPolicy *SequenceErrorPolicy `json:"error_policy,omitempty"`
 
 		// IncludedEntities Included entities in an activity or macro. This object is writable from the client and persisted when saving.
 		//
@@ -1206,14 +2438,30 @@ type ActivityGroupOverview struct {
 	// State - `OFF`: No included activity is running.
 	// - `ACTIVE`: An included activity is running.
 	// - `RUNNING`: An included activity is currently running, e.g. either switching activities, or turning off.
-	// - `ERROR`: An included activity is in an error state.
+	// - `ERROR`: An included activity is in an error state, **and** no included activity is on or running.
+	//
+	// The group state answers whether something is happening in the group, so `RUNNING` and `ACTIVE` take
+	// precedence over `ERROR`. An activity state is not persisted and is only reset when that activity runs
+	// again, so an error would otherwise mark the group as faulty indefinitely — including while another
+	// activity in the group runs normally.
+	//
+	// The precise fault signal is the `state` of the individual activity, which is unchanged and returned in
+	// the same response.
 	State *ActivityGroupState `json:"state,omitempty"`
 }
 
 // ActivityGroupState - `OFF`: No included activity is running.
 // - `ACTIVE`: An included activity is running.
 // - `RUNNING`: An included activity is currently running, e.g. either switching activities, or turning off.
-// - `ERROR`: An included activity is in an error state.
+// - `ERROR`: An included activity is in an error state, **and** no included activity is on or running.
+//
+// The group state answers whether something is happening in the group, so `RUNNING` and `ACTIVE` take
+// precedence over `ERROR`. An activity state is not persisted and is only reset when that activity runs
+// again, so an error would otherwise mark the group as faulty indefinitely — including while another
+// activity in the group runs normally.
+//
+// The precise fault signal is the `state` of the individual activity, which is unchanged and returned in
+// the same response.
 type ActivityGroupState string
 
 // ActivityGroupUpdate Dedicated request object to update an existing activity group.
@@ -1266,7 +2514,32 @@ type ActivityGroups = []ActivityGroupOverview
 type ActivityOverview struct {
 	// Attributes Dynamic entity attributes set by the integration driver. These are key/value pairs, see [integration entity
 	// documentation](https://github.com/unfoldedcircle/core-api/tree/main/doc/entities) for detailed information.
-	Attributes *map[string]any `json:"attributes,omitempty"`
+	//
+	// While an activity or macro sequence is running, its entity additionally carries the progress attributes
+	// `step` (a `SequenceProgressStep`), `total_steps`, `timeout`, `skip_missing_entities`, `error_policy` and,
+	// for a nested run, `parent`. They exist only for the duration of the run and are never persisted.
+	Attributes *struct {
+		// Step The step an activity or macro sequence is executing, published in the `step` attribute of the entity's
+		// `entity_change` event and readable in the entity's `attributes` for as long as the run lasts.
+		//
+		// One event is emitted per executed step, in order and never coalesced, plus a final event carrying the run's
+		// state. A terminal `ERROR` event replays the step the run failed at, so a client that missed the progress
+		// events still learns where it stopped; a successful final event (`ON`, `OFF`, `COMPLETED`) carries no `step`
+		// at all.
+		//
+		// **Two frames.** `index` counts the run the engine actually executes; `authored_index` is the position of the
+		// same step in the sequence as stored. They differ whenever an activity-group switch prepends the power-off
+		// steps of the activity being switched away from, or omits the power-on steps of devices already on. Use
+		// `index` to correlate with a readiness report's `steps`, and `authored_index` to point at a row of the
+		// sequence being edited.
+		//
+		// ⚠️ These attributes exist only while a run is in progress and are **never persisted**: they are dropped from
+		// the entity when the run reaches its final state, and are gone after a restart.
+		//
+		//
+		// Examples: {"authored_index":3,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp"},"entity":{"integration_id":"uc.main","name":{"de":"Stehlampe","en":"Floor lamp"},"type":"switch"},"index":2,"type":"command"}, {"aborts_run":false,"authored_index":2,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.gone"},"error":"Not Found","error_code":404,"error_message":"entity not found","index":2,"skipped":true,"state":"ERROR","type":"command"}, {"aborts_run":false,"command":{"cmd_id":"media_player.off","entity_id":"denon.media_player.avr"},"error":"Service Unavailable","error_code":503,"error_message":"integration 'Denon AVR' (denon) is DISCONNECTED","index":1,"state":"ERROR","switch_from_index":1,"transition_from":"uc.main.listen_music","type":"command"}
+		Step *SequenceProgressStep `json:"step,omitempty"`
+	} `json:"attributes,omitempty"`
 
 	// Description Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -1324,10 +2597,12 @@ type ActivityOverviewEntityType string
 
 // ActivitySequences defines model for ActivitySequences.
 type ActivitySequences struct {
-	// Off Sequence of commands to execute.
+	// Off Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
+	// `delay`), which selects the step schema.
 	Off *CommandSequence `json:"off,omitempty"`
 
-	// On Sequence of commands to execute.
+	// On Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
+	// `delay`), which selects the step schema.
 	On *CommandSequence `json:"on,omitempty"`
 }
 
@@ -1375,6 +2650,10 @@ type ActivityUpdate struct {
 	Options *struct {
 		EntityIds *[]EntityId `json:"entity_ids,omitempty"`
 
+		// ErrorPolicy How entity command failures are handled when a sequence of this activity runs and the command carries no
+		// `error_policy` parameter. Same values as the command parameter; an unknown value is refused with `400`.
+		ErrorPolicy *SequenceErrorPolicy `json:"error_policy,omitempty"`
+
 		// PreventSleep Prevent the device to go to sleep while activity is on.
 		PreventSleep *bool `json:"prevent_sleep,omitempty"`
 
@@ -1403,11 +2682,38 @@ type ActivityUpdate struct {
 
 // ActivityUserInterface defines model for ActivityUserInterface.
 type ActivityUserInterface struct {
-	Pages *[]ActivityUserInterfacePage `json:"pages,omitempty"`
+	// Background Default background of the pages: a page without its own `background` shows this one. A page with its own
+	// background shows its own. Without this property, a page without its own background has no background.
+	Background *UiPageBackground            `json:"background,omitempty"`
+	Pages      *[]ActivityUserInterfacePage `json:"pages,omitempty"`
 }
 
 // ActivityUserInterfacePage defines model for ActivityUserInterfacePage.
 type ActivityUserInterfacePage struct {
+	// Background Background image of an activity or remote-entity user interface page. The image covers the whole screen of the
+	// Remote, behind the page title, the user interface items and the page indicator. A page without background has
+	// no `background` property; it shows the default background of its user interface
+	// (`ActivityUserInterface.background`), if one is set.
+	//
+	// The same object is used for the default background of all pages of an activity or remote-entity user
+	// interface.
+	//
+	// The image must be a `BackgroundImage` resource. A full-screen image has the size of the display: 480x800 pixels
+	// on the Remote 3 and 480x854 pixels on the Remote Two. A page stores one image for every model, and `scale`
+	// adapts it to the display, e.g. after a configuration is restored on the other model. The Remote doesn't check
+	// that the image resource exists; a missing image isn't shown.
+	//
+	// `scale`, `align` and `dim` are always returned, with their default value if they weren't set.
+	//
+	// A client must treat an unknown `scale` or `align` value like the default value, so that new values can be
+	// added later. The Remote rejects unknown values.
+	//
+	// A backup restore removes an invalid background with a warning and keeps the rest of the user interface.
+	//
+	//
+	// Examples: {"align":"center","dim":40,"image":"custom:living_room.jpg","scale":"fill"}
+	Background *UiPageBackground `json:"background,omitempty"`
+
 	// Grid Grid layout size.
 	Grid  GridSize            `json:"grid"`
 	Items []UserInterfaceItem `json:"items"`
@@ -1421,6 +2727,12 @@ type ActivityUserInterfacePage struct {
 
 // ActivityUserInterfacePageUpdate defines model for ActivityUserInterfacePageUpdate.
 type ActivityUserInterfacePageUpdate struct {
+	// Background Page background. If the property is omitted, the existing background is not changed. An object replaces the
+	// whole background: properties that are not set get their default value. `null`, or a background with an empty
+	// `image`, removes the background of the page; it then shows the default background of its user interface, if
+	// one is set. A page that is created without this property has no background of its own.
+	Background *UiPageBackground `json:"background"`
+
 	// Grid Grid layout size.
 	Grid *GridSize `json:"grid,omitempty"`
 
@@ -1430,6 +2742,14 @@ type ActivityUserInterfacePageUpdate struct {
 
 	// Name Optional page name
 	Name *string `json:"name,omitempty"`
+}
+
+// ActivityUserInterfaceUpdate defines model for ActivityUserInterfaceUpdate.
+type ActivityUserInterfaceUpdate struct {
+	// Background Default background of the pages. If the property is omitted, the existing default background is not
+	// changed. An object replaces the whole default background: properties that are not set get their default
+	// value. `null`, or a background with an empty `image`, removes the default background.
+	Background *UiPageBackground `json:"background"`
 }
 
 // AdminPin Optional administrator pin
@@ -1501,6 +2821,8 @@ type AvailableEntity struct {
 	Name LanguageText `json:"name"`
 
 	// Options Feature options. See entity documentation for available options.
+	//
+	// The secret options of a `webview` entity are never returned. See `WebviewOptions`.
 	Options *map[string]any `json:"options,omitempty"`
 }
 
@@ -1661,7 +2983,8 @@ type CfgAll struct {
 	PowerSaving *CfgPowerSaving `json:"power_saving,omitempty"`
 	Profile     *CfgProfile     `json:"profile,omitempty"`
 
-	// RestartRequired A configuration change requires a restart.
+	// RestartRequired A configuration change requires a restart to take effect. Set after a change of the BT
+	// peripheral connections, the WiFi band, or a configuration reset. Cleared by a restart.
 	RestartRequired *bool              `json:"restart_required,omitempty"`
 	SoftwareUpdate  *CfgSoftwareUpdate `json:"software_update,omitempty"`
 	Sound           *CfgSound          `json:"sound,omitempty"`
@@ -1669,6 +2992,13 @@ type CfgAll struct {
 	// Voice Voice control settings with enriched voice assistant configuration.
 	// No voice assistant is enabled if the `voice_assistant.active` object is missing.
 	Voice *CfgVoiceControl `json:"voice,omitempty"`
+
+	// Webview Global settings for all web views on the Remote: user-defined web views and web views from
+	// integrations. A change is reported with the `configuration_change` event.
+	//
+	// See the [web view entity documentation](https://github.com/unfoldedcircle/core-api/blob/main/doc/entities/entity_webview.md#global-web-view-settings)
+	// for more information.
+	Webview *CfgWebview `json:"webview,omitempty"`
 }
 
 // CfgBt defines model for CfgBt.
@@ -1845,6 +3175,12 @@ type CfgNetworkWifi struct {
 	// - `auto`: auto-configuration
 	// - `a`: 5 GHz
 	// - `b`: 2.4 GHz
+	//
+	// `a` is only accepted on devices whose `bands` list contains it. A device without a
+	// 5 GHz radio (Remote Two) treats `auto` and `b` alike.
+	//
+	// A band change takes effect after the next restart: the running WiFi connection is not
+	// touched and the configuration reports `restart_required` until the device restarts.
 	Band WifiBand `json:"band"`
 
 	// Bands Available WiFi bands
@@ -1865,6 +3201,12 @@ type CfgNetworkWifiUpdate struct {
 	// - `auto`: auto-configuration
 	// - `a`: 5 GHz
 	// - `b`: 2.4 GHz
+	//
+	// `a` is only accepted on devices whose `bands` list contains it. A device without a
+	// 5 GHz radio (Remote Two) treats `auto` and `b` alike.
+	//
+	// A band change takes effect after the next restart: the running WiFi connection is not
+	// touched and the configuration reports `restart_required` until the device restarts.
 	Band *WifiBand `json:"band,omitempty"`
 
 	// ScanIntervalSec Active WiFi scan interval in seconds. A value of 0 disables active scanning. Minimal interval is 10 seconds.
@@ -2033,7 +3375,117 @@ type CfgVoiceControlUpdate struct {
 	VoiceAssistant *CfgVoiceAssistantUpdate `json:"voice_assistant,omitempty"`
 }
 
-// CommandSequence Sequence of commands to execute.
+// CfgWebview Global settings for all web views on the Remote: user-defined web views and web views from
+// integrations. A change is reported with the `configuration_change` event.
+//
+// See the [web view entity documentation](https://github.com/unfoldedcircle/core-api/blob/main/doc/entities/entity_webview.md#global-web-view-settings)
+// for more information.
+type CfgWebview struct {
+	// AllowInvalidCertificates Allow invalid TLS certificates for all web views: self-signed certificates, expired certificates,
+	// certificates of an unknown certificate authority and certificates for another host name. Overrides the `tls`
+	// options of every web view entity, user-defined and from integrations. Applies to new connections.
+	//
+	// ⚠️ This turns off the certificate check for every page and every resource loaded by any web view, including
+	// third-party hosts like content delivery networks, embedded pages and redirect targets. A man-in-the-middle
+	// attack on any of these connections is not detected. The setting applies to the whole Remote: prefer the
+	// `tls` option of a web view entity, which only applies to the host of its `url` option.
+	AllowInvalidCertificates bool `json:"allow_invalid_certificates"`
+
+	// Buttons Function of the physical buttons in the fullscreen web view, for all web views: a `WebviewButtonAction` per
+	// button identifier (`WebviewButton`). A web view entity can change single buttons with its `buttons` option.
+	//
+	// The response contains every button of the Remote model which can be changed, with its configured action or
+	// its default action:
+	//
+	// | Button                                               | Default action                                      |
+	// |------------------------------------------------------|-----------------------------------------------------|
+	// | `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`    | key `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` |
+	// | `DPAD_MIDDLE`                                        | key `Enter`                                         |
+	// | `BACK`                                               | function `close`                                    |
+	// | `VOLUME_UP`, `VOLUME_DOWN`                           | function `zoom_in`, `zoom_out`                      |
+	// | `CHANNEL_UP`, `CHANNEL_DOWN`                         | function `page_up`, `page_down`                     |
+	// | `MENU`                                               | key `ContextMenu`                                   |
+	// | All other buttons                                    | `pass`                                              |
+	//
+	// `HOME`, `POWER` and `VOICE` have a fixed function and are not part of the settings, see `WebviewButton`.
+	//
+	// A backup of another Remote model only restores the buttons of the Remote model, like the button mappings of
+	// activities: the buttons which the model doesn't have are removed.
+	//
+	// Presets to set several buttons at once: `GET /cfg/webview/button_presets` and `get_webview_button_presets`, see
+	// `WebviewButtonPreset`.
+	//
+	//
+	// Examples: {"BACK":{"action":"function","function":"close"},"CHANNEL_DOWN":{"action":"function","function":"page_down"},"CHANNEL_UP":{"action":"function","function":"page_up"},"DPAD_DOWN":{"action":"key","key":"ArrowDown"},"DPAD_LEFT":{"action":"key","key":"ArrowLeft"},"DPAD_MIDDLE":{"action":"key","key":"Enter"},"DPAD_RIGHT":{"action":"key","key":"ArrowRight"},"DPAD_UP":{"action":"key","key":"ArrowUp"},"MENU":{"action":"key","key":"ContextMenu"},"MUTE":{"action":"pass"},"NEXT":{"action":"pass"},"PLAY":{"action":"pass"},"PREV":{"action":"pass"},"RECORD":{"action":"pass"},"STOP":{"action":"pass"},"VOLUME_DOWN":{"action":"function","function":"zoom_out"},"VOLUME_UP":{"action":"function","function":"zoom_in"}}
+	Buttons map[string]WebviewButtonAction `json:"buttons"`
+
+	// ColorScheme Sets the CSS media feature `prefers-color-scheme` for all web views. A page can query it, e.g. to show the
+	// matching theme of a dashboard. Only pages which support `prefers-color-scheme` react to it: it doesn't force
+	// a theme onto other pages, and it's not sent as an HTTP header.
+	ColorScheme CfgWebviewColorScheme `json:"color_scheme"`
+
+	// WebsiteData What happens with the website data when a web view is closed: when the fullscreen web view is closed, or
+	// when the activity user interface page with the web view widget is left. All web views share their website
+	// data, so a clear affects all of them.
+	// - `keep`: the website data is kept, also across restarts of the user interface and the Remote.
+	// - `clear_cache_on_close`: the HTTP cache is cleared.
+	// - `clear_all_on_close`: all website data is cleared: cookies, cache, local storage, IndexedDB and service
+	//   workers. Pages which rely on a cookie login ask to log in again. The configured credentials and cookies of
+	//   a web view entity are sent again automatically.
+	//
+	// Credentials entered in a login dialog are kept until the user interface restarts.
+	WebsiteData CfgWebviewWebsiteData `json:"website_data"`
+}
+
+// CfgWebviewColorScheme Sets the CSS media feature `prefers-color-scheme` for all web views. A page can query it, e.g. to show the
+// matching theme of a dashboard. Only pages which support `prefers-color-scheme` react to it: it doesn't force
+// a theme onto other pages, and it's not sent as an HTTP header.
+type CfgWebviewColorScheme string
+
+// CfgWebviewWebsiteData What happens with the website data when a web view is closed: when the fullscreen web view is closed, or
+// when the activity user interface page with the web view widget is left. All web views share their website
+// data, so a clear affects all of them.
+//   - `keep`: the website data is kept, also across restarts of the user interface and the Remote.
+//   - `clear_cache_on_close`: the HTTP cache is cleared.
+//   - `clear_all_on_close`: all website data is cleared: cookies, cache, local storage, IndexedDB and service
+//     workers. Pages which rely on a cookie login ask to log in again. The configured credentials and cookies of
+//     a web view entity are sent again automatically.
+//
+// Credentials entered in a login dialog are kept until the user interface restarts.
+type CfgWebviewWebsiteData string
+
+// CfgWebviewUpdate Update object for the global web view settings. A missing field keeps the old value.
+type CfgWebviewUpdate struct {
+	// AllowInvalidCertificates Allow invalid TLS certificates for all web views. See `CfgWebview` for the security implications.
+	AllowInvalidCertificates *bool `json:"allow_invalid_certificates,omitempty"`
+
+	// Buttons Changes of single buttons, merged with the configured buttons: a button which is not in the object keeps its
+	// action, an action replaces the action of the button, `null` resets the button to its default action. See
+	// `CfgWebview`.
+	//
+	// Only the buttons of the Remote model can be changed. A button which the model doesn't have, e.g. `MENU` on a
+	// Remote Two, an unknown button or a button with a fixed function (`HOME`, `POWER`, `VOICE`) is refused with
+	// error code `400` (`VALIDATION_ERROR`) with the field `buttons.<button>` and the code `INVALID`.
+	//
+	//
+	// Examples: {"VOLUME_DOWN":{"action":"pass"},"VOLUME_UP":{"action":"pass"}}, {"BACK":{"action":"function","function":"back_or_close"},"CHANNEL_UP":null}
+	Buttons *map[string]*WebviewButtonAction `json:"buttons,omitempty"`
+
+	// ColorScheme Color scheme for all web views. See `CfgWebview`.
+	ColorScheme *CfgWebviewUpdateColorScheme `json:"color_scheme,omitempty"`
+
+	// WebsiteData What happens with the website data when a web view is closed. See `CfgWebview`.
+	WebsiteData *CfgWebviewUpdateWebsiteData `json:"website_data,omitempty"`
+}
+
+// CfgWebviewUpdateColorScheme Color scheme for all web views. See `CfgWebview`.
+type CfgWebviewUpdateColorScheme string
+
+// CfgWebviewUpdateWebsiteData What happens with the website data when a web view is closed. See `CfgWebview`.
+type CfgWebviewUpdateWebsiteData string
+
+// CommandSequence Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
+// `delay`), which selects the step schema.
 type CommandSequence = []CommandSequence_Item
 
 // CommandSequence_Item defines model for CommandSequence.Item.
@@ -2100,10 +3552,18 @@ type ConfirmationPage struct {
 // CountryCode Two letter country code according to [ISO-3166-1-alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
 type CountryCode = string
 
-// CreateIntegrationSetup defines model for CreateIntegrationSetup.
+// CreateIntegrationSetup Start an integration driver setup session.
+//
+// A session has no maximum duration: it lives while the client keeps it alive, see the `keepalive`
+// operation and `keepalive_timeout_sec` in `IntegrationSetupInfo`.
 type CreateIntegrationSetup struct {
 	// DriverId Unique integration driver identifier, e.g. `homeassistant`, `homey`, etc.
 	DriverId DriverId `json:"driver_id"`
+
+	// Language Language of the user interface driving the setup. Passed to the integration driver with the setup start,
+	// so the driver can return page texts and error messages in this language only, instead of all languages
+	// it supports. Defaults to the configured language of the device.
+	Language *LanguageCode `json:"language,omitempty"`
 
 	// Name Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -2244,7 +3704,32 @@ type Entities = []Entity
 type Entity struct {
 	// Attributes Dynamic entity attributes set by the integration driver. These are key/value pairs, see [integration entity
 	// documentation](https://github.com/unfoldedcircle/core-api/tree/main/doc/entities) for detailed information.
-	Attributes *map[string]any `json:"attributes,omitempty"`
+	//
+	// While an activity or macro sequence is running, its entity additionally carries the progress attributes
+	// `step` (a `SequenceProgressStep`), `total_steps`, `timeout`, `skip_missing_entities`, `error_policy` and,
+	// for a nested run, `parent`. They exist only for the duration of the run and are never persisted.
+	Attributes *struct {
+		// Step The step an activity or macro sequence is executing, published in the `step` attribute of the entity's
+		// `entity_change` event and readable in the entity's `attributes` for as long as the run lasts.
+		//
+		// One event is emitted per executed step, in order and never coalesced, plus a final event carrying the run's
+		// state. A terminal `ERROR` event replays the step the run failed at, so a client that missed the progress
+		// events still learns where it stopped; a successful final event (`ON`, `OFF`, `COMPLETED`) carries no `step`
+		// at all.
+		//
+		// **Two frames.** `index` counts the run the engine actually executes; `authored_index` is the position of the
+		// same step in the sequence as stored. They differ whenever an activity-group switch prepends the power-off
+		// steps of the activity being switched away from, or omits the power-on steps of devices already on. Use
+		// `index` to correlate with a readiness report's `steps`, and `authored_index` to point at a row of the
+		// sequence being edited.
+		//
+		// ⚠️ These attributes exist only while a run is in progress and are **never persisted**: they are dropped from
+		// the entity when the run reaches its final state, and are gone after a restart.
+		//
+		//
+		// Examples: {"authored_index":3,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp"},"entity":{"integration_id":"uc.main","name":{"de":"Stehlampe","en":"Floor lamp"},"type":"switch"},"index":2,"type":"command"}, {"aborts_run":false,"authored_index":2,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.gone"},"error":"Not Found","error_code":404,"error_message":"entity not found","index":2,"skipped":true,"state":"ERROR","type":"command"}, {"aborts_run":false,"command":{"cmd_id":"media_player.off","entity_id":"denon.media_player.avr"},"error":"Service Unavailable","error_code":503,"error_message":"integration 'Denon AVR' (denon) is DISCONNECTED","index":1,"state":"ERROR","switch_from_index":1,"transition_from":"uc.main.listen_music","type":"command"}
+		Step *SequenceProgressStep `json:"step,omitempty"`
+	} `json:"attributes,omitempty"`
 
 	// Description Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -2290,6 +3775,13 @@ type Entity struct {
 	Name LanguageText `json:"name"`
 
 	// Options Feature options. See entity documentation for available options.
+	//
+	// The `user` object holds the user overrides of options, with the same option names. An override takes precedence
+	// over the option of the integration driver. It is kept if the driver provides an updated entity definition.
+	// See [user overrides](https://github.com/unfoldedcircle/core-api/blob/main/doc/entities/README.md#user-overrides).
+	//
+	// The secret option values of a `webview` entity are omitted in responses and events. See `WebviewOptions` for
+	// the only exception.
 	Options *map[string]any `json:"options,omitempty"`
 }
 
@@ -2347,9 +3839,51 @@ type EntityCmdParamEnum struct {
 type EntityCmdParamEnumType string
 
 // EntityCmdParamNumber Number value parameter with optional limits.
+//
+// The limits are either static values in this object, or they are loaded from the entity the command is configured
+// for with the `limits` object.
 type EntityCmdParamNumber struct {
 	// Default Default value to use, e.g. in a UI editor.
 	Default *float32 `json:"default,omitempty"`
+
+	// Limits Optional: load `min`, `max`, `step` and `unit` of this parameter from the entity the command is configured
+	// for, instead of using the static values of this object.
+	//
+	// The command metadata is defined per entity type and doesn't refer to a specific entity. The entity is given
+	// by the client context, e.g. the target entity of a button mapping, a UI item or a sequence step. This is
+	// used when the value range depends on the entity, e.g. the `min` and `max` options of a number entity.
+	//
+	// - `source` defines which object of the target entity holds the referenced properties.
+	// - The `min`, `max`, `step` and `unit` fields each name a property in that object. Only the named properties
+	//   are loaded: a field that is not set always uses the static value.
+	// - The static value is also used as fallback if the target entity doesn't have the named property, or if the
+	//   client doesn't know the target entity.
+	// - A referenced `min` or `max` property set to `null` means no lower or upper limit.
+	//
+	// Example: `{"source": "options", "min": "min_temperature"}` loads the minimum value from
+	// `options.min_temperature` of the target entity.
+	Limits *struct {
+		// Max Name of the property in the `source` object of the target entity holding the maximum value.
+		// E.g. `max` for a number entity or `max_temperature` for a climate entity.
+		Max *string `json:"max,omitempty"`
+
+		// Min Name of the property in the `source` object of the target entity holding the minimum value.
+		// E.g. `min` for a number entity or `min_temperature` for a climate entity.
+		Min *string `json:"min,omitempty"`
+
+		// Source Object of the target entity holding the referenced properties:
+		// - `options`: static entity options, provided by the integration driver in the entity definition.
+		// - `attributes`: current entity attributes. They can change at runtime with entity change events.
+		Source EntityCmdParamNumberLimitsSource `json:"source"`
+
+		// Step Name of the property in the `source` object of the target entity holding the step size.
+		// E.g. `step` for a number entity or `target_temperature_step` for a climate entity.
+		Step *string `json:"step,omitempty"`
+
+		// Unit Name of the property in the `source` object of the target entity holding the unit label.
+		// E.g. `unit` for a number entity.
+		Unit *string `json:"unit,omitempty"`
+	} `json:"limits,omitempty"`
 
 	// Max Maximal allowed value (inclusive).
 	Max *float32 `json:"max,omitempty"`
@@ -2380,6 +3914,11 @@ type EntityCmdParamNumber struct {
 	// Unit Optional unit label of the value.
 	Unit *string `json:"unit,omitempty"`
 }
+
+// EntityCmdParamNumberLimitsSource Object of the target entity holding the referenced properties:
+// - `options`: static entity options, provided by the integration driver in the entity definition.
+// - `attributes`: current entity attributes. They can change at runtime with entity change events.
+type EntityCmdParamNumberLimitsSource string
 
 // EntityCmdParamNumberType Parameter type.
 type EntityCmdParamNumberType string
@@ -2413,14 +3952,23 @@ type EntityCmdParamRegex struct {
 // EntityCmdParamRegexType Parameter type.
 type EntityCmdParamRegexType string
 
-// EntityCmdParamSelection Text value parameter with a selection list from another entity field.
+// EntityCmdParamSelection Text value parameter with a selection list loaded from the entity the command is configured for.
+//
+// The command metadata is defined per entity type and doesn't refer to a specific entity. The entity is given by the
+// client context, e.g. the target entity of a button mapping, a UI item or a sequence step.
 type EntityCmdParamSelection struct {
-	// Items Validation regex.
+	// Items Reference to the property of the target entity holding the selection list.
+	//
+	// Example: `{"source": "attributes", "field": "source_list"}` loads the selection list from
+	// `attributes.source_list` of the target entity.
 	Items struct {
-		// Field Field name in the source object containing an array of strings for the parameter selection
+		// Field Name of the property in the `source` object of the target entity containing an array of strings for the
+		// parameter selection. E.g. `source_list` for a media player entity.
 		Field string `json:"field"`
 
-		// Source Where to load the selection list from.
+		// Source Object of the target entity holding the referenced property:
+		// - `options`: static entity options, provided by the integration driver in the entity definition.
+		// - `attributes`: current entity attributes. They can change at runtime with entity change events.
 		Source EntityCmdParamSelectionItemsSource `json:"source"`
 	} `json:"items"`
 
@@ -2442,7 +3990,9 @@ type EntityCmdParamSelection struct {
 	Type EntityCmdParamSelectionType `json:"type"`
 }
 
-// EntityCmdParamSelectionItemsSource Where to load the selection list from.
+// EntityCmdParamSelectionItemsSource Object of the target entity holding the referenced property:
+// - `options`: static entity options, provided by the integration driver in the entity definition.
+// - `attributes`: current entity attributes. They can change at runtime with entity change events.
 type EntityCmdParamSelectionItemsSource string
 
 // EntityCmdParamSelectionType Parameter type.
@@ -2456,13 +4006,80 @@ type EntityCommand struct {
 	//
 	// This identifier may change at any time and may not be used for logic decisions in a client!
 	// If entity specific information is required, the entity object must be loaded from the `entity_id`.
+	//
+	// ### Stopping an activity or macro sequence
+	//
+	// `activity.stop` and `macro.stop` abort a sequence that is still running, whether it is an
+	// on-sequence, an off-sequence or a macro. The remaining steps are not executed and are not
+	// resumed later; commands already sent to a device are **not** reversed. Once the sequence
+	// has been aborted, the entity reports the `STOPPED` state.
+	//
+	// Stopping is idempotent: if no sequence is running for the entity, the request still
+	// succeeds and nothing is reported. This keeps a stop that races the natural end of a
+	// sequence from failing.
+	//
+	// The request is answered once the stopped sequence has fully wound down, so that a
+	// follow-up command cannot overlap with it at a shared device. Aborting a step that is
+	// already in flight can therefore delay the response by a few seconds.
+	//
+	// ### Web view commands
+	//
+	// The commands of a `webview` entity (`webview.open`, `webview.reload`, `webview.clear_cache`,
+	// `webview.clear_data`) work like other entity commands, including activity and macro sequences. The Core
+	// routes them to the locally installed user interface app, which executes them, and never to an
+	// integration driver. The user interface answers when it has accepted the command, not when the page has
+	// loaded. `webview.open` wakes the display.
 	CmdId string `json:"cmd_id"`
 
 	// EntityId Unique UC Remote identifier over all entities and integrations.
 	EntityId *EntityId `json:"entity_id,omitempty"`
 
 	// Params Optional command parameters as key / value pairs. See entity documentation for available parameters.
-	Params *map[string]any `json:"params,omitempty"`
+	//
+	// The parameters listed below are only interpreted by the activity and macro sequence commands
+	// (`activity.on`, `activity.off`, `activity.start`, `macro.run`) and are ignored by every other entity.
+	//
+	// They do **not** apply to `activity.stop` and `macro.stop`: those abort a running sequence
+	// instead of executing one, and take no parameters.
+	//
+	// If `error_policy` is omitted, an activity runs under the `error_policy` stored in its options, or under
+	// `continue_transition` when none is stored. A macro has no stored option and runs under `abort`;
+	// `continue_transition` is accepted for a macro but equals `abort`, since a macro run has no transition steps.
+	Params *EntityCommand_Params `json:"params,omitempty"`
+}
+
+// EntityCommand_Params Optional command parameters as key / value pairs. See entity documentation for available parameters.
+//
+// The parameters listed below are only interpreted by the activity and macro sequence commands
+// (`activity.on`, `activity.off`, `activity.start`, `macro.run`) and are ignored by every other entity.
+//
+// They do **not** apply to `activity.stop` and `macro.stop`: those abort a running sequence
+// instead of executing one, and take no parameters.
+//
+// If `error_policy` is omitted, an activity runs under the `error_policy` stored in its options, or under
+// `continue_transition` when none is stored. A macro has no stored option and runs under `abort`;
+// `continue_transition` is accepted for a macro but equals `abort`, since a macro run has no transition steps.
+type EntityCommand_Params struct {
+	// ErrorPolicy How entity command failures are handled while an activity or macro sequence runs.
+	//
+	// The policy applies per step class. *Transition steps* are the power-off commands of the activity an activity
+	// group is switching away from: they are prepended to the incoming activity's sequence and therefore run under
+	// the incoming activity's command, even though they belong to the outgoing one.
+	//
+	// - `abort`: any failing command aborts the sequence, transition steps included.
+	// - `continue_transition` (**default**): a failing transition step is continued past, so an unreachable device of
+	//   the activity being switched away from does not prevent the new activity from starting. The failure is still
+	//   reported: the outgoing activity ends in state `ERROR`, not `OFF`, because its devices may still be on. A
+	//   failing step of the activity's own sequence aborts it, as without a group switch.
+	// - `ignore_all`: no failing command aborts the sequence and none is reported — the run reaches its normal final
+	//   state and the outgoing activity of a group switch is reported `OFF` even if its power-off failed. Use this to
+	//   force a start past known-unreachable devices. A missing entity is skipped as well.
+	//
+	// A macro run has no transition steps: for `macro.run` and the macro readiness check, `continue_transition` is
+	// accepted but equals `abort`, and the run is reported under `abort`. A macro embedded in the power-off an
+	// activity group switch prepends runs under the activity's policy instead.
+	ErrorPolicy          *SequenceErrorPolicy `json:"error_policy,omitempty"`
+	AdditionalProperties map[string]any       `json:"-"`
 }
 
 // EntityCommandMetadata defines model for EntityCommandMetadata.
@@ -2502,8 +4119,67 @@ type EntityDeleteRequest struct {
 	IntegrationId *string   `json:"integration_id,omitempty"`
 }
 
+// EntityFeatureTarget Reference to a numeric entity feature which can be read and set, for example `light.dim` or
+// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget.
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md) for the
+// supported features and the default feature of each entity type.
+//
+// The feature must have a bounded value range: a number entity with option `min` or `max` set to `null` is rejected
+// with a validation error.
+type EntityFeatureTarget struct {
+	// EntityId Unique UC Remote identifier over all entities and integrations.
+	EntityId EntityId `json:"entity_id"`
+
+	// Feature The feature to control. One of the slider-capable features of the entity.
+	// The default slider feature of the entity type is controlled if not specified.
+	Feature *string `json:"feature,omitempty"`
+}
+
 // EntityId Unique UC Remote identifier over all entities and integrations.
 type EntityId = string
+
+// EntityOptionsUpdate Entity option changes. Only the user overrides in `user` can be changed, the options of the integration driver
+// can't be changed. Any other property is ignored.
+//
+// Only applied by the entity update operation, not when configuring an entity from an integration.
+//
+// Examples: {"user":{"decimals":1}}, {"user":{"decimals":null,"display_mode":"stepper"}}
+type EntityOptionsUpdate struct {
+	// User User overrides of entity options, merged key by key with the existing overrides:
+	// - A value sets the override, `null` removes it.
+	// - `null` instead of an object removes all overrides.
+	//
+	// Options which can be overridden:
+	// - `sensor` entity: `decimals` (integer 0..6).
+	// - `number` entity: `decimals` (integer 0..6), `display_mode` (`auto`, `slider`, `stepper`).
+	// - `webview` entity from an integration driver: `zoom` (integer 25..400), `reload_interval` (integer 0 or
+	//   10..86400), `show_navigation` (boolean), `device_api` (boolean), `buttons` (merged button by button, see
+	//   `WebviewUserOptions`).
+	//
+	// Other options or entity types are refused with a validation error: error code `400` (`VALIDATION_ERROR`)
+	// with the field `options.user.<option>` and the code `INVALID`. An invalid value is refused the same way.
+	// For an entity type without options which can be overridden, `user` can only be an empty object or `null`.
+	//
+	// A user-defined web view has no user overrides, like an entity type without options which can be
+	// overridden: its options are changed directly with `PATCH /webviews/{entityId}`.
+	User *map[string]any `json:"user"`
+}
+
+// EntityPowerState Power state of an entity.
+//
+// Examples: ON
+type EntityPowerState string
+
+// EntityStateUpdate Runtime power state correction of an entity. See "Set the power state of an entity" operation.
+//
+// Examples: {"state":"OFF"}
+type EntityStateUpdate struct {
+	// State Power state of an entity.
+	//
+	// Examples: ON
+	State EntityPowerState `json:"state"`
+}
 
 // EntityType Entity type
 type EntityType string
@@ -2539,6 +4215,15 @@ type EntityUpdateRequest struct {
 	// [IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) might be a solution. This would even
 	// support the various Swiss German dialects!
 	Name *LanguageText `json:"name,omitempty"`
+
+	// Options Entity option changes. Only the user overrides in `user` can be changed, the options of the integration driver
+	// can't be changed. Any other property is ignored.
+	//
+	// Only applied by the entity update operation, not when configuring an entity from an integration.
+	//
+	//
+	// Examples: {"user":{"decimals":1}}, {"user":{"decimals":null,"display_mode":"stepper"}}
+	Options *EntityOptionsUpdate `json:"options,omitempty"`
 }
 
 // FieldValidationError defines model for FieldValidationError.
@@ -2588,6 +4273,15 @@ type HealthStatus string
 //
 // An empty identifier, while updating the object, removes the existing icon.
 type IconIdentifier = string
+
+// ImageIdentifier Optional image identifier. The identifier consists of a prefix and a resource identifier, separated by `:`.
+// Available prefixes:
+// - `custom:` - custom image resource
+//
+// Other prefixes might be rejected by the service.
+//
+// An empty identifier, while updating the object, removes the existing image.
+type ImageIdentifier = string
 
 // IncludedActivity Minimal activity object to show the activity in a user interface with it's friendly name and icon.
 type IncludedActivity struct {
@@ -2846,6 +4540,9 @@ type IntegrationDriver struct {
 	// An empty identifier, while updating the object, removes the existing icon.
 	Icon *IconIdentifier `json:"icon,omitempty"`
 
+	// InstanceCount Response field only: number of integration instances of this driver.
+	InstanceCount *int `json:"instance_count,omitempty"`
+
 	// MinCoreApi Optional version check: minimum required core API version in the remote.
 	MinCoreApi *string `json:"min_core_api,omitempty"`
 
@@ -2863,8 +4560,8 @@ type IntegrationDriver struct {
 	// ReleaseDate Release date of the driver.
 	ReleaseDate *openapi_types.Date `json:"release_date,omitempty"`
 
-	// SetupDataSchema Settings definition page, e.g. to configure an integration driver.
-	SetupDataSchema *SettingsPage `json:"setup_data_schema,omitempty"`
+	// SetupDataSchema Driver setup metadata. `null` if the driver has no setup data schema.
+	SetupDataSchema *SettingsPage `json:"setup_data_schema"`
 
 	// Token Optional driver authentication token.
 	//
@@ -2902,6 +4599,9 @@ type IntegrationDriverInfo struct {
 	//
 	// An empty identifier, while updating the object, removes the existing icon.
 	Icon *IconIdentifier `json:"icon,omitempty"`
+
+	// InstanceCount Number of integration instances of this driver.
+	InstanceCount *int `json:"instance_count,omitempty"`
 
 	// Name Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -3012,17 +4712,106 @@ type IntegrationDrivers = []IntegrationDriverInfo
 // IntegrationId Unique integration instance identifier. Automatically created by the system when creating a new instance from a driver.
 type IntegrationId = string
 
-// IntegrationSetupError defines model for IntegrationSetupError.
+// IntegrationSetupError Why a setup ended in `state: ERROR`, or — for `INVALID_INPUT` — why the same input page is shown again.
+// The code is the machine-readable classifier; a driver may add a human-readable, language-specific
+// `error_message`.
+//
+//   - `NONE`: no error information available.
+//   - `NOT_FOUND`: the driver could not find the device or service to set up.
+//   - `CONNECTION_REFUSED`: the driver could not connect to the device or service.
+//   - `AUTHORIZATION_ERROR`: the device or service rejected the credentials or the pairing.
+//   - `TIMEOUT`: the keep-alive lease of the session expired without a renewal (see `keepalive_timeout_sec`),
+//     or the driver timed out while communicating with the device or service.
+//   - `DRIVER_UNAVAILABLE`: the integration driver is not running, not connected, or its connection could not be
+//     re-established. Check the integration driver service and start the setup again.
+//   - `INVALID_INPUT`: the provided user data was rejected. When reported together with
+//     `state: WAIT_USER_ACTION` and a `require_user_action` page, the setup continues and the user can correct
+//     the input.
+//   - `ABORTED`: the setup was stopped by a client.
+//   - `ALREADY_CONFIGURED`: the driver refused the setup because an integration instance already exists and no
+//     reconfiguration was requested.
+//   - `NOT_SUPPORTED`: the driver does not support the requested operation, e.g. reconfiguration.
+//   - `OTHER`: any other error, see `error_message` if provided.
 type IntegrationSetupError string
 
-// IntegrationSetupInfo Integration setup state
+// IntegrationSetupInfo Integration setup session state.
 type IntegrationSetupInfo struct {
+	// Error Why a setup ended in `state: ERROR`, or — for `INVALID_INPUT` — why the same input page is shown again.
+	// The code is the machine-readable classifier; a driver may add a human-readable, language-specific
+	// `error_message`.
+	//
+	// - `NONE`: no error information available.
+	// - `NOT_FOUND`: the driver could not find the device or service to set up.
+	// - `CONNECTION_REFUSED`: the driver could not connect to the device or service.
+	// - `AUTHORIZATION_ERROR`: the device or service rejected the credentials or the pairing.
+	// - `TIMEOUT`: the keep-alive lease of the session expired without a renewal (see `keepalive_timeout_sec`),
+	//   or the driver timed out while communicating with the device or service.
+	// - `DRIVER_UNAVAILABLE`: the integration driver is not running, not connected, or its connection could not be
+	//   re-established. Check the integration driver service and start the setup again.
+	// - `INVALID_INPUT`: the provided user data was rejected. When reported together with
+	//   `state: WAIT_USER_ACTION` and a `require_user_action` page, the setup continues and the user can correct
+	//   the input.
+	// - `ABORTED`: the setup was stopped by a client.
+	// - `ALREADY_CONFIGURED`: the driver refused the setup because an integration instance already exists and no
+	//   reconfiguration was requested.
+	// - `NOT_SUPPORTED`: the driver does not support the requested operation, e.g. reconfiguration.
+	// - `OTHER`: any other error, see `error_message` if provided.
 	Error *IntegrationSetupError `json:"error,omitempty"`
-	Id    string                 `json:"id"`
+
+	// ErrorMessage Optional human-readable description of the error, provided by the integration driver. Language-specific
+	// plain text (no Markdown): pick the user interface language, fall back to `en`, then to any entry, then to
+	// a text for the `error` code. Reported until the next state change.
+	ErrorMessage *LanguageText `json:"error_message,omitempty"`
+
+	// Id Setup session identifier, equals the `driver_id`.
+	Id string `json:"id"`
+
+	// KeepaliveTimeoutSec Keep-alive lease of the session in seconds. The session ends with `state: ERROR`, `error: TIMEOUT` if it
+	// is not renewed within this time. Renew it with the `keepalive` operation at most every third of this
+	// value, and immediately after the client application returns to the foreground. Providing user data also
+	// renews the lease; reading the status does not.
+	KeepaliveTimeoutSec int `json:"keepalive_timeout_sec"`
+
+	// Language Language the driver was asked to use for page texts and messages.
+	Language *LanguageCode `json:"language,omitempty"`
+
+	// Reconfigure The session reconfigures an already configured integration.
+	Reconfigure *bool `json:"reconfigure,omitempty"`
 
 	// RequireUserAction If set, the setup process waits for the specified user action.
 	RequireUserAction *IntegrationSetupInfo_RequireUserAction `json:"require_user_action,omitempty"`
-	State             IntegrationSetupState                   `json:"state"`
+
+	// SetupExpiresInSec Seconds left of the battery budget. Only set while `setup_limit_active` is `true`. The value can grow
+	// (the charger was removed again, which restarts the budget) or shrink (the battery level crossed a
+	// threshold), but a shrink never moves it to less than 60 seconds from the present.
+	SetupExpiresInSec *int `json:"setup_expires_in_sec,omitempty"`
+
+	// SetupLimitActive A maximum duration is in force for this session because the device runs on battery. While the device is
+	// charging there is no limit and this is `false`.
+	SetupLimitActive bool `json:"setup_limit_active"`
+
+	// SetupLimitReason Why a limit is in force. Only set while `setup_limit_active` is `true`.
+	// - `BATTERY`: the device runs on battery and the session gets the full budget.
+	// - `LOW_BATTERY`: the battery level shortened the budget.
+	SetupLimitReason *IntegrationSetupInfoSetupLimitReason `json:"setup_limit_reason,omitempty"`
+
+	// SetupLimitTotalSec The full battery budget the remaining time is measured against, e.g. `1800`. Only set while
+	// `setup_limit_active` is `true`, and it follows the battery level: crossing a threshold replaces it with
+	// the shorter budget of the new level. Use it as the denominator of a countdown, with
+	// `setup_expires_in_sec` as the numerator. It is not an elapsed-time reference: when a shortened budget
+	// was clamped to the minimum remaining time, `setup_limit_total_sec - setup_expires_in_sec` is less than
+	// the time the setup has actually been running on battery.
+	SetupLimitTotalSec *int `json:"setup_limit_total_sec,omitempty"`
+
+	// State State of a setup session:
+	// - `NEW`: the session is being prepared: the driver is started and connected if required. Only observable
+	//   through a status read, and only briefly.
+	// - `SETUP`: setup is running and configuring the integration.
+	// - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` for the
+	//   required user input. Provide the requested data with the user data operation.
+	// - `OK`: setup process has been completed successfully, the integration driver can now be used.
+	// - `ERROR`: the setup process failed. Check the `error` and `error_message` fields for more information.
+	State IntegrationSetupState `json:"state"`
 }
 
 // IntegrationSetupInfoRequireUserAction0 defines model for IntegrationSetupInfo.RequireUserAction.0.
@@ -3044,7 +4833,19 @@ type IntegrationSetupInfo_RequireUserAction struct {
 	union json.RawMessage
 }
 
-// IntegrationSetupState defines model for IntegrationSetupState.
+// IntegrationSetupInfoSetupLimitReason Why a limit is in force. Only set while `setup_limit_active` is `true`.
+// - `BATTERY`: the device runs on battery and the session gets the full budget.
+// - `LOW_BATTERY`: the battery level shortened the budget.
+type IntegrationSetupInfoSetupLimitReason string
+
+// IntegrationSetupState State of a setup session:
+//   - `NEW`: the session is being prepared: the driver is started and connected if required. Only observable
+//     through a status read, and only briefly.
+//   - `SETUP`: setup is running and configuring the integration.
+//   - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` for the
+//     required user input. Provide the requested data with the user data operation.
+//   - `OK`: setup process has been completed successfully, the integration driver can now be used.
+//   - `ERROR`: the setup process failed. Check the `error` and `error_message` fields for more information.
 type IntegrationSetupState string
 
 // IntegrationState defines model for IntegrationState.
@@ -3146,7 +4947,32 @@ type LanguageText map[string]string
 type Macro struct {
 	// Attributes Dynamic entity attributes set by the integration driver. These are key/value pairs, see [integration entity
 	// documentation](https://github.com/unfoldedcircle/core-api/tree/main/doc/entities) for detailed information.
-	Attributes *map[string]any `json:"attributes,omitempty"`
+	//
+	// While an activity or macro sequence is running, its entity additionally carries the progress attributes
+	// `step` (a `SequenceProgressStep`), `total_steps`, `timeout`, `skip_missing_entities`, `error_policy` and,
+	// for a nested run, `parent`. They exist only for the duration of the run and are never persisted.
+	Attributes *struct {
+		// Step The step an activity or macro sequence is executing, published in the `step` attribute of the entity's
+		// `entity_change` event and readable in the entity's `attributes` for as long as the run lasts.
+		//
+		// One event is emitted per executed step, in order and never coalesced, plus a final event carrying the run's
+		// state. A terminal `ERROR` event replays the step the run failed at, so a client that missed the progress
+		// events still learns where it stopped; a successful final event (`ON`, `OFF`, `COMPLETED`) carries no `step`
+		// at all.
+		//
+		// **Two frames.** `index` counts the run the engine actually executes; `authored_index` is the position of the
+		// same step in the sequence as stored. They differ whenever an activity-group switch prepends the power-off
+		// steps of the activity being switched away from, or omits the power-on steps of devices already on. Use
+		// `index` to correlate with a readiness report's `steps`, and `authored_index` to point at a row of the
+		// sequence being edited.
+		//
+		// ⚠️ These attributes exist only while a run is in progress and are **never persisted**: they are dropped from
+		// the entity when the run reaches its final state, and are gone after a restart.
+		//
+		//
+		// Examples: {"authored_index":3,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp"},"entity":{"integration_id":"uc.main","name":{"de":"Stehlampe","en":"Floor lamp"},"type":"switch"},"index":2,"type":"command"}, {"aborts_run":false,"authored_index":2,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.gone"},"error":"Not Found","error_code":404,"error_message":"entity not found","index":2,"skipped":true,"state":"ERROR","type":"command"}, {"aborts_run":false,"command":{"cmd_id":"media_player.off","entity_id":"denon.media_player.avr"},"error":"Service Unavailable","error_code":503,"error_message":"integration 'Denon AVR' (denon) is DISCONNECTED","index":1,"state":"ERROR","switch_from_index":1,"transition_from":"uc.main.listen_music","type":"command"}
+		Step *SequenceProgressStep `json:"step,omitempty"`
+	} `json:"attributes,omitempty"`
 
 	// Description Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -3203,7 +5029,8 @@ type Macro struct {
 		//   entity references the sequence(s), button mapping and user interface.
 		IncludedEntities *IncludedEntities `json:"included_entities,omitempty"`
 
-		// Sequence Sequence of commands to execute.
+		// Sequence Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
+		// `delay`), which selects the step schema.
 		Sequence *CommandSequence `json:"sequence,omitempty"`
 	} `json:"options"`
 }
@@ -3263,7 +5090,32 @@ type MacroFeature string
 type MacroOverview struct {
 	// Attributes Dynamic entity attributes set by the integration driver. These are key/value pairs, see [integration entity
 	// documentation](https://github.com/unfoldedcircle/core-api/tree/main/doc/entities) for detailed information.
-	Attributes *map[string]any `json:"attributes,omitempty"`
+	//
+	// While an activity or macro sequence is running, its entity additionally carries the progress attributes
+	// `step` (a `SequenceProgressStep`), `total_steps`, `timeout`, `skip_missing_entities`, `error_policy` and,
+	// for a nested run, `parent`. They exist only for the duration of the run and are never persisted.
+	Attributes *struct {
+		// Step The step an activity or macro sequence is executing, published in the `step` attribute of the entity's
+		// `entity_change` event and readable in the entity's `attributes` for as long as the run lasts.
+		//
+		// One event is emitted per executed step, in order and never coalesced, plus a final event carrying the run's
+		// state. A terminal `ERROR` event replays the step the run failed at, so a client that missed the progress
+		// events still learns where it stopped; a successful final event (`ON`, `OFF`, `COMPLETED`) carries no `step`
+		// at all.
+		//
+		// **Two frames.** `index` counts the run the engine actually executes; `authored_index` is the position of the
+		// same step in the sequence as stored. They differ whenever an activity-group switch prepends the power-off
+		// steps of the activity being switched away from, or omits the power-on steps of devices already on. Use
+		// `index` to correlate with a readiness report's `steps`, and `authored_index` to point at a row of the
+		// sequence being edited.
+		//
+		// ⚠️ These attributes exist only while a run is in progress and are **never persisted**: they are dropped from
+		// the entity when the run reaches its final state, and are gone after a restart.
+		//
+		//
+		// Examples: {"authored_index":3,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp"},"entity":{"integration_id":"uc.main","name":{"de":"Stehlampe","en":"Floor lamp"},"type":"switch"},"index":2,"type":"command"}, {"aborts_run":false,"authored_index":2,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.gone"},"error":"Not Found","error_code":404,"error_message":"entity not found","index":2,"skipped":true,"state":"ERROR","type":"command"}, {"aborts_run":false,"command":{"cmd_id":"media_player.off","entity_id":"denon.media_player.avr"},"error":"Service Unavailable","error_code":503,"error_message":"integration 'Denon AVR' (denon) is DISCONNECTED","index":1,"state":"ERROR","switch_from_index":1,"transition_from":"uc.main.listen_music","type":"command"}
+		Step *SequenceProgressStep `json:"step,omitempty"`
+	} `json:"attributes,omitempty"`
 
 	// Description Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
 	// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
@@ -3357,7 +5209,8 @@ type MacroUpdate struct {
 	Options *struct {
 		EntityIds *[]EntityId `json:"entity_ids,omitempty"`
 
-		// Sequence Sequence of commands to execute.
+		// Sequence Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
+		// `delay`), which selects the step schema.
 		Sequence *CommandSequence `json:"sequence,omitempty"`
 	} `json:"options,omitempty"`
 }
@@ -3393,6 +5246,348 @@ type MediaContentType = string
 // MediaSearchResponse defines model for MediaSearchResponse.
 type MediaSearchResponse = []SearchMediaItem
 
+// NumberWidgetDisplayMode Representation of a number widget:
+// - `auto`: the effective display mode of the entity. See the `display_mode` option of the number entity.
+// - `slider`: a slider. An unbounded number entity is shown as a stepper.
+// - `stepper`: a value field with decrement and increment buttons.
+type NumberWidgetDisplayMode string
+
+// ReadinessActivityGroup The activity group the checked activity belongs to, and what its other members are doing.
+//
+// Present only where the group shapes the plan — an activity `on` / `start` — so its absence there means the
+// activity is in no group rather than that nothing happened. A member's state decides both whether a switch
+// happens and which member it switches away from, so a report that named neither could not explain its own
+// plan: a sibling that is `OFF` produces no switch, one left in `STOPPED` or `ERROR` produces one.
+//
+// ⚠️ The members' states are a snapshot at `timestamp` and change on `entity_change`, **not** on the events
+// `depends_on` covers — that set is scoped to availability resources.
+type ReadinessActivityGroup struct {
+	GroupId string `json:"group_id"`
+
+	// Members The group's **other** members. The checked activity is this report's `entity_id` and is not repeated
+	// here. A member's state does not by itself say it will be switched away from — only `switch_from` names
+	// that one.
+	Members []ReadinessGroupMember `json:"members"`
+
+	// Name Friendly name of the group in the report's language.
+	Name string `json:"name"`
+
+	// TurnOffUnusedEntities The group's strategy for powering off the outgoing activity's unused devices, which decides whether a
+	// switch prepends any step at all.
+	TurnOffUnusedEntities ReadinessActivityGroupTurnOffUnusedEntities `json:"turn_off_unused_entities"`
+}
+
+// ReadinessActivityGroupTurnOffUnusedEntities The group's strategy for powering off the outgoing activity's unused devices, which decides whether a
+// switch prepends any step at all.
+type ReadinessActivityGroupTurnOffUnusedEntities string
+
+// ReadinessDependencies The availability resources the check consulted, whether or not each was available — the set the verdict
+// rests on. An `integration_state`, `dock_state` or `ir_emitter_state` event naming none of these cannot
+// change the report's verdict, so a client can re-check the reports that name the changed resource and leave
+// every other one alone. A resource listed here was consulted even where every step using it was ready: a
+// ready step carries no `reason` and therefore names no resource, which is why this set cannot be derived
+// from `steps`.
+//
+// ⚠️ **Availability only, and only at the integration/emitter level.** An entity's own state is not listed
+// here and can change the verdict on its own: an unreachable device blocks its step
+// (`ENTITY_UNAVAILABLE`), and which devices are already in their target state decides which power-on steps an
+// activity-group switch omits. Both arrive on `entity_change`, not on the three device events. A client that
+// must react to them re-checks on the `entity_change` events of the entities named in `steps` and `omitted`.
+type ReadinessDependencies struct {
+	// Bt The Bluetooth stack was consulted, i.e. a step sends through it. There is no Bluetooth state event yet,
+	// so a client re-checks such a report on its own schedule.
+	Bt bool `json:"bt"`
+
+	// DockIds The docks among `emitter_ids`. Best effort: an emitter the check could not resolve is listed as an
+	// emitter only, because nothing identifies it as a dock.
+	DockIds []string `json:"dock_ids"`
+
+	// EmitterIds IR emitters whose availability was consulted.
+	EmitterIds []string `json:"emitter_ids"`
+
+	// IntegrationIds Integration instances whose state was consulted. Entities of the internal integration need no
+	// integration and contribute nothing.
+	IntegrationIds []string `json:"integration_ids"`
+}
+
+// ReadinessEntityRef Entity identifier with its friendly name in the report's language.
+type ReadinessEntityRef struct {
+	EntityId string `json:"entity_id"`
+	Name     string `json:"name"`
+}
+
+// ReadinessGroupMember One other member of the checked activity's group.
+type ReadinessGroupMember struct {
+	EntityId string `json:"entity_id"`
+
+	// Name Friendly name in the report's language.
+	Name string `json:"name"`
+
+	// State State as the engine holds it. Not reduced to a flag: `OFF` and `STOPPED` differ in whether the member
+	// may have left devices on, which is what decides whether the next start switches away from it.
+	State ReadinessGroupMemberState `json:"state"`
+}
+
+// ReadinessGroupMemberState State as the engine holds it. Not reduced to a flag: `OFF` and `STOPPED` differ in whether the member
+// may have left devices on, which is what decides whether the next start switches away from it.
+type ReadinessGroupMemberState string
+
+// ReadinessOmittedStep One step of the stored sequence the run leaves out because its target is already in the state it would bring it
+// to. Deliberately not a `ReadinessStep`: it has no position in the predicted run, so it carries no `index`,
+// `part`, `ready`, `skipped` or `aborts_run` — every entry of `steps` is a step the run executes.
+type ReadinessOmittedStep struct {
+	// AuthoredIndex 1-based position in the stored sequence, the same frame as `ReadinessStep.authored_index`.
+	AuthoredIndex int `json:"authored_index"`
+
+	// CmdId The command as authored.
+	CmdId *string `json:"cmd_id,omitempty"`
+
+	// Delay Delay in milliseconds of an omitted delay step.
+	Delay *int `json:"delay,omitempty"`
+
+	// EntityId Target entity of an omitted command step.
+	EntityId *string `json:"entity_id,omitempty"`
+
+	// EntityType Entity type of the target, see the entity documentation.
+	EntityType *string `json:"entity_type,omitempty"`
+
+	// Name Friendly name of the target entity in the report's language.
+	Name *string `json:"name,omitempty"`
+
+	// Params Command parameters as authored.
+	Params *map[string]any `json:"params,omitempty"`
+
+	// Reason Always `ALREADY_IN_STATE`. A turn-on delay dropped together with the power-on step before it carries that
+	// step's `group_id`, so both belong to one cause.
+	Reason ReadinessReason          `json:"reason"`
+	Type   ReadinessOmittedStepType `json:"type"`
+}
+
+// ReadinessOmittedStepType defines model for ReadinessOmittedStep.Type.
+type ReadinessOmittedStepType string
+
+// ReadinessReason Why a step is blocked or skipped, with the details a client needs to explain it.
+type ReadinessReason struct {
+	// Code Why a step is blocked or skipped:
+	// - `ENTITY_NOT_FOUND`: the entity no longer exists; the run skips the step (`skipped: true`, never blocking).
+	// - `INTEGRATION_NOT_FOUND`: the entity's integration instance is not configured.
+	// - `INTEGRATION_DISABLED`: the integration instance is disabled.
+	// - `INTEGRATION_NOT_CONNECTED`: the integration driver is not connected; `state` carries the device state.
+	// - `IR_EMITTER_NOT_AVAILABLE`: the IR emitter the command is sent through is not available (dock disconnected,
+	//   integration disconnected, emitter not registered); `emitter_id`, `device_type` and, for a dock, `dock_id`.
+	// - `REMOTE_IR_OUTPUT_MISSING`: an internal IR remote-entity has no IR output configured.
+	// - `REMOTE_IR_OUTPUT_INVALID`: an internal IR remote-entity's configured IR output names a port the emitter
+	//   does not have — `port_id` carries it. Distinct from `REMOTE_IR_OUTPUT_MISSING`: an output *is* configured,
+	//   and the fix is a different port on the same device rather than a different device. The stored port is
+	//   validated when the remote is saved, but an emitter's port set can change afterwards (a dock's model or
+	//   port mask, a dock replaced under the same id, a restore from a backup taken against another dock), and a
+	//   send then fails on it.
+	// - `BT_NOT_CONNECTED`: the Bluetooth stack is not connected (internal BT remote-entity).
+	// - `ENTITY_UNAVAILABLE`: the target entity itself is unavailable — the system has lost the device even though
+	//   its integration is enabled and connected, e.g. an IP device that is powered off. `state` carries the
+	//   entity's state, and `integration_id` the integration to investigate at, where it is one a user can
+	//   configure. Only `UNAVAILABLE` blocks: `UNKNOWN` is what every device reads after a restart, since
+	//   entity attributes are never persisted, and `ERROR` on an activity describes a run that already failed and
+	//   does not stop a new one. Reported only when the step is not already blocked for its integration, its
+	//   emitter or Bluetooth, so losing one driver stays one cause rather than one per device.
+	// - `NESTING_LIMIT`: a nested activity or macro is not expanded because it is nested too deeply or starts itself
+	//   again.
+	// - `INVALID_COMMAND`: the step's command cannot be run by its entity — `activity.stop` as a sequence step, or a
+	//   `remote.*` command an integration's remote-entity does not accept. Reported only where the run would refuse
+	//   the command itself; internal remote-entities are not validated, by the engine or by the check.
+	// - `SEQUENCE_ALREADY_RUNNING`: the nested activity or macro this step would start is already running, so the
+	//   start would be refused. Its sequence is **not** expanded — the run fails at this step rather than executing
+	//   those steps, so they are not listed. Nothing is misconfigured: the target is busy. A step that *stops* a
+	//   target running a different command is not reported this way, because the engine preempts it instead.
+	// - `ALREADY_IN_STATE`: the step is left out of the run because its target is already in the state it would bring
+	//   it to. Only used in `omitted`, never for a step of the predicted run.
+	Code ReadinessReasonCode `json:"code"`
+
+	// DeviceType IR emitter type, e.g. `DOCK`, `EXTERNAL`, `INTERNAL`.
+	DeviceType *string `json:"device_type,omitempty"`
+	DockId     *string `json:"dock_id,omitempty"`
+
+	// DockName Friendly name of the dock, set for a `DOCK` emitter whose dock is known. The same value as `emitter_name`:
+	// a dock emitter is named after its dock.
+	DockName  *string `json:"dock_name,omitempty"`
+	EmitterId *string `json:"emitter_id,omitempty"`
+
+	// EmitterName Friendly name of the IR emitter. Absent when the emitter is no longer registered. Resolved for the report's
+	// language only for an emitter provided by an integration, which is an entity: a dock's name and the name of
+	// the remote's built-in emitter have no language variants and are returned as stored.
+	EmitterName *string `json:"emitter_name,omitempty"`
+
+	// GroupId Identifier of the underlying cause: equal for exactly those steps blocked or skipped by the same thing —
+	// one unavailable integration, one unavailable IR emitter, one disconnected Bluetooth stack, one missing
+	// entity — so every client groups a report into the same set of problems. **Opaque**: compare it for
+	// equality, never parse it. Its format is not part of the contract and may change.
+	//
+	//
+	// Examples: IR_EMITTER_NOT_AVAILABLE:uc.dock.living_room
+	GroupId string `json:"group_id"`
+
+	// IntegrationId The integration this reason is about: the one that is not configured, disabled or disconnected for an
+	// `INTEGRATION_*` code, and — for `ENTITY_UNAVAILABLE` — the integration behind the unreachable entity, so
+	// a client can offer it as the place to investigate.
+	//
+	// Absent for an entity of an internal integration (an internal infrared or Bluetooth remote, an activity,
+	// a macro): there is no integration a user can open, and a link to one would resolve to nothing.
+	IntegrationId *string `json:"integration_id,omitempty"`
+
+	// IntegrationName Friendly name of the integration in the report's language.
+	IntegrationName *string `json:"integration_name,omitempty"`
+
+	// Message English diagnostic containing the friendly names in the report's language. Clients localize the sentence
+	// from `code` and the detail fields.
+	Message string `json:"message"`
+
+	// PortId The configured IR output port that does not exist on the emitter. Only set for
+	// `REMOTE_IR_OUTPUT_INVALID`.
+	PortId *string `json:"port_id,omitempty"`
+
+	// State The state that made the step not ready: the integration's device state for an integration reason (e.g.
+	// `DISCONNECTED`), the entity's own state for `ENTITY_UNAVAILABLE`. The `code` says which.
+	State *string `json:"state,omitempty"`
+}
+
+// ReadinessReasonCode Why a step is blocked or skipped:
+//   - `ENTITY_NOT_FOUND`: the entity no longer exists; the run skips the step (`skipped: true`, never blocking).
+//   - `INTEGRATION_NOT_FOUND`: the entity's integration instance is not configured.
+//   - `INTEGRATION_DISABLED`: the integration instance is disabled.
+//   - `INTEGRATION_NOT_CONNECTED`: the integration driver is not connected; `state` carries the device state.
+//   - `IR_EMITTER_NOT_AVAILABLE`: the IR emitter the command is sent through is not available (dock disconnected,
+//     integration disconnected, emitter not registered); `emitter_id`, `device_type` and, for a dock, `dock_id`.
+//   - `REMOTE_IR_OUTPUT_MISSING`: an internal IR remote-entity has no IR output configured.
+//   - `REMOTE_IR_OUTPUT_INVALID`: an internal IR remote-entity's configured IR output names a port the emitter
+//     does not have — `port_id` carries it. Distinct from `REMOTE_IR_OUTPUT_MISSING`: an output *is* configured,
+//     and the fix is a different port on the same device rather than a different device. The stored port is
+//     validated when the remote is saved, but an emitter's port set can change afterwards (a dock's model or
+//     port mask, a dock replaced under the same id, a restore from a backup taken against another dock), and a
+//     send then fails on it.
+//   - `BT_NOT_CONNECTED`: the Bluetooth stack is not connected (internal BT remote-entity).
+//   - `ENTITY_UNAVAILABLE`: the target entity itself is unavailable — the system has lost the device even though
+//     its integration is enabled and connected, e.g. an IP device that is powered off. `state` carries the
+//     entity's state, and `integration_id` the integration to investigate at, where it is one a user can
+//     configure. Only `UNAVAILABLE` blocks: `UNKNOWN` is what every device reads after a restart, since
+//     entity attributes are never persisted, and `ERROR` on an activity describes a run that already failed and
+//     does not stop a new one. Reported only when the step is not already blocked for its integration, its
+//     emitter or Bluetooth, so losing one driver stays one cause rather than one per device.
+//   - `NESTING_LIMIT`: a nested activity or macro is not expanded because it is nested too deeply or starts itself
+//     again.
+//   - `INVALID_COMMAND`: the step's command cannot be run by its entity — `activity.stop` as a sequence step, or a
+//     `remote.*` command an integration's remote-entity does not accept. Reported only where the run would refuse
+//     the command itself; internal remote-entities are not validated, by the engine or by the check.
+//   - `SEQUENCE_ALREADY_RUNNING`: the nested activity or macro this step would start is already running, so the
+//     start would be refused. Its sequence is **not** expanded — the run fails at this step rather than executing
+//     those steps, so they are not listed. Nothing is misconfigured: the target is busy. A step that *stops* a
+//     target running a different command is not reported this way, because the engine preempts it instead.
+//   - `ALREADY_IN_STATE`: the step is left out of the run because its target is already in the state it would bring
+//     it to. Only used in `omitted`, never for a step of the predicted run.
+type ReadinessReasonCode string
+
+// ReadinessStep One step of the predicted run.
+type ReadinessStep struct {
+	// AbortsRun For a blocked step: whether the run would abort here under the checked `error_policy`. `false` when the
+	// policy continues past it — a transition step under `continue_transition`, or any step under `ignore_all`.
+	// Absent for ready and skipped steps.
+	AbortsRun *bool `json:"aborts_run,omitempty"`
+
+	// AuthoredIndex 1-based position of the same top-level step in the **stored** sequence — the counterpart of `index` in the
+	// sequence as authored, so a reported problem can be pointed at the row that causes it. Differs from `index`
+	// whenever an activity-group switch prepended transition steps or omitted power-on steps of devices already
+	// on. A step of a nested sequence carries the position of the parent step that starts it, exactly as `index`
+	// does; a transition step has no position in the checked sequence and carries none.
+	//
+	// It indexes the sequence **as stored when the check ran**: a client that edits the sequence afterwards must
+	// discard the report rather than re-use its positions.
+	AuthoredIndex *int `json:"authored_index,omitempty"`
+
+	// CmdId The command as the run dispatches it. A simple command of a remote-entity is reported as `remote.send`
+	// (internal IR remote) or `remote.send_cmd` (integration remote) with the simple command in `params.command`.
+	CmdId *string `json:"cmd_id,omitempty"`
+
+	// Delay Delay in milliseconds of a delay step.
+	Delay *int `json:"delay,omitempty"`
+
+	// EntityId Target entity of a command step.
+	EntityId *string `json:"entity_id,omitempty"`
+
+	// EntityType Entity type of the target, see the entity documentation.
+	EntityType *string `json:"entity_type,omitempty"`
+
+	// Index 1-based position in the top-level run — the same frame as `step.index` of the sequence progress events, so a
+	// report can be correlated with a later run. A step of a nested sequence carries the index of the parent step
+	// that starts it.
+	//
+	// ⚠️ Not the same frame as `total_steps`, which counts the entries of `steps`: nested steps share their
+	// parent's `index`, so "step {index} of {total_steps}" is never a valid sentence.
+	Index int `json:"index"`
+
+	// Name Friendly name of the target entity in the report's language. For an entity that no longer exists, its last
+	// known name as the checked activity or macro retained it, falling back to the entity identifier when none
+	// was retained.
+	Name *string `json:"name,omitempty"`
+
+	// NestedIndex 1-based position inside the nested sequence, for steps reached through `parents`.
+	NestedIndex *int `json:"nested_index,omitempty"`
+
+	// Params Command parameters as authored.
+	Params *map[string]any `json:"params,omitempty"`
+
+	// Parents The activities and macros this step was reached through, outermost first.
+	Parents *[]ReadinessEntityRef `json:"parents,omitempty"`
+
+	// Part Which part of the run a step belongs to:
+	// - `transition`: power-off step of the activity switched away from, prepended by the activity-group switch.
+	// - `sequence`: step of the checked activity's or macro's own sequence.
+	Part ReadinessStepPart `json:"part"`
+
+	// Ready The target can receive the command, or the run skips this step.
+	Ready bool `json:"ready"`
+
+	// Reason Why the step is blocked or skipped. Absent for a ready step.
+	Reason *ReadinessReason `json:"reason,omitempty"`
+
+	// Skipped The run skips this step because its entity no longer exists. Informational — a skipped step never blocks.
+	// Only present when `true`.
+	Skipped *bool `json:"skipped,omitempty"`
+
+	// SwitchFromIndex For a `transition` step: its 1-based position in the off-sequence of the activity named by
+	// `switch_from` — a different sequence from the one `authored_index` indexes, which is why it is its own
+	// field and why a transition step never carries `authored_index`.
+	//
+	// Only set where the activity-group switch took the step from that stored sequence, i.e. for the
+	// `in_off_sequence` and `run_off_sequence` strategies. Under `always` — **the default** — the power-off
+	// steps are synthesized from the outgoing activity's included entities and there is no row to point at,
+	// so the field is absent and a client can only link the activity itself.
+	SwitchFromIndex *int              `json:"switch_from_index,omitempty"`
+	Type            ReadinessStepType `json:"type"`
+}
+
+// ReadinessStepType defines model for ReadinessStep.Type.
+type ReadinessStepType string
+
+// ReadinessStepPart Which part of the run a step belongs to:
+// - `transition`: power-off step of the activity switched away from, prepended by the activity-group switch.
+// - `sequence`: step of the checked activity's or macro's own sequence.
+type ReadinessStepPart string
+
+// ReadinessSwitchFrom The activity an activity-group switch would switch away from, and the state that selected it — whether it is
+// running, or was left behind by a run that did not finish normally.
+//
+// Its own type rather than a `ReadinessEntityRef` with an optional state: that schema is also every nested
+// step's `parents` chain, where a state means nothing.
+type ReadinessSwitchFrom struct {
+	EntityId string `json:"entity_id"`
+
+	// Name Friendly name in the report's language.
+	Name  string                   `json:"name"`
+	State ReadinessSwitchFromState `json:"state"`
+}
+
+// ReadinessSwitchFromState defines model for ReadinessSwitchFrom.State.
+type ReadinessSwitchFromState string
+
 // RemoveTurnOnDelays - `previous_cmd_skipped`: Only remove delay steps if the previous step is skipped, because the entity is in a
 //
 //		power-on state.
@@ -3407,6 +5602,272 @@ type RemoveTurnOnDelays string
 //
 // A search media item may not contain any child `items`.
 type SearchMediaItem = BrowseMediaItem
+
+// SequenceErrorPolicy How entity command failures are handled while an activity or macro sequence runs.
+//
+// The policy applies per step class. *Transition steps* are the power-off commands of the activity an activity
+// group is switching away from: they are prepended to the incoming activity's sequence and therefore run under
+// the incoming activity's command, even though they belong to the outgoing one.
+//
+//   - `abort`: any failing command aborts the sequence, transition steps included.
+//   - `continue_transition` (**default**): a failing transition step is continued past, so an unreachable device of
+//     the activity being switched away from does not prevent the new activity from starting. The failure is still
+//     reported: the outgoing activity ends in state `ERROR`, not `OFF`, because its devices may still be on. A
+//     failing step of the activity's own sequence aborts it, as without a group switch.
+//   - `ignore_all`: no failing command aborts the sequence and none is reported — the run reaches its normal final
+//     state and the outgoing activity of a group switch is reported `OFF` even if its power-off failed. Use this to
+//     force a start past known-unreachable devices. A missing entity is skipped as well.
+//
+// A macro run has no transition steps: for `macro.run` and the macro readiness check, `continue_transition` is
+// accepted but equals `abort`, and the run is reported under `abort`. A macro embedded in the power-off an
+// activity group switch prepends runs under the activity's policy instead.
+type SequenceErrorPolicy string
+
+// SequenceProgressStep The step an activity or macro sequence is executing, published in the `step` attribute of the entity's
+// `entity_change` event and readable in the entity's `attributes` for as long as the run lasts.
+//
+// One event is emitted per executed step, in order and never coalesced, plus a final event carrying the run's
+// state. A terminal `ERROR` event replays the step the run failed at, so a client that missed the progress
+// events still learns where it stopped; a successful final event (`ON`, `OFF`, `COMPLETED`) carries no `step`
+// at all.
+//
+// **Two frames.** `index` counts the run the engine actually executes; `authored_index` is the position of the
+// same step in the sequence as stored. They differ whenever an activity-group switch prepends the power-off
+// steps of the activity being switched away from, or omits the power-on steps of devices already on. Use
+// `index` to correlate with a readiness report's `steps`, and `authored_index` to point at a row of the
+// sequence being edited.
+//
+// ⚠️ These attributes exist only while a run is in progress and are **never persisted**: they are dropped from
+// the entity when the run reaches its final state, and are gone after a restart.
+//
+// Examples: {"authored_index":3,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp"},"entity":{"integration_id":"uc.main","name":{"de":"Stehlampe","en":"Floor lamp"},"type":"switch"},"index":2,"type":"command"}, {"aborts_run":false,"authored_index":2,"command":{"cmd_id":"switch.on","entity_id":"uc.main.switch.gone"},"error":"Not Found","error_code":404,"error_message":"entity not found","index":2,"skipped":true,"state":"ERROR","type":"command"}, {"aborts_run":false,"command":{"cmd_id":"media_player.off","entity_id":"denon.media_player.avr"},"error":"Service Unavailable","error_code":503,"error_message":"integration 'Denon AVR' (denon) is DISCONNECTED","index":1,"state":"ERROR","switch_from_index":1,"transition_from":"uc.main.listen_music","type":"command"}
+type SequenceProgressStep struct {
+	// AbortsRun Whether the run stops at this step. Present only on a failed step, and carries the same meaning as the
+	// `aborts_run` of a `SequenceReadiness` step: `false` means the sequence's error policy lets the run
+	// continue past this failure, so the run still reaches its normal final state and this step is the only
+	// place the failure is reported.
+	//
+	// A failed step is not by itself a failed run — read this field before presenting one as fatal. The
+	// policy decides per step class: `abort` stops at any failure, `continue_transition` (the default)
+	// continues past a failed power-off step an activity-group switch prepended but stops at a failure of the
+	// sequence's own steps, and `ignore_all` continues past every failure.
+	AbortsRun *bool `json:"aborts_run,omitempty"`
+
+	// AuthoredIndex 1-based position of this step in the sequence as stored. Absent for a power-off step an activity-group
+	// switch prepended: that step belongs to the activity named by `transition_from` and has no position in
+	// the sequence being run.
+	//
+	// It indexes the sequence **as stored when the run started**; a client that edits the sequence meanwhile
+	// must stop using the positions of an in-flight run.
+	AuthoredIndex *int `json:"authored_index,omitempty"`
+
+	// Command The command of a `command` step, as authored.
+	//
+	// Examples: {"cmd_id":"light.on","entity_id":"hass.main.light.living-room","params":{"hue":180,"saturation":90}}
+	Command *EntityCommand `json:"command,omitempty"`
+
+	// Delay Delay in milliseconds of a `delay` step.
+	Delay *int `json:"delay,omitempty"`
+
+	// Entity Target entity of a `command` step. Only present once the entity has been resolved.
+	Entity *struct {
+		IntegrationId *string `json:"integration_id,omitempty"`
+
+		// Name Key value pairs of language texts. Key: ISO 639-1 code with optional country suffix to represent a `culture code`.
+		// Examples: `en`, `en_UK`, `en_US`, `de`, `de_CH`.
+		//
+		// If we need to support more regional differences within a country, then the
+		// [IETF language tag](https://en.wikipedia.org/wiki/IETF_language_tag) might be a solution. This would even
+		// support the various Swiss German dialects!
+		Name *LanguageText `json:"name,omitempty"`
+
+		// Type Entity type
+		Type *EntityType `json:"type,omitempty"`
+	} `json:"entity,omitempty"`
+
+	// Error Reason phrase of `error_code`.
+	//
+	// Examples: Not Found
+	Error *string `json:"error,omitempty"`
+
+	// ErrorCode HTTP-equivalent status code of the failure.
+	//
+	// Examples: 404
+	ErrorCode *int `json:"error_code,omitempty"`
+
+	// ErrorMessage English diagnostic of the failure.
+	ErrorMessage *string `json:"error_message,omitempty"`
+
+	// Index 1-based position in the run the engine executes — the same frame as the `index` of a
+	// `SequenceReadiness` step, so a report can be correlated with the run that follows it.
+	Index int `json:"index"`
+
+	// Skipped Present and `true` only on a step the run **walked past** because its target entity no longer exists.
+	// The step keeps its error detail, so a client learns which device was left out, but the run did not fail
+	// here and never stops here — an activity with a dangling entity starts by requirement.
+	//
+	// Read it, with `aborts_run`, before presenting a step as a failure. A skipped step is never the step a
+	// run failed at: a terminal `ERROR` event replays the step that actually stopped the run, never one that
+	// was skipped. Same field and meaning as a `SequenceReadiness` step's `skipped`.
+	Skipped *bool `json:"skipped,omitempty"`
+
+	// State `ERROR` when the step failed. Absent while the step is running or when it succeeded.
+	State *SequenceProgressStepState `json:"state,omitempty"`
+
+	// SwitchFromIndex 1-based position of this step in the **off-sequence of the activity named by `transition_from`** — a
+	// different sequence from the one `authored_index` indexes, which is why it is its own field. Set only on
+	// a prepended power-off step, and only where the switch took that step from a stored off-sequence:
+	// under the default group strategy the power-off steps are synthesized from the outgoing activity's
+	// included entities and there is no row to point at.
+	//
+	// Same field and meaning as a `SequenceReadiness` step's `switch_from_index`.
+	SwitchFromIndex *int `json:"switch_from_index,omitempty"`
+
+	// TransitionFrom Entity identifier of the activity being switched away from, set only on a power-off step an
+	// activity-group switch prepended, so a failure can be attributed to the activity being left rather than
+	// to the one being started.
+	//
+	// Its **presence is the step's class**: a step that carries it was prepended by an activity-group switch,
+	// one that does not belongs to the sequence being run. There is no separate class field and none is
+	// needed — a nested run never performs group logic, so no nested step is ever a prepended one. It
+	// corresponds to `part` of a `SequenceReadiness` step.
+	TransitionFrom *string                  `json:"transition_from,omitempty"`
+	Type           SequenceProgressStepType `json:"type"`
+}
+
+// SequenceProgressStepState `ERROR` when the step failed. Absent while the step is running or when it succeeded.
+type SequenceProgressStepState string
+
+// SequenceProgressStepType defines model for SequenceProgressStep.Type.
+type SequenceProgressStepType string
+
+// SequenceReadiness Readiness report of an activity command or macro run: the steps the run would execute right now and whether
+// every target can receive its command. `ready` is the single verdict a client needs — `true` if the run would
+// start and reach its final state, i.e. no blocked step would abort it under `error_policy` (`aborting_steps` is
+// `0`). Blocked steps the policy continues past — a transition step under `continue_transition`, any step under
+// `ignore_all` — do not make it `false`; `blocked_steps` and the per-step `ready` / `reason` still show which
+// devices would not be reached. A step whose entity no longer exists is *skipped* (as the run skips it) and never
+// blocks.
+//
+// `steps` is the predicted run and nothing else. A step of the stored sequence the run leaves out because its
+// target is already in the state it would bring it to — an activity-group switch drops the power-on steps of
+// devices already on, and the turn-on delays behind them — is reported in `omitted` instead, so the report can
+// be reconciled with the sequence as authored. Every step, executed or omitted, carries the position it has in
+// that stored sequence (`authored_index`).
+//
+// The report is a snapshot of the current device, integration, dock and Bluetooth state taken at `timestamp`.
+// `depends_on` names the resources that snapshot rests on, so an `integration_state`, `dock_state` or
+// `ir_emitter_state` event naming none of them cannot change this report's verdict and need not invalidate it.
+//
+// Examples: {"aborting_steps":0,"activity_group":{"group_id":"1ef02dc9-9054-45f8-a0ea-ae519cc88f0f","members":[{"entity_id":"uc.main.listen_music","name":"Musik hören","state":"ON"},{"entity_id":"uc.main.watch_apple_tv","name":"Apple TV schauen","state":"STOPPED"}],"name":"Wohnzimmer","turn_off_unused_entities":"always"},"blocked_steps":1,"cmd_id":"activity.on","depends_on":{"bt":false,"dock_ids":["uc.dock.living_room"],"emitter_ids":["uc.dock.living_room"],"integration_ids":["denon"]},"entity_id":"uc.main.watch_tv","entity_type":"activity","error_policy":"continue_transition","lang":"de","name":"Fernsehen","omitted":[{"authored_index":1,"cmd_id":"switch.on","entity_id":"uc.main.switch.floor_lamp","entity_type":"switch","name":"Stehlampe","reason":{"code":"ALREADY_IN_STATE","group_id":"ALREADY_IN_STATE:uc.main.switch.floor_lamp","message":"'Stehlampe' (uc.main.switch.floor_lamp) is already on: the step is not run"},"type":"command"}],"omitted_steps":1,"ready":true,"skipped_steps":1,"steps":[{"aborts_run":false,"cmd_id":"media_player.off","entity_id":"denon.media_player.avr","entity_type":"media_player","index":1,"name":"Denon AVR","part":"transition","ready":false,"reason":{"code":"INTEGRATION_NOT_CONNECTED","group_id":"INTEGRATION_NOT_CONNECTED:denon","integration_id":"denon","integration_name":"Denon AVR","message":"integration 'Denon AVR' (denon) is DISCONNECTED","state":"DISCONNECTED"},"switch_from_index":2,"type":"command"},{"authored_index":2,"cmd_id":"remote.send","entity_id":"uc.main.remote.tv","entity_type":"remote","index":2,"name":"Fernseher","params":{"command":"POWER_ON"},"part":"sequence","ready":true,"type":"command"},{"authored_index":3,"delay":2000,"index":3,"part":"sequence","ready":true,"type":"delay"},{"authored_index":4,"cmd_id":"switch.on","entity_id":"uc.main.switch.old_lamp","index":4,"name":"Alte Lampe","nested_index":1,"parents":[{"entity_id":"uc.main.macro.lights","name":"Licht"}],"part":"sequence","ready":true,"reason":{"code":"ENTITY_NOT_FOUND","group_id":"ENTITY_NOT_FOUND:uc.main.switch.old_lamp","message":"entity 'Alte Lampe' (uc.main.switch.old_lamp) no longer exists: the step is skipped"},"skipped":true,"type":"command"}],"switch_from":{"entity_id":"uc.main.listen_music","name":"Musik hören","state":"ON"},"timestamp":"2026-08-31T09:14:22.481Z","total_steps":4,"transition_steps":1}
+type SequenceReadiness struct {
+	// AbortingSteps Number of blocked steps at which the run would abort under `error_policy`.
+	AbortingSteps int `json:"aborting_steps"`
+
+	// ActivityGroup The activity group the checked activity belongs to, and what its other members are doing.
+	//
+	// Present only where the group shapes the plan — an activity `on` / `start` — so its absence there means the
+	// activity is in no group rather than that nothing happened. A member's state decides both whether a switch
+	// happens and which member it switches away from, so a report that named neither could not explain its own
+	// plan: a sibling that is `OFF` produces no switch, one left in `STOPPED` or `ERROR` produces one.
+	//
+	// ⚠️ The members' states are a snapshot at `timestamp` and change on `entity_change`, **not** on the events
+	// `depends_on` covers — that set is scoped to availability resources.
+	ActivityGroup *ReadinessActivityGroup `json:"activity_group,omitempty"`
+
+	// BlockedSteps Number of steps with `ready: false`, nested steps included.
+	BlockedSteps int `json:"blocked_steps"`
+
+	// CmdId The checked command.
+	//
+	// Examples: activity.on, activity.off, macro.run
+	CmdId string `json:"cmd_id"`
+
+	// DependsOn The availability resources the check consulted, whether or not each was available — the set the verdict
+	// rests on. An `integration_state`, `dock_state` or `ir_emitter_state` event naming none of these cannot
+	// change the report's verdict, so a client can re-check the reports that name the changed resource and leave
+	// every other one alone. A resource listed here was consulted even where every step using it was ready: a
+	// ready step carries no `reason` and therefore names no resource, which is why this set cannot be derived
+	// from `steps`.
+	//
+	// ⚠️ **Availability only, and only at the integration/emitter level.** An entity's own state is not listed
+	// here and can change the verdict on its own: an unreachable device blocks its step
+	// (`ENTITY_UNAVAILABLE`), and which devices are already in their target state decides which power-on steps an
+	// activity-group switch omits. Both arrive on `entity_change`, not on the three device events. A client that
+	// must react to them re-checks on the `entity_change` events of the entities named in `steps` and `omitted`.
+	DependsOn ReadinessDependencies `json:"depends_on"`
+
+	// EntityId Activity or macro entity identifier.
+	EntityId   string                      `json:"entity_id"`
+	EntityType SequenceReadinessEntityType `json:"entity_type"`
+
+	// ErrorPolicy The error policy the run was checked against, resolved as the start command resolves it: the request's
+	// `error_policy`, else the activity's stored `error_policy` option, else `continue_transition`. For a macro
+	// this is `abort` or `ignore_all`: a macro run has no transition steps, so `continue_transition` collapses
+	// to `abort`.
+	ErrorPolicy SequenceReadinessErrorPolicy `json:"error_policy"`
+
+	// Lang Language every friendly name in this report was resolved for.
+	//
+	// Examples: de
+	Lang string `json:"lang"`
+
+	// Name Friendly name of the checked activity or macro in the report's language, so a client can title the report
+	// without a second lookup. Falls back to `entity_id` when the entity has no name at all.
+	//
+	//
+	// Examples: Fernsehen
+	Name string `json:"name"`
+
+	// Omitted Steps of the stored sequence the run leaves out because their target is already in the state they would
+	// bring it to. Empty unless an activity-group switch drops power-on steps of devices already reported on.
+	Omitted []ReadinessOmittedStep `json:"omitted"`
+
+	// OmittedSteps Number of entries in `omitted`. Not part of the frame above: an omitted step is not executed and is
+	// therefore neither a blocked nor a skipped step.
+	OmittedSteps int `json:"omitted_steps"`
+
+	// Ready `true` if no blocked step would abort the run under `error_policy`, i.e. `aborting_steps` is `0`.
+	Ready bool `json:"ready"`
+
+	// SkippedSteps Number of skipped steps, nested steps included.
+	SkippedSteps int `json:"skipped_steps"`
+
+	// Steps Every step of the predicted run, in execution order, nested sequences expanded in place.
+	Steps []ReadinessStep `json:"steps"`
+
+	// SwitchFrom The activity an activity-group switch would switch away from, with the state that selected it. Present
+	// **only** when a switch is planned: it is what `part: transition` steps and `switch_from_index` refer to.
+	// Absent means no member qualified — `activity_group.members` then says why.
+	SwitchFrom *ReadinessSwitchFrom `json:"switch_from,omitempty"`
+
+	// Timestamp When the check was performed, in the same clock and format the WebSocket event stream stamps its events
+	// with (`ts`), so a stored report can be compared against a later `integration_state`, `dock_state` or
+	// `ir_emitter_state` event.
+	//
+	//
+	// Examples: 2026-08-31T09:14:22.481Z
+	Timestamp time.Time `json:"timestamp"`
+
+	// TotalSteps Number of entries in `steps`, i.e. every step the run would execute with nested sequences expanded. Every
+	// step count except `omitted_steps` is in this same frame, so they can be compared and subtracted without
+	// converting between frames.
+	TotalSteps int `json:"total_steps"`
+
+	// TransitionSteps Number of leading `steps` entries with `part: transition` — the power-off steps prepended by an
+	// activity-group switch, nested sequences expanded. Only set for an activity `on` / `start` command while
+	// another activity of the same group is on.
+	TransitionSteps int `json:"transition_steps"`
+}
+
+// SequenceReadinessEntityType defines model for SequenceReadiness.EntityType.
+type SequenceReadinessEntityType string
+
+// SequenceReadinessErrorPolicy The error policy the run was checked against, resolved as the start command resolves it: the request's
+// `error_policy`, else the activity's stored `error_policy` option, else `continue_transition`. For a macro
+// this is `abort` or `ignore_all`: a macro run has no transition steps, so `continue_transition` collapses
+// to `abort`.
+type SequenceReadinessErrorPolicy string
 
 // SequenceState State of an Activity or Macro sequence:
 // - `RUNNING`: Sequence is currently running
@@ -3569,6 +6030,34 @@ type SettingsValues map[string]string
 // SimpleId Simple string identifier, also usable as URL parameter or file identifier
 type SimpleId = string
 
+// SliderColor Fill color of the slider. The colors are roles of the Remote UI theme, not fixed color values.
+//   - `auto`: the default of the entity feature.
+//   - `neutral`: the primary foreground color of the theme.
+//   - `entity`: the current color of the light. Only for the `light.dim` feature of a light with the `color` feature, other features use `auto`. A light without the `color` feature uses `neutral`.
+//   - `gradient`: the data gradient of the entity feature, e.g. cool to warm for a color temperature. Features without
+//     a gradient use `neutral`.
+type SliderColor string
+
+// SliderFill How the value is drawn on the slider track:
+// - `auto`: the default of the entity feature.
+// - `start`: fill from the minimum end to the value.
+// - `center`: fill from 0 to the value. Only if the value range includes 0, otherwise `start` is used.
+// - `cursor`: no fill, only a marker at the value.
+type SliderFill string
+
+// SliderStyle Visual style of the slider:
+//   - `default`: thin slider, a rounded track with a fill up to the value. The label and value are shown above the
+//     track.
+//   - `bar`: level bar, the whole widget is the track. The label, value and icons are drawn inside the bar.
+//   - `buttons`: stepper, the value between a decrease and an increase button. The `update_mode`, `icon_min`,
+//     `icon_max`, `color` and `fill` properties have no effect.
+type SliderStyle string
+
+// SliderUpdateMode When the slider value is sent to the entity:
+// - `on_release`: the value is sent once when the slider is released.
+// - `live`: values are sent while moving the slider, throttled by the remote, and the final value on release.
+type SliderUpdateMode string
+
 // StaticButtonColor Static color settings for given zones, if supported by the device.
 type StaticButtonColor struct {
 	// Rgb The overall rgb color value for the specified zones [int, int, int].
@@ -3576,16 +6065,6 @@ type StaticButtonColor struct {
 
 	// Zones The enabled backlight zones. All zones are enabled if no zones are set.
 	Zones *[]string `json:"zones,omitempty"`
-}
-
-// TouchSliderTarget The target entity feature to control.
-type TouchSliderTarget struct {
-	// EntityId Unique UC Remote identifier over all entities and integrations.
-	EntityId EntityId `json:"entity_id"`
-
-	// Feature The feature to control. One of the listed entity features.
-	// The default slider feature is controlled if not specified.
-	Feature *string `json:"feature,omitempty"`
 }
 
 // TouchSliderUiCfg Remote 3 touch slider configuration. Assign the touch slider to a specific entity feature on a UI screen.
@@ -3600,8 +6079,15 @@ type TouchSliderUiCfg struct {
 	// This affects the optional `target` configuration and the default slider feature.
 	Enabled bool `json:"enabled"`
 
-	// Target The target entity feature to control.
-	Target *TouchSliderTarget `json:"target,omitempty"`
+	// Target Reference to a numeric entity feature which can be read and set, for example `light.dim` or
+	// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget.
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md) for the
+	// supported features and the default feature of each entity type.
+	//
+	// The feature must have a bounded value range: a number entity with option `min` or `max` set to `null` is rejected
+	// with a validation error.
+	Target *EntityFeatureTarget `json:"target,omitempty"`
 }
 
 // TurnOffUnusedEntities - `always`: Always turn off unused entities in the previous activity.
@@ -3613,7 +6099,74 @@ type TouchSliderUiCfg struct {
 //	  - `never`: Never turn off entities in the previous activity.
 type TurnOffUnusedEntities string
 
-// UserInterfaceItem A user interface item is either an icon, text, sensor value or media information from a media-player entity.
+// UiPageBackground Background image of an activity or remote-entity user interface page. The image covers the whole screen of the
+// Remote, behind the page title, the user interface items and the page indicator. A page without background has
+// no `background` property; it shows the default background of its user interface
+// (`ActivityUserInterface.background`), if one is set.
+//
+// The same object is used for the default background of all pages of an activity or remote-entity user
+// interface.
+//
+// The image must be a `BackgroundImage` resource. A full-screen image has the size of the display: 480x800 pixels
+// on the Remote 3 and 480x854 pixels on the Remote Two. A page stores one image for every model, and `scale`
+// adapts it to the display, e.g. after a configuration is restored on the other model. The Remote doesn't check
+// that the image resource exists; a missing image isn't shown.
+//
+// `scale`, `align` and `dim` are always returned, with their default value if they weren't set.
+//
+// A client must treat an unknown `scale` or `align` value like the default value, so that new values can be
+// added later. The Remote rejects unknown values.
+//
+// A backup restore removes an invalid background with a warning and keeps the rest of the user interface.
+//
+// Examples: {"align":"center","dim":40,"image":"custom:living_room.jpg","scale":"fill"}
+type UiPageBackground struct {
+	// Align Vertical position of the background image: which part is kept when the image is cut off, or where a black area
+	// remains.
+	// - `top`: the top edge of the image is at the top of the screen.
+	// - `center`: the image is centered vertically.
+	// - `bottom`: the bottom edge of the image is at the bottom of the screen.
+	Align *UiPageBackgroundAlign `json:"align,omitempty"`
+
+	// Dim Darkening of the image in percent, so that the items of the page stay readable: a black layer with this
+	// opacity is drawn over the image. `0` shows the image unchanged.
+	Dim *int `json:"dim,omitempty"`
+
+	// Image Optional image identifier. The identifier consists of a prefix and a resource identifier, separated by `:`.
+	// Available prefixes:
+	// - `custom:` - custom image resource
+	//
+	// Other prefixes might be rejected by the service.
+	//
+	// An empty identifier, while updating the object, removes the existing image.
+	Image ImageIdentifier `json:"image"`
+
+	// Scale How the background image is fitted to the screen. The aspect ratio of the image is always kept, and the image is
+	// always centered horizontally.
+	// - `fill`: the image is scaled to cover the whole screen. The parts outside the screen are cut off.
+	// - `fit`: the image is scaled to fit completely on the screen. The remaining area is black.
+	// - `none`: the image is shown in its original size. The parts outside the screen are cut off, a remaining area is
+	//   black.
+	Scale *UiPageBackgroundScale `json:"scale,omitempty"`
+}
+
+// UiPageBackgroundAlign Vertical position of the background image: which part is kept when the image is cut off, or where a black area
+// remains.
+// - `top`: the top edge of the image is at the top of the screen.
+// - `center`: the image is centered vertically.
+// - `bottom`: the bottom edge of the image is at the bottom of the screen.
+type UiPageBackgroundAlign string
+
+// UiPageBackgroundScale How the background image is fitted to the screen. The aspect ratio of the image is always kept, and the image is
+// always centered horizontally.
+//   - `fill`: the image is scaled to cover the whole screen. The parts outside the screen are cut off.
+//   - `fit`: the image is scaled to fit completely on the screen. The remaining area is black.
+//   - `none`: the image is shown in its original size. The parts outside the screen are cut off, a remaining area is
+//     black.
+type UiPageBackgroundScale string
+
+// UserInterfaceItem A user interface item is either an icon, text, sensor value, select box, slider, number entity, web page of a web
+// view entity or media information from a media-player entity.
 // - Icon and text items can be static or linked to a command specified in the `command` field.
 // - The command object can only be used for `icon` and `text` items.
 // - Default size is 1x1 if not specified.
@@ -3641,6 +6194,23 @@ type UserInterfaceItem struct {
 	// MediaPlayerId Unique UC Remote identifier over all entities and integrations.
 	MediaPlayerId *EntityId `json:"media_player_id,omitempty"`
 
+	// Number Number item configuration.
+	// Shows a number entity as a slider, or as a value field with decrement and increment buttons (stepper). The
+	// widget's `display_mode` defines the representation. With `auto`, the effective `display_mode` of the entity is
+	// used: the user override in `options.user`, otherwise the `display_mode` option of the entity. An unbounded number
+	// entity is always shown as a stepper.
+	// The `number_id` must be a configured number entity. Like the sensor and select widgets, and unlike the slider
+	// widget, the entity doesn't have to be an included entity of the activity.
+	// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+	// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#number) for
+	// more information.
+	//
+	//
+	// Examples: {"number_id":"denon.avr.bass"}, {"display_mode":"stepper","number_id":"bedroom.sleep_timer","step":5}
+	Number *UserInterfaceItemNumber `json:"number,omitempty"`
+
 	// Select Select item configuration.
 	// By default, only the selected option value in the `current_option` attribute is shown from the specified
 	// select-entity.
@@ -3656,7 +6226,21 @@ type UserInterfaceItem struct {
 
 	// Size Item size in the button grid. Default size if not specified: 1 x 1
 	Size *GridItemSize `json:"size,omitempty"`
-	Text *string       `json:"text,omitempty"`
+
+	// Slider Slider item configuration.
+	// The slider reads the current value from the entity attribute of the referenced feature and sends the
+	// corresponding entity command when the value is changed by the user.
+	// The orientation is derived from the item size: vertical if `size.height` > `size.width`, otherwise horizontal.
+	// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+	// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#slider) for
+	// the supported entity features.
+	//
+	//
+	// Examples: {"entity_id":"denon.avr.zone_2","feature":"volume","icon_max":"uc:volume-high","icon_min":"uc:volume-low","max":60,"style":"bar","update_mode":"live"}
+	Slider *UserInterfaceItemSlider `json:"slider,omitempty"`
+	Text   *string                  `json:"text,omitempty"`
 
 	// Type Type of the user interface item:
 	// - `icon`: show an icon, either a UC icon or a custom icon. Field `icon` must contain the icon identifier.
@@ -3665,7 +6249,64 @@ type UserInterfaceItem struct {
 	//   The specified entity_id must be part of the included entities in the activity and of type media-player.
 	// - `select`: show a select box with the specified options from the select entity's `options` attribute.
 	// - `sensor`: show sensor value from the specified sensor entity specified in the `sensor` configuration object.
+	// - `slider`: show a slider bound to a numeric entity feature specified in the `slider` configuration object.
+	// - `number`: show a number entity as slider or stepper, specified in the `number` configuration object.
+	// - `webview`: show the web page of a web view entity, specified in the `webview` configuration object.
+	//   The web view entity must be part of the included entities in the activity. At most one per activity, minimum
+	//   size 3 x 3. Not supported in the user interface of a remote entity.
 	Type UserInterfaceItemType `json:"type"`
+
+	// Webview Web view item configuration: shows the web page of a web view entity.
+	//
+	// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+	// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+	// - `webview_id` must be a configured web view entity (`items[{pos}].webview.webview_id`: `NOT_FOUND`,
+	//   `INVALID`), and an included entity of the activity (`NOT_INCLUDED`).
+	// - At most one web view item per activity, over all pages (`items[{pos}].type`: `LIMIT`).
+	// - Minimum item size 3 x 3 grid fields. The item `size` is required, since the default size is 1 x 1
+	//   (`items[{pos}].size`: `RANGE`).
+	// - Not supported in the user interface of a remote entity (`items[{pos}].type`: `NOT_SUPPORTED`).
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#web-view)
+	// for more information.
+	//
+	//
+	// Examples: {"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11"}, {"interactive":false,"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11","zoom":60}
+	Webview *UserInterfaceItemWebview `json:"webview,omitempty"`
+}
+
+// UserInterfaceItemNumber Number item configuration.
+// Shows a number entity as a slider, or as a value field with decrement and increment buttons (stepper). The
+// widget's `display_mode` defines the representation. With `auto`, the effective `display_mode` of the entity is
+// used: the user override in `options.user`, otherwise the `display_mode` option of the entity. An unbounded number
+// entity is always shown as a stepper.
+// The `number_id` must be a configured number entity. Like the sensor and select widgets, and unlike the slider
+// widget, the entity doesn't have to be an included entity of the activity.
+// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#number) for
+// more information.
+//
+// Examples: {"number_id":"denon.avr.bass"}, {"display_mode":"stepper","number_id":"bedroom.sleep_timer","step":5}
+type UserInterfaceItemNumber struct {
+	// DisplayMode Representation of a number widget:
+	// - `auto`: the effective display mode of the entity. See the `display_mode` option of the number entity.
+	// - `slider`: a slider. An unbounded number entity is shown as a stepper.
+	// - `stepper`: a value field with decrement and increment buttons.
+	DisplayMode *NumberWidgetDisplayMode `json:"display_mode,omitempty"`
+
+	// NumberId Unique UC Remote identifier over all entities and integrations.
+	NumberId EntityId `json:"number_id"`
+
+	// ShowName Show the number-entity name as widget label instead of the user interface item's `text` field.
+	ShowName *bool `json:"show_name,omitempty"`
+
+	// Step Step size of the decrement and increment buttons, sent as `step` parameter of the `decrement` and `increment`
+	// commands. Only used by the stepper representation. If not set, the commands are sent without `step`, and the
+	// integration driver uses the `step` option of the entity.
+	// Should be a multiple of the `step` option of the entity.
+	Step *float32 `json:"step,omitempty"`
 }
 
 // UserInterfaceItemSelect Select item configuration.
@@ -3696,6 +6337,70 @@ type UserInterfaceItemSensor struct {
 	ShowUnit *bool `json:"show_unit,omitempty"`
 }
 
+// UserInterfaceItemSlider Slider item configuration.
+// The slider reads the current value from the entity attribute of the referenced feature and sends the
+// corresponding entity command when the value is changed by the user.
+// The orientation is derived from the item size: vertical if `size.height` > `size.width`, otherwise horizontal.
+// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#slider) for
+// the supported entity features.
+type UserInterfaceItemSlider struct {
+	// Color Fill color of the slider. The colors are roles of the Remote UI theme, not fixed color values.
+	// - `auto`: the default of the entity feature.
+	// - `neutral`: the primary foreground color of the theme.
+	// - `entity`: the current color of the light. Only for the `light.dim` feature of a light with the `color` feature, other features use `auto`. A light without the `color` feature uses `neutral`.
+	// - `gradient`: the data gradient of the entity feature, e.g. cool to warm for a color temperature. Features without
+	//   a gradient use `neutral`.
+	Color *SliderColor `json:"color,omitempty"`
+
+	// EntityId Unique UC Remote identifier over all entities and integrations.
+	EntityId EntityId `json:"entity_id"`
+
+	// Feature The feature to control. One of the slider-capable features of the entity.
+	// The default slider feature of the entity type is controlled if not specified.
+	Feature *string `json:"feature,omitempty"`
+
+	// Fill How the value is drawn on the slider track:
+	// - `auto`: the default of the entity feature.
+	// - `start`: fill from the minimum end to the value.
+	// - `center`: fill from 0 to the value. Only if the value range includes 0, otherwise `start` is used.
+	// - `cursor`: no fill, only a marker at the value.
+	Fill *SliderFill `json:"fill,omitempty"`
+
+	// IconMax Optional icon shown at the maximum end of the slider.
+	IconMax *IconIdentifier `json:"icon_max,omitempty"`
+
+	// IconMin Optional icon shown at the minimum end of the slider.
+	IconMin *IconIdentifier `json:"icon_min,omitempty"`
+
+	// Max Optional upper limit of the slider. Clamped to the value range of the feature.
+	Max *float32 `json:"max,omitempty"`
+
+	// Min Optional lower limit of the slider. Clamped to the value range of the feature.
+	Min *float32 `json:"min,omitempty"`
+
+	// ShowName Show the entity name as widget label instead of the user interface item's `text` field.
+	ShowName *bool `json:"show_name,omitempty"`
+
+	// ShowValue Show the current value and unit.
+	ShowValue *bool `json:"show_value,omitempty"`
+
+	// Style Visual style of the slider:
+	// - `default`: thin slider, a rounded track with a fill up to the value. The label and value are shown above the
+	//   track.
+	// - `bar`: level bar, the whole widget is the track. The label, value and icons are drawn inside the bar.
+	// - `buttons`: stepper, the value between a decrease and an increase button. The `update_mode`, `icon_min`,
+	//   `icon_max`, `color` and `fill` properties have no effect.
+	Style *SliderStyle `json:"style,omitempty"`
+
+	// UpdateMode When the slider value is sent to the entity:
+	// - `on_release`: the value is sent once when the slider is released.
+	// - `live`: values are sent while moving the slider, throttled by the remote, and the final value on release.
+	UpdateMode *SliderUpdateMode `json:"update_mode,omitempty"`
+}
+
 // UserInterfaceItemType Type of the user interface item:
 //   - `icon`: show an icon, either a UC icon or a custom icon. Field `icon` must contain the icon identifier.
 //   - `text`: show text only from field `text`.
@@ -3703,7 +6408,40 @@ type UserInterfaceItemSensor struct {
 //     The specified entity_id must be part of the included entities in the activity and of type media-player.
 //   - `select`: show a select box with the specified options from the select entity's `options` attribute.
 //   - `sensor`: show sensor value from the specified sensor entity specified in the `sensor` configuration object.
+//   - `slider`: show a slider bound to a numeric entity feature specified in the `slider` configuration object.
+//   - `number`: show a number entity as slider or stepper, specified in the `number` configuration object.
+//   - `webview`: show the web page of a web view entity, specified in the `webview` configuration object.
+//     The web view entity must be part of the included entities in the activity. At most one per activity, minimum
+//     size 3 x 3. Not supported in the user interface of a remote entity.
 type UserInterfaceItemType string
+
+// UserInterfaceItemWebview Web view item configuration: shows the web page of a web view entity.
+//
+// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+//   - `webview_id` must be a configured web view entity (`items[{pos}].webview.webview_id`: `NOT_FOUND`,
+//     `INVALID`), and an included entity of the activity (`NOT_INCLUDED`).
+//   - At most one web view item per activity, over all pages (`items[{pos}].type`: `LIMIT`).
+//   - Minimum item size 3 x 3 grid fields. The item `size` is required, since the default size is 1 x 1
+//     (`items[{pos}].size`: `RANGE`).
+//   - Not supported in the user interface of a remote entity (`items[{pos}].type`: `NOT_SUPPORTED`).
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#web-view)
+// for more information.
+//
+// Examples: {"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11"}, {"interactive":false,"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11","zoom":60}
+type UserInterfaceItemWebview struct {
+	// Interactive `true`: touch input is sent to the page. `false`: the page is only shown, and a tap opens the fullscreen web
+	// view.
+	Interactive *bool `json:"interactive,omitempty"`
+
+	// WebviewId Unique UC Remote identifier over all entities and integrations.
+	WebviewId EntityId `json:"webview_id"`
+
+	// Zoom Page zoom of the widget in percent. If not set, the effective `zoom` option of the web view entity is used:
+	// the user override, otherwise the option of the entity.
+	Zoom *int `json:"zoom,omitempty"`
+}
 
 // ValidationError defines model for ValidationError.
 type ValidationError struct {
@@ -3731,7 +6469,8 @@ type VersionInfo struct {
 	// Address MAC address of the remote
 	Address *string `json:"address,omitempty"`
 
-	// Api API version
+	// Api Version of the Core-API answering the request: `info.version` of its specification.
+	// The REST and the WebSocket Core-API are versioned separately, so each reports its own version.
 	Api *string `json:"api,omitempty"`
 
 	// Core Core service version
@@ -3859,10 +6598,146 @@ type VoiceAssistantUiCfg struct {
 // VoiceAssistants defines model for VoiceAssistants.
 type VoiceAssistants = []VoiceAssistant
 
+// WebviewButton Physical button of the Remote which can be changed in the fullscreen web view, with the same identifier as in the
+// button mapping of an activity. Not every Remote model has all buttons: `RED`, `GREEN`, `YELLOW` and `BLUE` are
+// only on the Remote Two, `RECORD`, `STOP` and `MENU` only on the Remote 3.
+//
+// The other buttons have a fixed function in the web view and can't be changed: `HOME` always closes the web view
+// and shows the home screen, `POWER` and `VOICE` keep their normal function.
+type WebviewButton string
+
+// WebviewButtonAction Action of a physical button in the fullscreen web view:
+//   - `pass`: the button keeps its function in the layer below the web view: the button mapping of the activity if the
+//     web view is shown on top of an activity, otherwise the function of the button on the screen below, e.g. the
+//     normal volume handling of the Remote on a profile page.
+//   - `function`: the web view function in `function`, see `WebviewButtonFunction`.
+//   - `key`: the key event in `key` is sent to the page, see `WebviewButtonKey`.
+//
+// `function` is required for the `function` action and not allowed otherwise. `key` is required for the `key` action
+// and not allowed otherwise.
+//
+// A held button repeats key events and the functions `scroll_up`, `scroll_down`, `page_up` and `page_down`. All other
+// functions act once per press. A `pass` button behaves like in the layer below.
+//
+// Examples: {"action":"function","function":"zoom_in"}, {"action":"key","key":"ChannelUp"}, {"action":"pass"}
+type WebviewButtonAction struct {
+	Action WebviewButtonActionAction `json:"action"`
+
+	// Function Web view function of a physical button:
+	// - `zoom_in`, `zoom_out`: zoom the page in or out by one step: 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200,
+	//   250 and 300 %. The zoom starts at the effective `zoom` option of the web view. The changed zoom only applies
+	//   until the web view is closed: it isn't saved to the entity. No effect while a dialog or the on-screen keyboard
+	//   is open.
+	// - `zoom_reset`: zoom back to the effective `zoom` option of the web view.
+	// - `scroll_up`, `scroll_down`: scroll the page up or down by a small step.
+	// - `page_up`, `page_down`: scroll the page up or down by one screen.
+	// - `top`, `bottom`: scroll to the top or the bottom of the page.
+	// - `back`, `forward`: go back or forward in the history of the web view.
+	// - `back_or_close`: go back in the history, or close the web view on its first page.
+	// - `reload`: reload the page.
+	// - `stop`: stop loading the page.
+	// - `close`: close the web view and return to the previous screen.
+	// - `toggle_navigation`: show or hide the navigation controls, see the `show_navigation` option. The change isn't
+	//   saved to the entity.
+	// - `focus_next`, `focus_previous`: move the focus to the next or the previous element of the page, like `Tab` and
+	//   `Shift+Tab` on a keyboard.
+	// - `none`: the button does nothing.
+	Function *WebviewButtonFunction `json:"function,omitempty"`
+
+	// Key Key event of a physical button, sent to the page: a `KeyboardEvent.key` value of the
+	// [UI Events key values](https://www.w3.org/TR/uievents-key/). The page receives a real key event with this `key`.
+	// Its `code` is the [UI Events code value](https://www.w3.org/TR/uievents-code/) of the corresponding keyboard key
+	// where one exists, otherwise `Unidentified`: for `Exit`, `ChannelUp`, `ChannelDown`, `MediaPlay`, `MediaPause`,
+	// `MediaRecord`, `MediaRewind`, `MediaFastForward` and the color keys `ColorF0Red` to `ColorF3Blue`. Any button can
+	// send any of these keys.
+	Key *WebviewButtonKey `json:"key,omitempty"`
+}
+
+// WebviewButtonActionAction defines model for WebviewButtonAction.Action.
+type WebviewButtonActionAction string
+
+// WebviewButtonFunction Web view function of a physical button:
+//   - `zoom_in`, `zoom_out`: zoom the page in or out by one step: 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200,
+//     250 and 300 %. The zoom starts at the effective `zoom` option of the web view. The changed zoom only applies
+//     until the web view is closed: it isn't saved to the entity. No effect while a dialog or the on-screen keyboard
+//     is open.
+//   - `zoom_reset`: zoom back to the effective `zoom` option of the web view.
+//   - `scroll_up`, `scroll_down`: scroll the page up or down by a small step.
+//   - `page_up`, `page_down`: scroll the page up or down by one screen.
+//   - `top`, `bottom`: scroll to the top or the bottom of the page.
+//   - `back`, `forward`: go back or forward in the history of the web view.
+//   - `back_or_close`: go back in the history, or close the web view on its first page.
+//   - `reload`: reload the page.
+//   - `stop`: stop loading the page.
+//   - `close`: close the web view and return to the previous screen.
+//   - `toggle_navigation`: show or hide the navigation controls, see the `show_navigation` option. The change isn't
+//     saved to the entity.
+//   - `focus_next`, `focus_previous`: move the focus to the next or the previous element of the page, like `Tab` and
+//     `Shift+Tab` on a keyboard.
+//   - `none`: the button does nothing.
+type WebviewButtonFunction string
+
+// WebviewButtonKey Key event of a physical button, sent to the page: a `KeyboardEvent.key` value of the
+// [UI Events key values](https://www.w3.org/TR/uievents-key/). The page receives a real key event with this `key`.
+// Its `code` is the [UI Events code value](https://www.w3.org/TR/uievents-code/) of the corresponding keyboard key
+// where one exists, otherwise `Unidentified`: for `Exit`, `ChannelUp`, `ChannelDown`, `MediaPlay`, `MediaPause`,
+// `MediaRecord`, `MediaRewind`, `MediaFastForward` and the color keys `ColorF0Red` to `ColorF3Blue`. Any button can
+// send any of these keys.
+type WebviewButtonKey string
+
+// WebviewButtonPreset A preset of button actions for the fullscreen web view, to set several buttons at once. A preset only
+// contains the buttons it covers, and only the buttons of the Remote model. `HOME`, `POWER` and `VOICE` are never
+// part of a preset.
+//
+// The Core-API has no operation to apply a preset: a client sends the `buttons` of the preset with an existing button
+// update, which only changes these buttons, every other button keeps its action:
+// - the global web view setting `buttons` (`CfgWebviewUpdate`),
+// - the `buttons` option of a user-defined web view (`WebviewButtons`),
+// - the user override `options.user.buttons` of a web view from an integration driver (`WebviewUserOptions`).
+//
+// | Button                                            | `web_view_functions`            | `page_keys`                                                      |
+// |---------------------------------------------------|---------------------------------|------------------------------------------------------------------|
+// | `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT` | –                               | key `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`            |
+// | `DPAD_MIDDLE`                                     | –                               | key `Enter`                                                      |
+// | `BACK`                                            | function `back_or_close`        | key `Escape`                                                     |
+// | `VOLUME_UP`, `VOLUME_DOWN`                        | function `zoom_in`, `zoom_out`  | key `AudioVolumeUp`, `AudioVolumeDown`                           |
+// | `MUTE`                                            | function `zoom_reset`           | key `AudioVolumeMute`                                            |
+// | `CHANNEL_UP`, `CHANNEL_DOWN`                      | function `page_up`, `page_down` | key `ChannelUp`, `ChannelDown`                                   |
+// | `PREV`, `NEXT`                                    | function `back`, `forward`      | key `MediaTrackPrevious`, `MediaTrackNext`                       |
+// | `PLAY`                                            | function `reload`               | key `MediaPlayPause`                                             |
+// | `STOP`                                            | function `stop`                 | key `MediaStop`                                                  |
+// | `RECORD`                                          | –                               | key `MediaRecord`                                                |
+// | `MENU`                                            | function `toggle_navigation`    | key `ContextMenu`                                                |
+// | `RED`, `GREEN`, `YELLOW`, `BLUE`                  | –                               | key `ColorF0Red`, `ColorF1Green`, `ColorF2Yellow`, `ColorF3Blue` |
+//
+// –: the button is not part of the preset and keeps its action.
+type WebviewButtonPreset struct {
+	// Buttons The action of every button of the preset.
+	Buttons map[string]WebviewButtonAction `json:"buttons"`
+
+	// Id Identifier of the preset:
+	// - `web_view_functions`: the web view functions, e.g. VOLUME zooms the page, PREV and NEXT go back and forward
+	//   in the history.
+	// - `page_keys`: key events for a page which handles the buttons of the Remote itself.
+	//
+	// A client must ignore a preset with an unknown identifier: more presets can be added. The Core-API has no names
+	// for the presets: a client names them itself.
+	//
+	//
+	// Examples: web_view_functions, page_keys
+	Id string `json:"id"`
+}
+
 // WifiBand WiFi band:
 // - `auto`: auto-configuration
 // - `a`: 5 GHz
 // - `b`: 2.4 GHz
+//
+// `a` is only accepted on devices whose `bands` list contains it. A device without a
+// 5 GHz radio (Remote Two) treats `auto` and `b` alike.
+//
+// A band change takes effect after the next restart: the running WiFi connection is not
+// touched and the configuration reports `restart_required` until the device restarts.
 type WifiBand string
 
 // WifiScanInterval Active WiFi scan interval in seconds. A value of 0 disables active scanning. Minimal interval is 10 seconds.
@@ -3892,6 +6767,9 @@ type Instantiable = bool
 // IntegrationIds defines model for integration_ids.
 type IntegrationIds = string
 
+// Lang Example: de_CH
+type Lang = string
+
 // Limit defines model for limit.
 type Limit = int32
 
@@ -3900,6 +6778,9 @@ type MediaId = string
 
 // MediaType defines model for media_type.
 type MediaType = string
+
+// Order defines model for order.
+type Order string
 
 // Page defines model for page.
 type Page = int32
@@ -3910,11 +6791,17 @@ type PageId = SimpleId
 // Query defines model for query.
 type Query = string
 
+// ReadinessLang Example: de_CH
+type ReadinessLang = string
+
 // ResourceId defines model for resource_id.
 type ResourceId = string
 
 // SingleDevice defines model for single_device.
 type SingleDevice = bool
+
+// Sort defines model for sort.
+type Sort string
 
 // StableIds defines model for stable_ids.
 type StableIds = bool
@@ -3971,7 +6858,38 @@ type GetActivitiesParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetActivitiesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetActivitiesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
 }
+
+// GetActivitiesParamsSort defines parameters for GetActivities.
+type GetActivitiesParamsSort string
+
+// GetActivitiesParamsOrder defines parameters for GetActivities.
+type GetActivitiesParamsOrder string
 
 // GetActivityCountParams defines parameters for GetActivityCount.
 type GetActivityCountParams struct {
@@ -4013,6 +6931,35 @@ type DeleteActivityButtonPressMappingParamsButtonPress string
 
 // GetActivityButtonPressMappingParamsButtonPress defines parameters for GetActivityButtonPressMapping.
 type GetActivityButtonPressMappingParamsButtonPress string
+
+// GetActivityReadinessParams defines parameters for GetActivityReadiness.
+type GetActivityReadinessParams struct {
+	// Command The activity command to check. `start` is an alias of `on`.
+	Command *GetActivityReadinessParamsCommand `form:"command,omitempty" json:"command,omitempty"`
+
+	// Lang Language of the friendly names in the report, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`. Same format and fallback
+	// chain as the `lang` parameter of the collection endpoints: exact culture code, base language,
+	// first country variant of the base language, `en`, first `en` country variant, the item's first
+	// language entry. If omitted, the configured system locale is used.
+	Lang *ReadinessLang `form:"lang,omitempty" json:"lang,omitempty"`
+
+	// ErrorPolicy The error policy the start would run with — the same values as the `error_policy` parameter of the
+	// `activity.on` / `activity.off` / `macro.run` command, resolved the same way: if omitted, the activity's
+	// stored `error_policy` option applies, then `continue_transition` (a macro has no stored option). It does
+	// not change which steps are checked; it
+	// decides, per step class, whether a blocked step would abort the run (`aborts_run`, `aborting_steps`) and
+	// with it the `ready` verdict: `continue_transition` continues past a blocked transition step, `abort` aborts
+	// on any, `ignore_all` on none.
+	// An unknown value is refused with `400`.
+	ErrorPolicy *GetActivityReadinessParamsErrorPolicy `form:"error_policy,omitempty" json:"error_policy,omitempty"`
+}
+
+// GetActivityReadinessParamsCommand defines parameters for GetActivityReadiness.
+type GetActivityReadinessParamsCommand string
+
+// GetActivityReadinessParamsErrorPolicy defines parameters for GetActivityReadiness.
+type GetActivityReadinessParamsErrorPolicy string
 
 // UpdateActivityUiPageOrderJSONBody defines body for UpdateActivityUiPageOrder for application/json ContentType.
 type UpdateActivityUiPageOrderJSONBody struct {
@@ -4124,6 +7071,43 @@ type GetVoiceAssistantsParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetVoiceAssistantsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetVoiceAssistantsParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
+}
+
+// GetVoiceAssistantsParamsSort defines parameters for GetVoiceAssistants.
+type GetVoiceAssistantsParamsSort string
+
+// GetVoiceAssistantsParamsOrder defines parameters for GetVoiceAssistants.
+type GetVoiceAssistantsParamsOrder string
+
+// GetWebviewSettingsParams defines parameters for GetWebviewSettings.
+type GetWebviewSettingsParams struct {
+	// Default Get default values instead of configured values.
+	Default *bool `form:"default,omitempty" json:"default,omitempty"`
 }
 
 // GetEntitiesParams defines parameters for GetEntities.
@@ -4145,7 +7129,38 @@ type GetEntitiesParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetEntitiesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetEntitiesParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
 }
+
+// GetEntitiesParamsSort defines parameters for GetEntities.
+type GetEntitiesParamsSort string
+
+// GetEntitiesParamsOrder defines parameters for GetEntities.
+type GetEntitiesParamsOrder string
 
 // GetEntityCountParams defines parameters for GetEntityCount.
 type GetEntityCountParams struct {
@@ -4217,7 +7232,38 @@ type GetIntegrationStatusParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetIntegrationStatusParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetIntegrationStatusParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
 }
+
+// GetIntegrationStatusParamsSort defines parameters for GetIntegrationStatus.
+type GetIntegrationStatusParamsSort string
+
+// GetIntegrationStatusParamsOrder defines parameters for GetIntegrationStatus.
+type GetIntegrationStatusParamsOrder string
 
 // StartIntegrationDiscoveryParams defines parameters for StartIntegrationDiscovery.
 type StartIntegrationDiscoveryParams struct {
@@ -4291,10 +7337,41 @@ type GetIntegrationDriversParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetIntegrationDriversParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetIntegrationDriversParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
 // GetIntegrationDriversParamsDriverType defines parameters for GetIntegrationDrivers.
 type GetIntegrationDriversParamsDriverType string
+
+// GetIntegrationDriversParamsSort defines parameters for GetIntegrationDrivers.
+type GetIntegrationDriversParamsSort string
+
+// GetIntegrationDriversParamsOrder defines parameters for GetIntegrationDrivers.
+type GetIntegrationDriversParamsOrder string
 
 // GetIntegrationDriversCountParams defines parameters for GetIntegrationDriversCount.
 type GetIntegrationDriversCountParams struct {
@@ -4369,7 +7446,38 @@ type GetIntegrationsParams struct {
 
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetIntegrationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetIntegrationsParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
 }
+
+// GetIntegrationsParamsSort defines parameters for GetIntegrations.
+type GetIntegrationsParamsSort string
+
+// GetIntegrationsParamsOrder defines parameters for GetIntegrations.
+type GetIntegrationsParamsOrder string
 
 // GetIntegrationsCountParams defines parameters for GetIntegrationsCount.
 type GetIntegrationsCountParams struct {
@@ -4450,15 +7558,67 @@ type GetMacrosParams struct {
 	// Limit Limits the number of returned items.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// Sort Field to order the collection by:
+	// - `name`: friendly name, case-insensitive. Localized names are resolved with the `lang`
+	//   parameter, defaulting to the configured system locale.
+	// - `created`: record creation order. `sort=created&order=asc` returns the ordering used before
+	//   sorting was introduced (insertion order).
+	//
+	// If omitted, items are sorted by friendly name.
+	Sort *GetMacrosParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Order Sort direction. If omitted, ascending order is used.
+	Order *GetMacrosParamsOrder `form:"order,omitempty" json:"order,omitempty"`
+
+	// Lang Language used for friendly-name sorting, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`.
+	//
+	// The sort key of each item is resolved with the following fallback chain: exact culture code,
+	// base language, first country variant of the base language, `en`, first `en` country variant,
+	// the item's first language entry. If omitted, the configured system locale is used.
+	//
+	// Sort keys are compared with the Unicode Collation Algorithm using the language-independent
+	// root ordering: letters with diacritics sort at the position of their base letter (`Ärger`
+	// between `Apfel` and `Berta`), and case and accent differences only break ties between
+	// otherwise equal names.
+	Lang *Lang `form:"lang,omitempty" json:"lang,omitempty"`
+
 	// Q Text search
 	Q *Query `form:"q,omitempty" json:"q,omitempty"`
 }
+
+// GetMacrosParamsSort defines parameters for GetMacros.
+type GetMacrosParamsSort string
+
+// GetMacrosParamsOrder defines parameters for GetMacros.
+type GetMacrosParamsOrder string
 
 // GetMacroCountParams defines parameters for GetMacroCount.
 type GetMacroCountParams struct {
 	// Q Text search
 	Q *Query `form:"q,omitempty" json:"q,omitempty"`
 }
+
+// GetMacroReadinessParams defines parameters for GetMacroReadiness.
+type GetMacroReadinessParams struct {
+	// Lang Language of the friendly names in the report, as a culture code: two-letter ISO 639-1 language
+	// code with an optional ISO 3166 country code, e.g. `en`, `de`, `de_CH`. Same format and fallback
+	// chain as the `lang` parameter of the collection endpoints: exact culture code, base language,
+	// first country variant of the base language, `en`, first `en` country variant, the item's first
+	// language entry. If omitted, the configured system locale is used.
+	Lang *ReadinessLang `form:"lang,omitempty" json:"lang,omitempty"`
+
+	// ErrorPolicy The error policy the run would execute under — `abort` (default) or `ignore_all`, as for the `macro.run`
+	// command's `error_policy` parameter. A macro run has no transition steps, so `continue_transition` is
+	// accepted for compatibility but equals `abort`, and the report names `abort`. The policy does not change
+	// which steps are checked; it decides whether a blocked step would abort the run (`aborts_run`,
+	// `aborting_steps`) and with it the `ready` verdict: `abort` aborts on any blocked step, `ignore_all` on none.
+	// An unknown value is refused with `400`.
+	ErrorPolicy *GetMacroReadinessParamsErrorPolicy `form:"error_policy,omitempty" json:"error_policy,omitempty"`
+}
+
+// GetMacroReadinessParamsErrorPolicy defines parameters for GetMacroReadiness.
+type GetMacroReadinessParamsErrorPolicy string
 
 // CreateActivityJSONRequestBody defines body for CreateActivity for application/json ContentType.
 type CreateActivityJSONRequestBody = ActivityCreate
@@ -4482,6 +7642,9 @@ func (t UpdateActivityButtonMappingJSONRequestBody) MarshalJSON() ([]byte, error
 func (t *UpdateActivityButtonMappingJSONRequestBody) UnmarshalJSON(b []byte) error {
 	return (*UpdateActivityButtonMappingJSONBody)(t).UnmarshalJSON(b)
 }
+
+// UpdateActivityUiJSONRequestBody defines body for UpdateActivityUi for application/json ContentType.
+type UpdateActivityUiJSONRequestBody = ActivityUserInterfaceUpdate
 
 // UpdateActivityUiPageOrderJSONRequestBody defines body for UpdateActivityUiPageOrder for application/json ContentType.
 type UpdateActivityUiPageOrderJSONRequestBody UpdateActivityUiPageOrderJSONBody
@@ -4540,6 +7703,9 @@ type UpdateSoundSettingsJSONRequestBody = CfgSound
 // UpdateVoiceControlSettingsJSONRequestBody defines body for UpdateVoiceControlSettings for application/json ContentType.
 type UpdateVoiceControlSettingsJSONRequestBody = CfgVoiceControlUpdate
 
+// UpdateWebviewSettingsJSONRequestBody defines body for UpdateWebviewSettings for application/json ContentType.
+type UpdateWebviewSettingsJSONRequestBody = CfgWebviewUpdate
+
 // DeleteEntitiesJSONRequestBody defines body for DeleteEntities for application/json ContentType.
 type DeleteEntitiesJSONRequestBody = EntityDeleteRequest
 
@@ -4548,6 +7714,9 @@ type UpdateEntityJSONRequestBody = EntityUpdateRequest
 
 // ExecuteEntityCommandJSONRequestBody defines body for ExecuteEntityCommand for application/json ContentType.
 type ExecuteEntityCommandJSONRequestBody = EntityCommand
+
+// SetEntityStateJSONRequestBody defines body for SetEntityState for application/json ContentType.
+type SetEntityStateJSONRequestBody = EntityStateUpdate
 
 // ConfigureDiscoveredIntgDriverJSONRequestBody defines body for ConfigureDiscoveredIntgDriver for application/json ContentType.
 type ConfigureDiscoveredIntgDriverJSONRequestBody ConfigureDiscoveredIntgDriverJSONBody
@@ -4598,6 +7767,74 @@ type CreateMacroJSONRequestBody = MacroCreate
 
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
+
+// Getter for additional properties for EntityCommand_Params. Returns the specified
+// element and whether it was found
+func (a EntityCommand_Params) Get(fieldName string) (value any, found bool) {
+	if a.AdditionalProperties != nil {
+		value, found = a.AdditionalProperties[fieldName]
+	}
+	return
+}
+
+// Setter for additional properties for EntityCommand_Params
+func (a *EntityCommand_Params) Set(fieldName string, value any) {
+	if a.AdditionalProperties == nil {
+		a.AdditionalProperties = make(map[string]any)
+	}
+	a.AdditionalProperties[fieldName] = value
+}
+
+// Override default JSON handling for EntityCommand_Params to handle AdditionalProperties
+func (a *EntityCommand_Params) UnmarshalJSON(b []byte) error {
+	object := make(map[string]json.RawMessage)
+	err := runtime.JSONUnmarshal(b, &object)
+	if err != nil {
+		return err
+	}
+
+	if raw, found := object["error_policy"]; found {
+		err = runtime.JSONUnmarshal(raw, &a.ErrorPolicy)
+		if err != nil {
+			return fmt.Errorf("error reading 'error_policy': %w", err)
+		}
+		delete(object, "error_policy")
+	}
+
+	if len(object) != 0 {
+		a.AdditionalProperties = make(map[string]any)
+		for fieldName, fieldBuf := range object {
+			var fieldVal any
+			err := runtime.JSONUnmarshal(fieldBuf, &fieldVal)
+			if err != nil {
+				return fmt.Errorf("error unmarshaling field %s: %w", fieldName, err)
+			}
+			a.AdditionalProperties[fieldName] = fieldVal
+		}
+	}
+	return nil
+}
+
+// Override default JSON handling for EntityCommand_Params to handle AdditionalProperties
+func (a EntityCommand_Params) MarshalJSON() ([]byte, error) {
+	var err error
+	object := make(map[string]json.RawMessage)
+
+	if a.ErrorPolicy != nil {
+		object["error_policy"], err = runtime.JSONMarshal(a.ErrorPolicy)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'error_policy': %w", err)
+		}
+	}
+
+	for fieldName, field := range a.AdditionalProperties {
+		object[fieldName], err = runtime.JSONMarshal(field)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling '%s': %w", fieldName, err)
+		}
+	}
+	return runtime.JSONMarshal(object)
+}
 
 // Getter for additional properties for GetLocalizationCountries200JSONResponseBody_Item. Returns the specified
 // element and whether it was found
@@ -4850,10 +8087,6 @@ func (t CommandSequence_Item) AsCommandSequenceEntity() (CommandSequenceEntity, 
 // FromCommandSequenceEntity overwrites any union data inside the CommandSequence_Item as the provided CommandSequenceEntity
 func (t *CommandSequence_Item) FromCommandSequenceEntity(v CommandSequenceEntity) error {
 	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"command"}`))
 	t.union = b
 	return err
 }
@@ -4861,10 +8094,6 @@ func (t *CommandSequence_Item) FromCommandSequenceEntity(v CommandSequenceEntity
 // MergeCommandSequenceEntity performs a merge with any union data inside the CommandSequence_Item, using the provided CommandSequenceEntity
 func (t *CommandSequence_Item) MergeCommandSequenceEntity(v CommandSequenceEntity) error {
 	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"command"}`))
 	if err != nil {
 		return err
 	}
@@ -4884,10 +8113,6 @@ func (t CommandSequence_Item) AsCommandSequenceDelay() (CommandSequenceDelay, er
 // FromCommandSequenceDelay overwrites any union data inside the CommandSequence_Item as the provided CommandSequenceDelay
 func (t *CommandSequence_Item) FromCommandSequenceDelay(v CommandSequenceDelay) error {
 	b, err := runtime.JSONMarshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"delay"}`))
 	t.union = b
 	return err
 }
@@ -4898,37 +8123,10 @@ func (t *CommandSequence_Item) MergeCommandSequenceDelay(v CommandSequenceDelay)
 	if err != nil {
 		return err
 	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"delay"}`))
-	if err != nil {
-		return err
-	}
 
 	merged, err := runtime.JSONMerge(t.union, b)
 	t.union = merged
 	return err
-}
-
-func (t CommandSequence_Item) Discriminator() (string, error) {
-	var discriminator struct {
-		Discriminator string `json:"type"`
-	}
-	err := runtime.JSONUnmarshal(t.union, &discriminator)
-	return discriminator.Discriminator, err
-}
-
-func (t CommandSequence_Item) ValueByDiscriminator() (any, error) {
-	discriminator, err := t.Discriminator()
-	if err != nil {
-		return nil, err
-	}
-	switch discriminator {
-	case "command":
-		return t.AsCommandSequenceEntity()
-	case "delay":
-		return t.AsCommandSequenceDelay()
-	default:
-		return nil, errors.New("unknown discriminator value: " + discriminator)
-	}
 }
 
 func (t CommandSequence_Item) MarshalJSON() ([]byte, error) {
@@ -6070,27 +9268,93 @@ type ClientInterface interface {
 	// Corresponds with GET /activities/{entityId}/buttons/{buttonId}/{buttonPress} (the `GetActivityButtonPressMapping` operationId).
 	GetActivityButtonPressMapping(ctx context.Context, entityId EntityId, buttonId ButtonId, buttonPress GetActivityButtonPressMappingParamsButtonPress, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetActivityReadiness Check whether an activity command can run right now.
+	//
+	// Pre-flight check of an activity's `on` / `start` or `off` command: predicts the steps the run would execute
+	// **right now** and checks for every command step whether its target can receive the command — entity present,
+	// integration enabled and connected, IR emitter available, Bluetooth stack connected.
+	//
+	// - The prediction is what the engine would execute, including the power-off steps an activity-group switch
+	//   prepends for the activity switched away from (`part: transition`, `switch_from`) and without the power-on steps
+	//   of devices already on — those are reported in `omitted` instead, so the plan can be reconciled with the
+	//   sequence as authored. Nested activities and macros are expanded to their commands (`parents`).
+	// - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+	//   would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+	//   not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+	//   step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+	// - Read-only: nothing is executed, stopped or changed. The check may be called while a sequence is running.
+	// - It does **not** gate starting the activity: `activity.on` runs exactly as before, whatever the report says.
+	// - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+	//   `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+	//   causes it — discard the report rather than re-use its positions once the sequence is edited.
+	// - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+	//   blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+	// - Every friendly name in the report is resolved for `lang`, the checked activity's own `name` included.
+	// - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+	//   own steps are not listed — the run would be refused there rather than execute them.
+	// - A step is checked against its target entity's own availability as well as its integration's: an entity the
+	//   system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+	// - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+	//   be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+	//   `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+	//   under a stored port.
+	// - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+	// - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+	//   consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+	//   `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+	//   covers availability only; which devices are already on also shapes the run.
+	// - A not-ready report is a `200`. An unknown activity is `404`; a macro identifier, an unsupported `command` or a
+	//   malformed `lang` is `400`.
+	//
+	// Corresponds with GET /activities/{entityId}/readiness (the `GetActivityReadiness` operationId).
+	GetActivityReadiness(ctx context.Context, entityId EntityId, params *GetActivityReadinessParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteActivityUi Reset an activity user interface to its default state.
 	//
-	// ⚠️ The customization of the activity user interface is irrevocably deleted.
+	// ⚠️ The customization of the activity user interface is irrevocably deleted, including the default background of
+	// the pages.
 	//
 	// Corresponds with DELETE /activities/{entityId}/ui (the `DeleteActivityUi` operationId).
 	DeleteActivityUi(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetActivityUi Get the user interface definition of an activity.
 	//
-	// Returns all the information required to manage an existing activity user interface.
-	//
-	// At the moment a user interface only consists of pages.
+	// Returns all the information required to manage an existing activity user interface: the pages and the default
+	// background of the pages.
 	//
 	// Corresponds with GET /activities/{entityId}/ui (the `GetActivityUi` operationId).
 	GetActivityUi(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateActivityUiWithBody Update the user interface of an activity.
+	//
+	// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+	// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+	//
+	// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+	UpdateActivityUiWithBody(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateActivityUi Update the user interface of an activity.
+	//
+	// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+	// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+	//
+	// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+	UpdateActivityUi(ctx context.Context, entityId EntityId, body UpdateActivityUiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ResetActivityUiPages Reset the activity user interface pages to the default state.
 	//
 	// The default page(s) is created and the page array returned.
 	//
-	// ⚠️ The customization of the activity user interface is irrevocably deleted.
+	// ⚠️ The customization of the activity user interface pages is irrevocably deleted. The default background of the
+	// pages is kept: use `DELETE /activities/{entityId}/ui` to reset it too.
 	//
 	// Corresponds with DELETE /activities/{entityId}/ui/pages (the `ResetActivityUiPages` operationId).
 	ResetActivityUiPages(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6126,6 +9390,9 @@ type ClientInterface interface {
 	// `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 	// the screen metadata layout in `GET /cfg/device/screen_layout`
 	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /activities/{entityId}/ui/pages (the `CreateActivityUiPage` operationId).
@@ -6138,6 +9405,9 @@ type ClientInterface interface {
 	// The payload fields are optional. A page name and the items of the page can be specified, or later be added with
 	// `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 	// the screen metadata layout in `GET /cfg/device/screen_layout`
+	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6163,6 +9433,9 @@ type ClientInterface interface {
 	// Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 	// deleted. To clear an array simply provide an empty array.
 	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /activities/{entityId}/ui/pages/{pageId} (the `UpdateActivityUiPage` operationId).
@@ -6172,6 +9445,9 @@ type ClientInterface interface {
 	//
 	// Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 	// deleted. To clear an array simply provide an empty array.
+	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6256,6 +9532,9 @@ type ClientInterface interface {
 	// ResetAllSettings Reset all settings to default values.
 	//
 	// This resets all system configuration settings to factory defaults. Integration & profile settings are not affected.
+	//
+	// Error codes:
+	// - `403`: forbidden, only an administrator account or an API key with the `admin` scope may reset the settings.
 	//
 	// Corresponds with DELETE /cfg (the `ResetAllSettings` operationId).
 	ResetAllSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6437,7 +9716,17 @@ type ClientInterface interface {
 
 	// GetEntityCommandMetadata Get entity command definitions.
 	//
-	// Meta-information about the entity commands.
+	// Meta-information about the entity commands of all entity types.
+	//
+	// The command metadata is used to build commands with parameters in a client, e.g. in button mappings, UI items and
+	// sequence steps of an activity or macro. It describes the command parameters and how to show and validate them in
+	// an editor.
+	//
+	// The metadata is defined per entity type and doesn't refer to a specific entity. Some parameters load their limits
+	// or selection lists from the entity the command is configured for, see `limits` in `EntityCmdParamNumber` and
+	// `items` in `EntityCmdParamSelection`.
+	//
+	// The commands available for a specific entity can be retrieved with the WebSocket `get_entity_commands` message.
 	//
 	// Corresponds with GET /cfg/entity/commands (the `GetEntityCommandMetadata` operationId).
 	GetEntityCommandMetadata(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -6503,6 +9792,9 @@ type ClientInterface interface {
 	//
 	// Change one or multiple localization settings.
 	//
+	// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+	// for a few seconds and reconnects. A change while not connected is applied immediately.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /cfg/localization (the `UpdateLocalizationSettings` operationId).
@@ -6511,6 +9803,9 @@ type ClientInterface interface {
 	// UpdateLocalizationSettings Modify localization settings.
 	//
 	// Change one or multiple localization settings.
+	//
+	// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+	// for a few seconds and reconnects. A change while not connected is applied immediately.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6557,6 +9852,11 @@ type ClientInterface interface {
 	//
 	// Change one or multiple network settings.
 	//
+	// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
+	//
 	// ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 	// - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
 	//
@@ -6576,6 +9876,11 @@ type ClientInterface interface {
 	// UpdateNetworkSettings Modify network settings.
 	//
 	// Change one or multiple network settings.
+	//
+	// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
 	//
 	// ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 	// - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
@@ -6611,6 +9916,11 @@ type ClientInterface interface {
 	//
 	// Change one or multiple advanced wifi network settings.
 	//
+	// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /cfg/network/wifi (the `UpdateWifiNetworkSettings` operationId).
@@ -6619,6 +9929,11 @@ type ClientInterface interface {
 	// UpdateWifiNetworkSettings Modify advanced wifi network settings.
 	//
 	// Change one or multiple advanced wifi network settings.
+	//
+	// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -6831,6 +10146,52 @@ type ClientInterface interface {
 	// Corresponds with HEAD /cfg/voice_control/voice_assistants (the `GetVoiceAssistantCount` operationId).
 	GetVoiceAssistantCount(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetWebviewSettings Get global web view settings.
+	//
+	// Global settings for all web views on the Remote: user-defined web views and web views from integrations.
+	//
+	// Corresponds with GET /cfg/webview (the `GetWebviewSettings` operationId).
+	GetWebviewSettings(ctx context.Context, params *GetWebviewSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWebviewSettingsWithBody Modify global web view settings.
+	//
+	// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+	// `allow_invalid_certificates`.
+	//
+	// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+	// - A change is reported with the WS `configuration_change` event.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+	UpdateWebviewSettingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWebviewSettings Modify global web view settings.
+	//
+	// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+	// `allow_invalid_certificates`.
+	//
+	// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+	// - A change is reported with the WS `configuration_change` event.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+	UpdateWebviewSettings(ctx context.Context, body UpdateWebviewSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetWebviewButtonPresets Get the web view button presets.
+	//
+	// Presets of button actions for the fullscreen web view, to set several buttons at once. Each preset only contains
+	// the buttons it covers, and only the buttons of the Remote model. See `WebviewButtonPreset` for the presets.
+	//
+	// A client applies a preset with an existing button update, e.g. `PATCH /cfg/webview` with the `buttons` of the
+	// preset: only these buttons change, every other button keeps its action. There is no operation to apply a preset.
+	//
+	// - Access: like `GET /cfg/webview`, the presets can be read without the `admin` scope.
+	//
+	// Corresponds with GET /cfg/webview/button_presets (the `GetWebviewButtonPresets` operationId).
+	GetWebviewButtonPresets(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteEntitiesWithBody Remove configured entities.
 	//
 	// Unloads and deletes multiple configured entities, either by integration identifier or by entity identifiers.
@@ -6929,12 +10290,28 @@ type ClientInterface interface {
 
 	// ExecuteEntityCommandWithBody Execute an entity command.
 	//
+	// Execute a command of the entity. See the `EntityCommand` object for details.
+	//
+	// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+	// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+	// - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+	// - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+	//   interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /entities/{entityId}/command (the `ExecuteEntityCommand` operationId).
 	ExecuteEntityCommandWithBody(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ExecuteEntityCommand Execute an entity command.
+	//
+	// Execute a command of the entity. See the `EntityCommand` object for details.
+	//
+	// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+	// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+	// - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+	// - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+	//   interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -7012,6 +10389,56 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /entities/{entityId}/media/search (the `SearchMedia` operationId).
 	SearchMedia(ctx context.Context, entityId EntityId, params *SearchMediaParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetEntityStateWithBody Set the power state of an entity.
+	//
+	// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+	// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+	// IR-controlled device that was switched with its original remote.
+	//
+	// - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+	//   integration driver replaces it.
+	// - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+	// - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+	//   type is refused with `422`.
+	// - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+	//   are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+	//   removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+	//   first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+	//   e.g. an `activity.off` command runs the off-sequence.
+	// - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+	// - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+	// - An invalid value is refused with `400`, an unknown entity with `404`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+	SetEntityStateWithBody(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetEntityState Set the power state of an entity.
+	//
+	// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+	// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+	// IR-controlled device that was switched with its original remote.
+	//
+	// - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+	//   integration driver replaces it.
+	// - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+	// - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+	//   type is refused with `422`.
+	// - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+	//   are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+	//   removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+	//   first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+	//   e.g. an `activity.off` command runs the off-sequence.
+	// - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+	// - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+	// - An invalid value is refused with `400`, an unknown entity with `404`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+	SetEntityState(ctx context.Context, entityId EntityId, body SetEntityStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIntegrationStatus Get overview of configured and external integrations.
 	//
@@ -7604,6 +11031,24 @@ type ClientInterface interface {
 	//
 	// Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 	//
+	// Session lifetime:
+	// - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+	//   alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+	//   response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+	//   with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+	//   (`error: DRIVER_UNAVAILABLE`).
+	// - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+	//   battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+	//   device went on battery — the start of the session, or the moment the charger was removed — and it is
+	//   removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+	//   than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+	//   `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+	//   `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+	//   `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+	//   `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+	// - `language`: optional user interface language passed to the driver, so it can return page texts and error
+	//   messages in one language. Defaults to the configured device language.
+	//
 	// Request body:
 	// - `name`: optional integration name. If not specified the name of the integration driver is used.
 	// - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -7638,6 +11083,24 @@ type ClientInterface interface {
 	//
 	// Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 	//
+	// Session lifetime:
+	// - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+	//   alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+	//   response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+	//   with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+	//   (`error: DRIVER_UNAVAILABLE`).
+	// - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+	//   battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+	//   device went on battery — the start of the session, or the moment the charger was removed — and it is
+	//   removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+	//   than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+	//   `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+	//   `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+	//   `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+	//   `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+	// - `language`: optional user interface language passed to the driver, so it can return page texts and error
+	//   messages in one language. Defaults to the configured device language.
+	//
 	// Request body:
 	// - `name`: optional integration name. If not specified the name of the integration driver is used.
 	// - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -7664,7 +11127,8 @@ type ClientInterface interface {
 	//
 	// Depending on the integration driver, a started setup process cannot be aborted.
 	//
-	// Emits the WebSocket event `integration_setup_change` with `event_type: STOP`.
+	// Emits the WebSocket event `integration_setup_change` with `event_type: STOP` and, for a session that was still
+	// running, `state: ERROR` and `error: ABORTED`.
 	//
 	// Corresponds with DELETE /intg/setup/{driverId} (the `StopIntegrationSetup` operationId).
 	StopIntegrationSetup(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7675,30 +11139,38 @@ type ClientInterface interface {
 	// response message. There are also WebSocket `integration_setup_change` event messages for state changes to avoid
 	// polling.
 	//
-	// Defined setup states:
-	// - `SETUP`: setup is running and configuring the integration.
-	// - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` in response
-	//    for the required user input. Provide the requested data with the `PUT` operation.
-	// - `OK`: setup process has been completed successfully, the integration driver can now be used.
-	// - `ERROR`: the setup process failed. Check the `error` field for more information.
+	// See `IntegrationSetupState` for the defined setup states and `IntegrationSetupError` for the error codes.
+	//
+	// Reading the status does not renew the keep-alive lease of the session, use
+	// `PUT /intg/setup/:driver_id/keepalive` for that.
 	//
 	// Corresponds with GET /intg/setup/{driverId} (the `GetIntegrationSetupStatus` operationId).
 	GetIntegrationSetupStatus(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetIntegrationUserDataWithBody Provide requested integration setup data.
 	//
-	// Set required data to configure the integration driver or continue the setup process.
-	//
-	// Defined user actions to set in the request body `action` field:
-	// - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-	//   or service.
-	// - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-	//   pressing a button on a device and then confirms the action with continuing the setup process.
+	// Set required data to configure the integration driver or continue the setup process. The session must be in
+	// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+	// - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+	//   or credential parameters to a device or service.
+	// - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+	//   perform an action like pressing a button on a device and then confirms the action with continuing the setup
+	//   process.
 	//   The `false` value is prepared for yes / no choices.
 	//
-	// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-	// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-	// `event_type: SETUP`.
+	// Providing user data renews the keep-alive lease of the session.
+	//
+	// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+	// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+	// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+	// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+	// setup continues and the user can correct the input.
+	//
+	// Response status codes:
+	// - `400`: the session is not waiting for user input, or the request body does not match the requested user
+	//   action, or the driver rejected the input values.
+	// - `404`: no setup session exists for the given `driver_id`.
+	// - `503`: the integration driver is not connected.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -7707,23 +11179,52 @@ type ClientInterface interface {
 
 	// SetIntegrationUserData Provide requested integration setup data.
 	//
-	// Set required data to configure the integration driver or continue the setup process.
-	//
-	// Defined user actions to set in the request body `action` field:
-	// - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-	//   or service.
-	// - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-	//   pressing a button on a device and then confirms the action with continuing the setup process.
+	// Set required data to configure the integration driver or continue the setup process. The session must be in
+	// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+	// - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+	//   or credential parameters to a device or service.
+	// - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+	//   perform an action like pressing a button on a device and then confirms the action with continuing the setup
+	//   process.
 	//   The `false` value is prepared for yes / no choices.
 	//
-	// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-	// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-	// `event_type: SETUP`.
+	// Providing user data renews the keep-alive lease of the session.
+	//
+	// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+	// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+	// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+	// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+	// setup continues and the user can correct the input.
+	//
+	// Response status codes:
+	// - `400`: the session is not waiting for user input, or the request body does not match the requested user
+	//   action, or the driver rejected the input values.
+	// - `404`: no setup session exists for the given `driver_id`.
+	// - `503`: the integration driver is not connected.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /intg/setup/{driverId} (the `SetIntegrationUserData` operationId).
 	SetIntegrationUserData(ctx context.Context, driverId DriverId, body SetIntegrationUserDataJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KeepIntegrationSetupAlive Keep the integration setup session alive.
+	//
+	// Renew the keep-alive lease of a running setup session.
+	//
+	// A setup session has no maximum duration, but it ends with `state: ERROR` and `error: TIMEOUT` if no client
+	// renews it within `keepalive_timeout_sec` (reported in every `IntegrationSetupInfo`). Call this operation
+	// periodically while the setup dialog is open — at most every `keepalive_timeout_sec / 3` — and immediately when
+	// the client application returns to the foreground, since browsers throttle timers of hidden pages.
+	//
+	// Providing user data with `PUT /intg/setup/:driver_id` also renews the lease; reading the status with `GET` does
+	// not. The lease can be renewed in any non-final state.
+	//
+	// Response status codes:
+	// - `404`: no setup session exists for the given `driver_id`, e.g. because the lease already expired. Start a new
+	//   setup process.
+	//
+	// Corresponds with PUT /intg/setup/{driverId}/keepalive (the `KeepIntegrationSetupAlive` operationId).
+	KeepIntegrationSetupAlive(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAllMacros Delete all macro entities.
 	//
@@ -7834,6 +11335,43 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /macros/{entityId} (the `UpdateMacro` operationId).
 	UpdateMacro(ctx context.Context, entityId EntityId, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMacroReadiness Check whether a macro can run right now.
+	//
+	// Pre-flight check of a macro run: predicts the steps the run would execute **right now** and checks for every
+	// command step whether its target can receive the command — entity present, integration enabled and connected,
+	// IR emitter available, Bluetooth stack connected. Nested activities and macros are expanded to their commands
+	// (`parents`).
+	//
+	// - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+	//   would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+	//   not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+	//   step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+	// - Read-only: nothing is executed, stopped or changed. It does **not** gate `macro.run`.
+	// - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+	//   `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+	//   causes it. A macro run rewrites nothing, so `omitted` is always empty here.
+	// - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+	//   blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+	// - Every friendly name in the report is resolved for `lang`, the checked macro's own `name` included.
+	// - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+	//   own steps are not listed — the run would be refused there rather than execute them.
+	// - A step is checked against its target entity's own availability as well as its integration's: an entity the
+	//   system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+	// - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+	//   be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+	//   `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+	//   under a stored port.
+	// - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+	// - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+	//   consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+	//   `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+	//   covers availability only; which devices are already on also shapes the run.
+	// - A not-ready report is a `200`. An unknown macro is `404`; an activity identifier or a malformed `lang` is
+	//   `400`.
+	//
+	// Corresponds with GET /macros/{entityId}/readiness (the `GetMacroReadiness` operationId).
+	GetMacroReadiness(ctx context.Context, entityId EntityId, params *GetMacroReadinessParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HealthCheck Retrieve health check information about the system and running services.
 	//
@@ -8307,9 +11845,61 @@ func (c *Client) GetActivityButtonPressMapping(ctx context.Context, entityId Ent
 	return c.Client.Do(req)
 }
 
+// GetActivityReadiness Check whether an activity command can run right now.
+//
+// Pre-flight check of an activity's `on` / `start` or `off` command: predicts the steps the run would execute
+// **right now** and checks for every command step whether its target can receive the command — entity present,
+// integration enabled and connected, IR emitter available, Bluetooth stack connected.
+//
+//   - The prediction is what the engine would execute, including the power-off steps an activity-group switch
+//     prepends for the activity switched away from (`part: transition`, `switch_from`) and without the power-on steps
+//     of devices already on — those are reported in `omitted` instead, so the plan can be reconciled with the
+//     sequence as authored. Nested activities and macros are expanded to their commands (`parents`).
+//   - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+//     would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+//     not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+//     step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+//   - Read-only: nothing is executed, stopped or changed. The check may be called while a sequence is running.
+//   - It does **not** gate starting the activity: `activity.on` runs exactly as before, whatever the report says.
+//   - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+//     `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+//     causes it — discard the report rather than re-use its positions once the sequence is edited.
+//   - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+//     blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+//   - Every friendly name in the report is resolved for `lang`, the checked activity's own `name` included.
+//   - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+//     own steps are not listed — the run would be refused there rather than execute them.
+//   - A step is checked against its target entity's own availability as well as its integration's: an entity the
+//     system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+//   - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+//     be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+//     `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+//     under a stored port.
+//   - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+//   - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+//     consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+//     `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+//     covers availability only; which devices are already on also shapes the run.
+//   - A not-ready report is a `200`. An unknown activity is `404`; a macro identifier, an unsupported `command` or a
+//     malformed `lang` is `400`.
+//
+// Corresponds with GET /activities/{entityId}/readiness (the `GetActivityReadiness` operationId).
+func (c *Client) GetActivityReadiness(ctx context.Context, entityId EntityId, params *GetActivityReadinessParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetActivityReadinessRequest(c.Server, entityId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteActivityUi Reset an activity user interface to its default state.
 //
-// ⚠️ The customization of the activity user interface is irrevocably deleted.
+// ⚠️ The customization of the activity user interface is irrevocably deleted, including the default background of
+// the pages.
 //
 // Corresponds with DELETE /activities/{entityId}/ui (the `DeleteActivityUi` operationId).
 func (c *Client) DeleteActivityUi(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8326,9 +11916,8 @@ func (c *Client) DeleteActivityUi(ctx context.Context, entityId EntityId, reqEdi
 
 // GetActivityUi Get the user interface definition of an activity.
 //
-// Returns all the information required to manage an existing activity user interface.
-//
-// At the moment a user interface only consists of pages.
+// Returns all the information required to manage an existing activity user interface: the pages and the default
+// background of the pages.
 //
 // Corresponds with GET /activities/{entityId}/ui (the `GetActivityUi` operationId).
 func (c *Client) GetActivityUi(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8343,11 +11932,56 @@ func (c *Client) GetActivityUi(ctx context.Context, entityId EntityId, reqEditor
 	return c.Client.Do(req)
 }
 
+// UpdateActivityUiWithBody Update the user interface of an activity.
+//
+// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+//
+// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+func (c *Client) UpdateActivityUiWithBody(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActivityUiRequestWithBody(c.Server, entityId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateActivityUi Update the user interface of an activity.
+//
+// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+//
+// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+func (c *Client) UpdateActivityUi(ctx context.Context, entityId EntityId, body UpdateActivityUiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateActivityUiRequest(c.Server, entityId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ResetActivityUiPages Reset the activity user interface pages to the default state.
 //
 // The default page(s) is created and the page array returned.
 //
-// ⚠️ The customization of the activity user interface is irrevocably deleted.
+// ⚠️ The customization of the activity user interface pages is irrevocably deleted. The default background of the
+// pages is kept: use `DELETE /activities/{entityId}/ui` to reset it too.
 //
 // Corresponds with DELETE /activities/{entityId}/ui/pages (the `ResetActivityUiPages` operationId).
 func (c *Client) ResetActivityUiPages(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8423,6 +12057,9 @@ func (c *Client) UpdateActivityUiPageOrder(ctx context.Context, entityId EntityI
 // `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 // the screen metadata layout in `GET /cfg/device/screen_layout`
 //
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /activities/{entityId}/ui/pages (the `CreateActivityUiPage` operationId).
@@ -8445,6 +12082,9 @@ func (c *Client) CreateActivityUiPageWithBody(ctx context.Context, entityId Enti
 // The payload fields are optional. A page name and the items of the page can be specified, or later be added with
 // `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 // the screen metadata layout in `GET /cfg/device/screen_layout`
+//
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8500,6 +12140,9 @@ func (c *Client) GetActivityUiPage(ctx context.Context, entityId EntityId, pageI
 // Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 // deleted. To clear an array simply provide an empty array.
 //
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /activities/{entityId}/ui/pages/{pageId} (the `UpdateActivityUiPage` operationId).
@@ -8519,6 +12162,9 @@ func (c *Client) UpdateActivityUiPageWithBody(ctx context.Context, entityId Enti
 //
 // Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 // deleted. To clear an array simply provide an empty array.
+//
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8703,6 +12349,9 @@ func (c *Client) UpdateActivityGroup(ctx context.Context, groupId GroupId, body 
 // ResetAllSettings Reset all settings to default values.
 //
 // This resets all system configuration settings to factory defaults. Integration & profile settings are not affected.
+//
+// Error codes:
+// - `403`: forbidden, only an administrator account or an API key with the `admin` scope may reset the settings.
 //
 // Corresponds with DELETE /cfg (the `ResetAllSettings` operationId).
 func (c *Client) ResetAllSettings(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9074,7 +12723,17 @@ func (c *Client) UpdateDisplaySettings(ctx context.Context, body UpdateDisplaySe
 
 // GetEntityCommandMetadata Get entity command definitions.
 //
-// Meta-information about the entity commands.
+// Meta-information about the entity commands of all entity types.
+//
+// The command metadata is used to build commands with parameters in a client, e.g. in button mappings, UI items and
+// sequence steps of an activity or macro. It describes the command parameters and how to show and validate them in
+// an editor.
+//
+// The metadata is defined per entity type and doesn't refer to a specific entity. Some parameters load their limits
+// or selection lists from the entity the command is configured for, see `limits` in `EntityCmdParamNumber` and
+// `items` in `EntityCmdParamSelection`.
+//
+// The commands available for a specific entity can be retrieved with the WebSocket `get_entity_commands` message.
 //
 // Corresponds with GET /cfg/entity/commands (the `GetEntityCommandMetadata` operationId).
 func (c *Client) GetEntityCommandMetadata(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9220,6 +12879,9 @@ func (c *Client) GetLocalizationSettings(ctx context.Context, params *GetLocaliz
 //
 // Change one or multiple localization settings.
 //
+// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+// for a few seconds and reconnects. A change while not connected is applied immediately.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /cfg/localization (the `UpdateLocalizationSettings` operationId).
@@ -9238,6 +12900,9 @@ func (c *Client) UpdateLocalizationSettingsWithBody(ctx context.Context, content
 // UpdateLocalizationSettings Modify localization settings.
 //
 // Change one or multiple localization settings.
+//
+// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+// for a few seconds and reconnects. A change while not connected is applied immediately.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9344,6 +13009,11 @@ func (c *Client) GetNetworkSettings(ctx context.Context, params *GetNetworkSetti
 //
 // Change one or multiple network settings.
 //
+// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
+//
 // ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 // - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
 //
@@ -9373,6 +13043,11 @@ func (c *Client) UpdateNetworkSettingsWithBody(ctx context.Context, contentType 
 // UpdateNetworkSettings Modify network settings.
 //
 // Change one or multiple network settings.
+//
+// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
 //
 // ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 // - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
@@ -9438,6 +13113,11 @@ func (c *Client) GetWifiNetworkSettings(ctx context.Context, params *GetWifiNetw
 //
 // Change one or multiple advanced wifi network settings.
 //
+// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /cfg/network/wifi (the `UpdateWifiNetworkSettings` operationId).
@@ -9456,6 +13136,11 @@ func (c *Client) UpdateWifiNetworkSettingsWithBody(ctx context.Context, contentT
 // UpdateWifiNetworkSettings Modify advanced wifi network settings.
 //
 // Change one or multiple advanced wifi network settings.
+//
+// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -9858,6 +13543,92 @@ func (c *Client) GetVoiceAssistantCount(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
+// GetWebviewSettings Get global web view settings.
+//
+// Global settings for all web views on the Remote: user-defined web views and web views from integrations.
+//
+// Corresponds with GET /cfg/webview (the `GetWebviewSettings` operationId).
+func (c *Client) GetWebviewSettings(ctx context.Context, params *GetWebviewSettingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebviewSettingsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWebviewSettingsWithBody Modify global web view settings.
+//
+// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+// `allow_invalid_certificates`.
+//
+// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+// - A change is reported with the WS `configuration_change` event.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+func (c *Client) UpdateWebviewSettingsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebviewSettingsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWebviewSettings Modify global web view settings.
+//
+// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+// `allow_invalid_certificates`.
+//
+// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+// - A change is reported with the WS `configuration_change` event.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+func (c *Client) UpdateWebviewSettings(ctx context.Context, body UpdateWebviewSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWebviewSettingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetWebviewButtonPresets Get the web view button presets.
+//
+// Presets of button actions for the fullscreen web view, to set several buttons at once. Each preset only contains
+// the buttons it covers, and only the buttons of the Remote model. See `WebviewButtonPreset` for the presets.
+//
+// A client applies a preset with an existing button update, e.g. `PATCH /cfg/webview` with the `buttons` of the
+// preset: only these buttons change, every other button keeps its action. There is no operation to apply a preset.
+//
+// - Access: like `GET /cfg/webview`, the presets can be read without the `admin` scope.
+//
+// Corresponds with GET /cfg/webview/button_presets (the `GetWebviewButtonPresets` operationId).
+func (c *Client) GetWebviewButtonPresets(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWebviewButtonPresetsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteEntitiesWithBody Remove configured entities.
 //
 // Unloads and deletes multiple configured entities, either by integration identifier or by entity identifiers.
@@ -10036,6 +13807,14 @@ func (c *Client) UpdateEntity(ctx context.Context, entityId EntityId, body Updat
 
 // ExecuteEntityCommandWithBody Execute an entity command.
 //
+// Execute a command of the entity. See the `EntityCommand` object for details.
+//
+// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+//   - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+//   - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+//     interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /entities/{entityId}/command (the `ExecuteEntityCommand` operationId).
@@ -10052,6 +13831,14 @@ func (c *Client) ExecuteEntityCommandWithBody(ctx context.Context, entityId Enti
 }
 
 // ExecuteEntityCommand Execute an entity command.
+//
+// Execute a command of the entity. See the `EntityCommand` object for details.
+//
+// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+//   - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+//   - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+//     interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -10150,6 +13937,76 @@ func (c *Client) BrowseMedia(ctx context.Context, entityId EntityId, params *Bro
 // Corresponds with GET /entities/{entityId}/media/search (the `SearchMedia` operationId).
 func (c *Client) SearchMedia(ctx context.Context, entityId EntityId, params *SearchMediaParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSearchMediaRequest(c.Server, entityId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetEntityStateWithBody Set the power state of an entity.
+//
+// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+// IR-controlled device that was switched with its original remote.
+//
+//   - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+//     integration driver replaces it.
+//   - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+//   - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+//     type is refused with `422`.
+//   - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+//     are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+//     removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+//     first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+//     e.g. an `activity.off` command runs the off-sequence.
+//   - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+//   - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+//   - An invalid value is refused with `400`, an unknown entity with `404`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+func (c *Client) SetEntityStateWithBody(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetEntityStateRequestWithBody(c.Server, entityId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetEntityState Set the power state of an entity.
+//
+// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+// IR-controlled device that was switched with its original remote.
+//
+//   - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+//     integration driver replaces it.
+//   - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+//   - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+//     type is refused with `422`.
+//   - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+//     are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+//     removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+//     first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+//     e.g. an `activity.off` command runs the off-sequence.
+//   - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+//   - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+//   - An invalid value is refused with `400`, an unknown entity with `404`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+func (c *Client) SetEntityState(ctx context.Context, entityId EntityId, body SetEntityStateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetEntityStateRequest(c.Server, entityId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -11138,6 +14995,24 @@ func (c *Client) GetIntegrationSetupProcesses(ctx context.Context, reqEditors ..
 //
 // Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 //
+// Session lifetime:
+//   - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+//     alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+//     response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+//     with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+//     (`error: DRIVER_UNAVAILABLE`).
+//   - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+//     battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+//     device went on battery — the start of the session, or the moment the charger was removed — and it is
+//     removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+//     than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+//     `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+//     `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+//     `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+//     `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+//   - `language`: optional user interface language passed to the driver, so it can return page texts and error
+//     messages in one language. Defaults to the configured device language.
+//
 // Request body:
 //   - `name`: optional integration name. If not specified the name of the integration driver is used.
 //   - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -11182,6 +15057,24 @@ func (c *Client) SetupIntegrationWithBody(ctx context.Context, contentType strin
 //
 // Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 //
+// Session lifetime:
+//   - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+//     alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+//     response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+//     with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+//     (`error: DRIVER_UNAVAILABLE`).
+//   - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+//     battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+//     device went on battery — the start of the session, or the moment the charger was removed — and it is
+//     removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+//     than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+//     `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+//     `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+//     `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+//     `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+//   - `language`: optional user interface language passed to the driver, so it can return page texts and error
+//     messages in one language. Defaults to the configured device language.
+//
 // Request body:
 //   - `name`: optional integration name. If not specified the name of the integration driver is used.
 //   - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -11218,7 +15111,8 @@ func (c *Client) SetupIntegration(ctx context.Context, body SetupIntegrationJSON
 //
 // Depending on the integration driver, a started setup process cannot be aborted.
 //
-// Emits the WebSocket event `integration_setup_change` with `event_type: STOP`.
+// Emits the WebSocket event `integration_setup_change` with `event_type: STOP` and, for a session that was still
+// running, `state: ERROR` and `error: ABORTED`.
 //
 // Corresponds with DELETE /intg/setup/{driverId} (the `StopIntegrationSetup` operationId).
 func (c *Client) StopIntegrationSetup(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11239,12 +15133,10 @@ func (c *Client) StopIntegrationSetup(ctx context.Context, driverId DriverId, re
 // response message. There are also WebSocket `integration_setup_change` event messages for state changes to avoid
 // polling.
 //
-// Defined setup states:
-//   - `SETUP`: setup is running and configuring the integration.
-//   - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` in response
-//     for the required user input. Provide the requested data with the `PUT` operation.
-//   - `OK`: setup process has been completed successfully, the integration driver can now be used.
-//   - `ERROR`: the setup process failed. Check the `error` field for more information.
+// See `IntegrationSetupState` for the defined setup states and `IntegrationSetupError` for the error codes.
+//
+// Reading the status does not renew the keep-alive lease of the session, use
+// `PUT /intg/setup/:driver_id/keepalive` for that.
 //
 // Corresponds with GET /intg/setup/{driverId} (the `GetIntegrationSetupStatus` operationId).
 func (c *Client) GetIntegrationSetupStatus(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11261,18 +15153,28 @@ func (c *Client) GetIntegrationSetupStatus(ctx context.Context, driverId DriverI
 
 // SetIntegrationUserDataWithBody Provide requested integration setup data.
 //
-// Set required data to configure the integration driver or continue the setup process.
-//
-// Defined user actions to set in the request body `action` field:
-//   - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-//     or service.
-//   - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-//     pressing a button on a device and then confirms the action with continuing the setup process.
+// Set required data to configure the integration driver or continue the setup process. The session must be in
+// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+//   - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+//     or credential parameters to a device or service.
+//   - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+//     perform an action like pressing a button on a device and then confirms the action with continuing the setup
+//     process.
 //     The `false` value is prepared for yes / no choices.
 //
-// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-// `event_type: SETUP`.
+// Providing user data renews the keep-alive lease of the session.
+//
+// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+// setup continues and the user can correct the input.
+//
+// Response status codes:
+//   - `400`: the session is not waiting for user input, or the request body does not match the requested user
+//     action, or the driver rejected the input values.
+//   - `404`: no setup session exists for the given `driver_id`.
+//   - `503`: the integration driver is not connected.
 //
 // Takes any type of body and a specified content type.
 //
@@ -11291,24 +15193,63 @@ func (c *Client) SetIntegrationUserDataWithBody(ctx context.Context, driverId Dr
 
 // SetIntegrationUserData Provide requested integration setup data.
 //
-// Set required data to configure the integration driver or continue the setup process.
-//
-// Defined user actions to set in the request body `action` field:
-//   - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-//     or service.
-//   - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-//     pressing a button on a device and then confirms the action with continuing the setup process.
+// Set required data to configure the integration driver or continue the setup process. The session must be in
+// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+//   - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+//     or credential parameters to a device or service.
+//   - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+//     perform an action like pressing a button on a device and then confirms the action with continuing the setup
+//     process.
 //     The `false` value is prepared for yes / no choices.
 //
-// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-// `event_type: SETUP`.
+// Providing user data renews the keep-alive lease of the session.
+//
+// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+// setup continues and the user can correct the input.
+//
+// Response status codes:
+//   - `400`: the session is not waiting for user input, or the request body does not match the requested user
+//     action, or the driver rejected the input values.
+//   - `404`: no setup session exists for the given `driver_id`.
+//   - `503`: the integration driver is not connected.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /intg/setup/{driverId} (the `SetIntegrationUserData` operationId).
 func (c *Client) SetIntegrationUserData(ctx context.Context, driverId DriverId, body SetIntegrationUserDataJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetIntegrationUserDataRequest(c.Server, driverId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// KeepIntegrationSetupAlive Keep the integration setup session alive.
+//
+// Renew the keep-alive lease of a running setup session.
+//
+// A setup session has no maximum duration, but it ends with `state: ERROR` and `error: TIMEOUT` if no client
+// renews it within `keepalive_timeout_sec` (reported in every `IntegrationSetupInfo`). Call this operation
+// periodically while the setup dialog is open — at most every `keepalive_timeout_sec / 3` — and immediately when
+// the client application returns to the foreground, since browsers throttle timers of hidden pages.
+//
+// Providing user data with `PUT /intg/setup/:driver_id` also renews the lease; reading the status with `GET` does
+// not. The lease can be renewed in any non-final state.
+//
+// Response status codes:
+//   - `404`: no setup session exists for the given `driver_id`, e.g. because the lease already expired. Start a new
+//     setup process.
+//
+// Corresponds with PUT /intg/setup/{driverId}/keepalive (the `KeepIntegrationSetupAlive` operationId).
+func (c *Client) KeepIntegrationSetupAlive(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepIntegrationSetupAliveRequest(c.Server, driverId)
 	if err != nil {
 		return nil, err
 	}
@@ -11519,6 +15460,53 @@ func (c *Client) UpdateMacro(ctx context.Context, entityId EntityId, body Update
 	return c.Client.Do(req)
 }
 
+// GetMacroReadiness Check whether a macro can run right now.
+//
+// Pre-flight check of a macro run: predicts the steps the run would execute **right now** and checks for every
+// command step whether its target can receive the command — entity present, integration enabled and connected,
+// IR emitter available, Bluetooth stack connected. Nested activities and macros are expanded to their commands
+// (`parents`).
+//
+//   - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+//     would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+//     not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+//     step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+//   - Read-only: nothing is executed, stopped or changed. It does **not** gate `macro.run`.
+//   - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+//     `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+//     causes it. A macro run rewrites nothing, so `omitted` is always empty here.
+//   - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+//     blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+//   - Every friendly name in the report is resolved for `lang`, the checked macro's own `name` included.
+//   - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+//     own steps are not listed — the run would be refused there rather than execute them.
+//   - A step is checked against its target entity's own availability as well as its integration's: an entity the
+//     system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+//   - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+//     be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+//     `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+//     under a stored port.
+//   - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+//   - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+//     consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+//     `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+//     covers availability only; which devices are already on also shapes the run.
+//   - A not-ready report is a `200`. An unknown macro is `404`; an activity identifier or a malformed `lang` is
+//     `400`.
+//
+// Corresponds with GET /macros/{entityId}/readiness (the `GetMacroReadiness` operationId).
+func (c *Client) GetMacroReadiness(ctx context.Context, entityId EntityId, params *GetMacroReadinessParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMacroReadinessRequest(c.Server, entityId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // HealthCheck Retrieve health check information about the system and running services.
 //
 // Corresponds with GET /pub/health_check (the `HealthCheck` operationId).
@@ -11670,6 +15658,42 @@ func NewGetActivitiesRequest(server string, params *GetActivitiesParams) (*http.
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -12320,6 +16344,91 @@ func NewGetActivityButtonPressMappingRequest(server string, entityId EntityId, b
 	return req, nil
 }
 
+// NewGetActivityReadinessRequest constructs an http.Request for the GetActivityReadiness method
+func NewGetActivityReadinessRequest(server string, entityId EntityId, params *GetActivityReadinessParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entityId", entityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/activities/" + pathParam0 + "/readiness"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Command != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "command", *params.Command, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ErrorPolicy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "error_policy", *params.ErrorPolicy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteActivityUiRequest constructs an http.Request for the DeleteActivityUi method
 func NewDeleteActivityUiRequest(server string, entityId EntityId) (*http.Request, error) {
 	var err error
@@ -12384,6 +16493,53 @@ func NewGetActivityUiRequest(server string, entityId EntityId) (*http.Request, e
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUpdateActivityUiRequest calls the generic UpdateActivityUi builder with application/json body
+func NewUpdateActivityUiRequest(server string, entityId EntityId, body UpdateActivityUiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateActivityUiRequestWithBody(server, entityId, "application/json", bodyReader)
+}
+
+// NewUpdateActivityUiRequestWithBody constructs an http.Request for the UpdateActivityUi method, with any body, and a specified content type
+func NewUpdateActivityUiRequestWithBody(server string, entityId EntityId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entityId", entityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/activities/" + pathParam0 + "/ui"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -14687,6 +18843,42 @@ func NewGetVoiceAssistantsRequest(server string, params *GetVoiceAssistantsParam
 
 		}
 
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -14721,6 +18913,127 @@ func NewGetVoiceAssistantCountRequest(server string) (*http.Request, error) {
 	}
 
 	req, err := http.NewRequest(http.MethodHead, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetWebviewSettingsRequest constructs an http.Request for the GetWebviewSettings method
+func NewGetWebviewSettingsRequest(server string, params *GetWebviewSettingsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/cfg/webview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Default != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "default", *params.Default, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateWebviewSettingsRequest calls the generic UpdateWebviewSettings builder with application/json body
+func NewUpdateWebviewSettingsRequest(server string, body UpdateWebviewSettingsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWebviewSettingsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateWebviewSettingsRequestWithBody constructs an http.Request for the UpdateWebviewSettings method, with any body, and a specified content type
+func NewUpdateWebviewSettingsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/cfg/webview"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetWebviewButtonPresetsRequest constructs an http.Request for the GetWebviewButtonPresets method
+func NewGetWebviewButtonPresetsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/cfg/webview/button_presets"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -14859,6 +19172,42 @@ func NewGetEntitiesRequest(server string, params *GetEntitiesParams) (*http.Requ
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -15396,6 +19745,53 @@ func NewSearchMediaRequest(server string, entityId EntityId, params *SearchMedia
 	return req, nil
 }
 
+// NewSetEntityStateRequest calls the generic SetEntityState builder with application/json body
+func NewSetEntityStateRequest(server string, entityId EntityId, body SetEntityStateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := runtime.JSONMarshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetEntityStateRequestWithBody(server, entityId, "application/json", bodyReader)
+}
+
+// NewSetEntityStateRequestWithBody constructs an http.Request for the SetEntityState method, with any body, and a specified content type
+func NewSetEntityStateRequestWithBody(server string, entityId EntityId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entityId", entityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/entities/" + pathParam0 + "/state"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetIntegrationStatusRequest constructs an http.Request for the GetIntegrationStatus method
 func NewGetIntegrationStatusRequest(server string, params *GetIntegrationStatusParams) (*http.Request, error) {
 	var err error
@@ -15439,6 +19835,42 @@ func NewGetIntegrationStatusRequest(server string, params *GetIntegrationStatusP
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -15867,6 +20299,42 @@ func NewGetIntegrationDriversRequest(server string, params *GetIntegrationDriver
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -16375,6 +20843,42 @@ func NewGetIntegrationsRequest(server string, params *GetIntegrationsParams) (*h
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17105,6 +21609,40 @@ func NewSetIntegrationUserDataRequestWithBody(server string, driverId DriverId, 
 	return req, nil
 }
 
+// NewKeepIntegrationSetupAliveRequest constructs an http.Request for the KeepIntegrationSetupAlive method
+func NewKeepIntegrationSetupAliveRequest(server string, driverId DriverId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "driverId", driverId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/intg/setup/" + pathParam0 + "/keepalive"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteAllMacrosRequest constructs an http.Request for the DeleteAllMacros method
 func NewDeleteAllMacrosRequest(server string) (*http.Request, error) {
 	var err error
@@ -17175,6 +21713,42 @@ func NewGetMacrosRequest(server string, params *GetMacrosParams) (*http.Request,
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Order != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "order", *params.Order, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17415,6 +21989,79 @@ func NewUpdateMacroRequestWithBody(server string, entityId EntityId, contentType
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetMacroReadinessRequest constructs an http.Request for the GetMacroReadiness method
+func NewGetMacroReadinessRequest(server string, entityId EntityId, params *GetMacroReadinessParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entityId", entityId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := "/macros/" + pathParam0 + "/readiness"
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ErrorPolicy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "error_policy", *params.ErrorPolicy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -17810,9 +22457,53 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /activities/{entityId}/buttons/{buttonId}/{buttonPress} (the `GetActivityButtonPressMapping` operationId).
 	GetActivityButtonPressMappingWithResponse(ctx context.Context, entityId EntityId, buttonId ButtonId, buttonPress GetActivityButtonPressMappingParamsButtonPress, reqEditors ...RequestEditorFn) (*GetActivityButtonPressMappingResponse, error)
 
+	// GetActivityReadinessWithResponse Check whether an activity command can run right now.
+	//
+	// Pre-flight check of an activity's `on` / `start` or `off` command: predicts the steps the run would execute
+	// **right now** and checks for every command step whether its target can receive the command — entity present,
+	// integration enabled and connected, IR emitter available, Bluetooth stack connected.
+	//
+	// - The prediction is what the engine would execute, including the power-off steps an activity-group switch
+	//   prepends for the activity switched away from (`part: transition`, `switch_from`) and without the power-on steps
+	//   of devices already on — those are reported in `omitted` instead, so the plan can be reconciled with the
+	//   sequence as authored. Nested activities and macros are expanded to their commands (`parents`).
+	// - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+	//   would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+	//   not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+	//   step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+	// - Read-only: nothing is executed, stopped or changed. The check may be called while a sequence is running.
+	// - It does **not** gate starting the activity: `activity.on` runs exactly as before, whatever the report says.
+	// - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+	//   `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+	//   causes it — discard the report rather than re-use its positions once the sequence is edited.
+	// - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+	//   blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+	// - Every friendly name in the report is resolved for `lang`, the checked activity's own `name` included.
+	// - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+	//   own steps are not listed — the run would be refused there rather than execute them.
+	// - A step is checked against its target entity's own availability as well as its integration's: an entity the
+	//   system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+	// - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+	//   be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+	//   `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+	//   under a stored port.
+	// - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+	// - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+	//   consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+	//   `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+	//   covers availability only; which devices are already on also shapes the run.
+	// - A not-ready report is a `200`. An unknown activity is `404`; a macro identifier, an unsupported `command` or a
+	//   malformed `lang` is `400`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /activities/{entityId}/readiness (the `GetActivityReadiness` operationId).
+	GetActivityReadinessWithResponse(ctx context.Context, entityId EntityId, params *GetActivityReadinessParams, reqEditors ...RequestEditorFn) (*GetActivityReadinessResponse, error)
+
 	// DeleteActivityUiWithResponse Reset an activity user interface to its default state.
 	//
-	// ⚠️ The customization of the activity user interface is irrevocably deleted.
+	// ⚠️ The customization of the activity user interface is irrevocably deleted, including the default background of
+	// the pages.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17821,20 +22512,44 @@ type ClientWithResponsesInterface interface {
 
 	// GetActivityUiWithResponse Get the user interface definition of an activity.
 	//
-	// Returns all the information required to manage an existing activity user interface.
-	//
-	// At the moment a user interface only consists of pages.
+	// Returns all the information required to manage an existing activity user interface: the pages and the default
+	// background of the pages.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /activities/{entityId}/ui (the `GetActivityUi` operationId).
 	GetActivityUiWithResponse(ctx context.Context, entityId EntityId, reqEditors ...RequestEditorFn) (*GetActivityUiResponse, error)
 
+	// UpdateActivityUiWithBodyWithResponse Update the user interface of an activity.
+	//
+	// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+	// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+	//
+	// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+	UpdateActivityUiWithBodyWithResponse(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActivityUiResponse, error)
+
+	// UpdateActivityUiWithResponse Update the user interface of an activity.
+	//
+	// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+	// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+	//
+	// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+	UpdateActivityUiWithResponse(ctx context.Context, entityId EntityId, body UpdateActivityUiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActivityUiResponse, error)
+
 	// ResetActivityUiPagesWithResponse Reset the activity user interface pages to the default state.
 	//
 	// The default page(s) is created and the page array returned.
 	//
-	// ⚠️ The customization of the activity user interface is irrevocably deleted.
+	// ⚠️ The customization of the activity user interface pages is irrevocably deleted. The default background of the
+	// pages is kept: use `DELETE /activities/{entityId}/ui` to reset it too.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -17874,6 +22589,9 @@ type ClientWithResponsesInterface interface {
 	// `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 	// the screen metadata layout in `GET /cfg/device/screen_layout`
 	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /activities/{entityId}/ui/pages (the `CreateActivityUiPage` operationId).
@@ -17886,6 +22604,9 @@ type ClientWithResponsesInterface interface {
 	// The payload fields are optional. A page name and the items of the page can be specified, or later be added with
 	// `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 	// the screen metadata layout in `GET /cfg/device/screen_layout`
+	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17915,6 +22636,9 @@ type ClientWithResponsesInterface interface {
 	// Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 	// deleted. To clear an array simply provide an empty array.
 	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /activities/{entityId}/ui/pages/{pageId} (the `UpdateActivityUiPage` operationId).
@@ -17924,6 +22648,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 	// deleted. To clear an array simply provide an empty array.
+	//
+	// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+	// view item per activity over all pages.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18018,6 +22745,9 @@ type ClientWithResponsesInterface interface {
 	// ResetAllSettingsWithResponse Reset all settings to default values.
 	//
 	// This resets all system configuration settings to factory defaults. Integration & profile settings are not affected.
+	//
+	// Error codes:
+	// - `403`: forbidden, only an administrator account or an API key with the `admin` scope may reset the settings.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18221,7 +22951,17 @@ type ClientWithResponsesInterface interface {
 
 	// GetEntityCommandMetadataWithResponse Get entity command definitions.
 	//
-	// Meta-information about the entity commands.
+	// Meta-information about the entity commands of all entity types.
+	//
+	// The command metadata is used to build commands with parameters in a client, e.g. in button mappings, UI items and
+	// sequence steps of an activity or macro. It describes the command parameters and how to show and validate them in
+	// an editor.
+	//
+	// The metadata is defined per entity type and doesn't refer to a specific entity. Some parameters load their limits
+	// or selection lists from the entity the command is configured for, see `limits` in `EntityCmdParamNumber` and
+	// `items` in `EntityCmdParamSelection`.
+	//
+	// The commands available for a specific entity can be retrieved with the WebSocket `get_entity_commands` message.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18295,6 +23035,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Change one or multiple localization settings.
 	//
+	// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+	// for a few seconds and reconnects. A change while not connected is applied immediately.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /cfg/localization (the `UpdateLocalizationSettings` operationId).
@@ -18303,6 +23046,9 @@ type ClientWithResponsesInterface interface {
 	// UpdateLocalizationSettingsWithResponse Modify localization settings.
 	//
 	// Change one or multiple localization settings.
+	//
+	// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+	// for a few seconds and reconnects. A change while not connected is applied immediately.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18359,6 +23105,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// Change one or multiple network settings.
 	//
+	// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
+	//
 	// ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 	// - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
 	//
@@ -18378,6 +23129,11 @@ type ClientWithResponsesInterface interface {
 	// UpdateNetworkSettingsWithResponse Modify network settings.
 	//
 	// Change one or multiple network settings.
+	//
+	// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
 	//
 	// ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 	// - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
@@ -18417,6 +23173,11 @@ type ClientWithResponsesInterface interface {
 	//
 	// Change one or multiple advanced wifi network settings.
 	//
+	// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /cfg/network/wifi (the `UpdateWifiNetworkSettings` operationId).
@@ -18425,6 +23186,11 @@ type ClientWithResponsesInterface interface {
 	// UpdateWifiNetworkSettingsWithResponse Modify advanced wifi network settings.
 	//
 	// Change one or multiple advanced wifi network settings.
+	//
+	// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+	// is rejected with `400`. A band change takes effect after the next restart: the running
+	// WiFi connection is not touched and the configuration reports `restart_required` until
+	// the device restarts.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18653,6 +23419,56 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with HEAD /cfg/voice_control/voice_assistants (the `GetVoiceAssistantCount` operationId).
 	GetVoiceAssistantCountWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetVoiceAssistantCountResponse, error)
 
+	// GetWebviewSettingsWithResponse Get global web view settings.
+	//
+	// Global settings for all web views on the Remote: user-defined web views and web views from integrations.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /cfg/webview (the `GetWebviewSettings` operationId).
+	GetWebviewSettingsWithResponse(ctx context.Context, params *GetWebviewSettingsParams, reqEditors ...RequestEditorFn) (*GetWebviewSettingsResponse, error)
+
+	// UpdateWebviewSettingsWithBodyWithResponse Modify global web view settings.
+	//
+	// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+	// `allow_invalid_certificates`.
+	//
+	// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+	// - A change is reported with the WS `configuration_change` event.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+	UpdateWebviewSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebviewSettingsResponse, error)
+
+	// UpdateWebviewSettingsWithResponse Modify global web view settings.
+	//
+	// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+	// `allow_invalid_certificates`.
+	//
+	// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+	// - A change is reported with the WS `configuration_change` event.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+	UpdateWebviewSettingsWithResponse(ctx context.Context, body UpdateWebviewSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebviewSettingsResponse, error)
+
+	// GetWebviewButtonPresetsWithResponse Get the web view button presets.
+	//
+	// Presets of button actions for the fullscreen web view, to set several buttons at once. Each preset only contains
+	// the buttons it covers, and only the buttons of the Remote model. See `WebviewButtonPreset` for the presets.
+	//
+	// A client applies a preset with an existing button update, e.g. `PATCH /cfg/webview` with the `buttons` of the
+	// preset: only these buttons change, every other button keeps its action. There is no operation to apply a preset.
+	//
+	// - Access: like `GET /cfg/webview`, the presets can be read without the `admin` scope.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /cfg/webview/button_presets (the `GetWebviewButtonPresets` operationId).
+	GetWebviewButtonPresetsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWebviewButtonPresetsResponse, error)
+
 	// DeleteEntitiesWithBodyWithResponse Remove configured entities.
 	//
 	// Unloads and deletes multiple configured entities, either by integration identifier or by entity identifiers.
@@ -18759,12 +23575,28 @@ type ClientWithResponsesInterface interface {
 
 	// ExecuteEntityCommandWithBodyWithResponse Execute an entity command.
 	//
+	// Execute a command of the entity. See the `EntityCommand` object for details.
+	//
+	// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+	// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+	// - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+	// - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+	//   interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /entities/{entityId}/command (the `ExecuteEntityCommand` operationId).
 	ExecuteEntityCommandWithBodyWithResponse(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ExecuteEntityCommandResponse, error)
 
 	// ExecuteEntityCommandWithResponse Execute an entity command.
+	//
+	// Execute a command of the entity. See the `EntityCommand` object for details.
+	//
+	// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+	// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+	// - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+	// - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+	//   interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18846,6 +23678,56 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /entities/{entityId}/media/search (the `SearchMedia` operationId).
 	SearchMediaWithResponse(ctx context.Context, entityId EntityId, params *SearchMediaParams, reqEditors ...RequestEditorFn) (*SearchMediaResponse, error)
+
+	// SetEntityStateWithBodyWithResponse Set the power state of an entity.
+	//
+	// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+	// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+	// IR-controlled device that was switched with its original remote.
+	//
+	// - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+	//   integration driver replaces it.
+	// - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+	// - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+	//   type is refused with `422`.
+	// - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+	//   are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+	//   removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+	//   first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+	//   e.g. an `activity.off` command runs the off-sequence.
+	// - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+	// - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+	// - An invalid value is refused with `400`, an unknown entity with `404`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+	SetEntityStateWithBodyWithResponse(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetEntityStateResponse, error)
+
+	// SetEntityStateWithResponse Set the power state of an entity.
+	//
+	// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+	// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+	// IR-controlled device that was switched with its original remote.
+	//
+	// - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+	//   integration driver replaces it.
+	// - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+	// - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+	//   type is refused with `422`.
+	// - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+	//   are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+	//   removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+	//   first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+	//   e.g. an `activity.off` command runs the off-sequence.
+	// - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+	// - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+	// - An invalid value is refused with `400`, an unknown entity with `404`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+	SetEntityStateWithResponse(ctx context.Context, entityId EntityId, body SetEntityStateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetEntityStateResponse, error)
 
 	// GetIntegrationStatusWithResponse Get overview of configured and external integrations.
 	//
@@ -19476,6 +24358,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 	//
+	// Session lifetime:
+	// - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+	//   alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+	//   response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+	//   with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+	//   (`error: DRIVER_UNAVAILABLE`).
+	// - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+	//   battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+	//   device went on battery — the start of the session, or the moment the charger was removed — and it is
+	//   removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+	//   than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+	//   `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+	//   `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+	//   `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+	//   `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+	// - `language`: optional user interface language passed to the driver, so it can return page texts and error
+	//   messages in one language. Defaults to the configured device language.
+	//
 	// Request body:
 	// - `name`: optional integration name. If not specified the name of the integration driver is used.
 	// - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -19510,6 +24410,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 	//
+	// Session lifetime:
+	// - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+	//   alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+	//   response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+	//   with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+	//   (`error: DRIVER_UNAVAILABLE`).
+	// - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+	//   battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+	//   device went on battery — the start of the session, or the moment the charger was removed — and it is
+	//   removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+	//   than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+	//   `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+	//   `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+	//   `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+	//   `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+	// - `language`: optional user interface language passed to the driver, so it can return page texts and error
+	//   messages in one language. Defaults to the configured device language.
+	//
 	// Request body:
 	// - `name`: optional integration name. If not specified the name of the integration driver is used.
 	// - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -19536,7 +24454,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Depending on the integration driver, a started setup process cannot be aborted.
 	//
-	// Emits the WebSocket event `integration_setup_change` with `event_type: STOP`.
+	// Emits the WebSocket event `integration_setup_change` with `event_type: STOP` and, for a session that was still
+	// running, `state: ERROR` and `error: ABORTED`.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19549,12 +24468,10 @@ type ClientWithResponsesInterface interface {
 	// response message. There are also WebSocket `integration_setup_change` event messages for state changes to avoid
 	// polling.
 	//
-	// Defined setup states:
-	// - `SETUP`: setup is running and configuring the integration.
-	// - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` in response
-	//    for the required user input. Provide the requested data with the `PUT` operation.
-	// - `OK`: setup process has been completed successfully, the integration driver can now be used.
-	// - `ERROR`: the setup process failed. Check the `error` field for more information.
+	// See `IntegrationSetupState` for the defined setup states and `IntegrationSetupError` for the error codes.
+	//
+	// Reading the status does not renew the keep-alive lease of the session, use
+	// `PUT /intg/setup/:driver_id/keepalive` for that.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -19563,18 +24480,28 @@ type ClientWithResponsesInterface interface {
 
 	// SetIntegrationUserDataWithBodyWithResponse Provide requested integration setup data.
 	//
-	// Set required data to configure the integration driver or continue the setup process.
-	//
-	// Defined user actions to set in the request body `action` field:
-	// - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-	//   or service.
-	// - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-	//   pressing a button on a device and then confirms the action with continuing the setup process.
+	// Set required data to configure the integration driver or continue the setup process. The session must be in
+	// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+	// - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+	//   or credential parameters to a device or service.
+	// - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+	//   perform an action like pressing a button on a device and then confirms the action with continuing the setup
+	//   process.
 	//   The `false` value is prepared for yes / no choices.
 	//
-	// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-	// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-	// `event_type: SETUP`.
+	// Providing user data renews the keep-alive lease of the session.
+	//
+	// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+	// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+	// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+	// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+	// setup continues and the user can correct the input.
+	//
+	// Response status codes:
+	// - `400`: the session is not waiting for user input, or the request body does not match the requested user
+	//   action, or the driver rejected the input values.
+	// - `404`: no setup session exists for the given `driver_id`.
+	// - `503`: the integration driver is not connected.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -19583,23 +24510,54 @@ type ClientWithResponsesInterface interface {
 
 	// SetIntegrationUserDataWithResponse Provide requested integration setup data.
 	//
-	// Set required data to configure the integration driver or continue the setup process.
-	//
-	// Defined user actions to set in the request body `action` field:
-	// - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-	//   or service.
-	// - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-	//   pressing a button on a device and then confirms the action with continuing the setup process.
+	// Set required data to configure the integration driver or continue the setup process. The session must be in
+	// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+	// - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+	//   or credential parameters to a device or service.
+	// - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+	//   perform an action like pressing a button on a device and then confirms the action with continuing the setup
+	//   process.
 	//   The `false` value is prepared for yes / no choices.
 	//
-	// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-	// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-	// `event_type: SETUP`.
+	// Providing user data renews the keep-alive lease of the session.
+	//
+	// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+	// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+	// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+	// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+	// setup continues and the user can correct the input.
+	//
+	// Response status codes:
+	// - `400`: the session is not waiting for user input, or the request body does not match the requested user
+	//   action, or the driver rejected the input values.
+	// - `404`: no setup session exists for the given `driver_id`.
+	// - `503`: the integration driver is not connected.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /intg/setup/{driverId} (the `SetIntegrationUserData` operationId).
 	SetIntegrationUserDataWithResponse(ctx context.Context, driverId DriverId, body SetIntegrationUserDataJSONRequestBody, reqEditors ...RequestEditorFn) (*SetIntegrationUserDataResponse, error)
+
+	// KeepIntegrationSetupAliveWithResponse Keep the integration setup session alive.
+	//
+	// Renew the keep-alive lease of a running setup session.
+	//
+	// A setup session has no maximum duration, but it ends with `state: ERROR` and `error: TIMEOUT` if no client
+	// renews it within `keepalive_timeout_sec` (reported in every `IntegrationSetupInfo`). Call this operation
+	// periodically while the setup dialog is open — at most every `keepalive_timeout_sec / 3` — and immediately when
+	// the client application returns to the foreground, since browsers throttle timers of hidden pages.
+	//
+	// Providing user data with `PUT /intg/setup/:driver_id` also renews the lease; reading the status with `GET` does
+	// not. The lease can be renewed in any non-final state.
+	//
+	// Response status codes:
+	// - `404`: no setup session exists for the given `driver_id`, e.g. because the lease already expired. Start a new
+	//   setup process.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /intg/setup/{driverId}/keepalive (the `KeepIntegrationSetupAlive` operationId).
+	KeepIntegrationSetupAliveWithResponse(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*KeepIntegrationSetupAliveResponse, error)
 
 	// DeleteAllMacrosWithResponse Delete all macro entities.
 	//
@@ -19720,6 +24678,45 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /macros/{entityId} (the `UpdateMacro` operationId).
 	UpdateMacroWithResponse(ctx context.Context, entityId EntityId, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMacroResponse, error)
+
+	// GetMacroReadinessWithResponse Check whether a macro can run right now.
+	//
+	// Pre-flight check of a macro run: predicts the steps the run would execute **right now** and checks for every
+	// command step whether its target can receive the command — entity present, integration enabled and connected,
+	// IR emitter available, Bluetooth stack connected. Nested activities and macros are expanded to their commands
+	// (`parents`).
+	//
+	// - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+	//   would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+	//   not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+	//   step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+	// - Read-only: nothing is executed, stopped or changed. It does **not** gate `macro.run`.
+	// - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+	//   `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+	//   causes it. A macro run rewrites nothing, so `omitted` is always empty here.
+	// - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+	//   blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+	// - Every friendly name in the report is resolved for `lang`, the checked macro's own `name` included.
+	// - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+	//   own steps are not listed — the run would be refused there rather than execute them.
+	// - A step is checked against its target entity's own availability as well as its integration's: an entity the
+	//   system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+	// - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+	//   be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+	//   `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+	//   under a stored port.
+	// - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+	// - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+	//   consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+	//   `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+	//   covers availability only; which devices are already on also shapes the run.
+	// - A not-ready report is a `200`. An unknown macro is `404`; an activity identifier or a malformed `lang` is
+	//   `400`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /macros/{entityId}/readiness (the `GetMacroReadiness` operationId).
+	GetMacroReadinessWithResponse(ctx context.Context, entityId EntityId, params *GetMacroReadinessParams, reqEditors ...RequestEditorFn) (*GetMacroReadinessResponse, error)
 
 	// HealthCheckWithResponse Retrieve health check information about the system and running services.
 	//
@@ -20793,6 +25790,82 @@ func (r GetActivityButtonPressMappingResponse) ContentType() string {
 	return ""
 }
 
+// GetActivityReadinessResponse200Headers the declared response headers of an HTTP 200 response for GetActivityReadiness
+type GetActivityReadinessResponse200Headers struct {
+	CacheControl *string
+}
+
+type GetActivityReadinessResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SequenceReadiness
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Err400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Err404NotFound
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetActivityReadinessResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetActivityReadinessResponse) GetJSON200() *SequenceReadiness {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetActivityReadinessResponse) GetJSON400() *Err400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetActivityReadinessResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetActivityReadinessResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetActivityReadinessResponse) GetJSON404() *Err404NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetActivityReadinessResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetActivityReadinessResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetActivityReadinessResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetActivityReadinessResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteActivityUiResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -20918,6 +25991,75 @@ func (r GetActivityUiResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetActivityUiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateActivityUiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ActivityUserInterface
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Err400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Err404NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateActivityUiResponse) GetJSON200() *ActivityUserInterface {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateActivityUiResponse) GetJSON400() *Err400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateActivityUiResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateActivityUiResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r UpdateActivityUiResponse) GetJSON404() *Err404NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateActivityUiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateActivityUiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateActivityUiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateActivityUiResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24380,6 +29522,178 @@ func (r GetVoiceAssistantCountResponse) ContentType() string {
 	return ""
 }
 
+type GetWebviewSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CfgWebview
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWebviewSettingsResponse) GetJSON200() *CfgWebview {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWebviewSettingsResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWebviewSettingsResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWebviewSettingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWebviewSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWebviewSettingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWebviewSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateWebviewSettingsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CfgWebview
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Err400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWebviewSettingsResponse) GetJSON200() *CfgWebview {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateWebviewSettingsResponse) GetJSON400() *Err400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r UpdateWebviewSettingsResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r UpdateWebviewSettingsResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWebviewSettingsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWebviewSettingsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWebviewSettingsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWebviewSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWebviewButtonPresetsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]WebviewButtonPreset
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWebviewButtonPresetsResponse) GetJSON200() *[]WebviewButtonPreset {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetWebviewButtonPresetsResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetWebviewButtonPresetsResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWebviewButtonPresetsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWebviewButtonPresetsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWebviewButtonPresetsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWebviewButtonPresetsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteEntitiesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -24781,8 +30095,12 @@ type ExecuteEntityCommandResponse struct {
 	JSON403 *Err403Forbidden
 	// JSON404 the response for an HTTP 404 `application/json` response
 	JSON404 *Err404NotFound
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *Err408RequestTimeout
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *Err422UnprocessableEntity
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Err503ServiceUnavailable
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -24810,9 +30128,19 @@ func (r ExecuteEntityCommandResponse) GetJSON404() *Err404NotFound {
 	return r.JSON404
 }
 
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r ExecuteEntityCommandResponse) GetJSON408() *Err408RequestTimeout {
+	return r.JSON408
+}
+
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
 func (r ExecuteEntityCommandResponse) GetJSON422() *Err422UnprocessableEntity {
 	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r ExecuteEntityCommandResponse) GetJSON503() *Err503ServiceUnavailable {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -25050,6 +30378,89 @@ func (r SearchMediaResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SearchMediaResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetEntityStateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Entity
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Err400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Err404NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Err409Conflict
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *Err422UnprocessableEntity
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetEntityStateResponse) GetJSON200() *Entity {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SetEntityStateResponse) GetJSON400() *Err400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SetEntityStateResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SetEntityStateResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SetEntityStateResponse) GetJSON404() *Err404NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SetEntityStateResponse) GetJSON409() *Err409Conflict {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SetEntityStateResponse) GetJSON422() *Err422UnprocessableEntity {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SetEntityStateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetEntityStateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetEntityStateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetEntityStateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27370,6 +32781,68 @@ func (r SetIntegrationUserDataResponse) ContentType() string {
 	return ""
 }
 
+type KeepIntegrationSetupAliveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *IntegrationSetupInfo
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Err404NotFound
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r KeepIntegrationSetupAliveResponse) GetJSON200() *IntegrationSetupInfo {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r KeepIntegrationSetupAliveResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r KeepIntegrationSetupAliveResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r KeepIntegrationSetupAliveResponse) GetJSON404() *Err404NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r KeepIntegrationSetupAliveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r KeepIntegrationSetupAliveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KeepIntegrationSetupAliveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r KeepIntegrationSetupAliveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteAllMacrosResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -27814,6 +33287,82 @@ func (r UpdateMacroResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateMacroResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetMacroReadinessResponse200Headers the declared response headers of an HTTP 200 response for GetMacroReadiness
+type GetMacroReadinessResponse200Headers struct {
+	CacheControl *string
+}
+
+type GetMacroReadinessResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SequenceReadiness
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Err400BadRequest
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Err401Unauthorized
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Err403Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Err404NotFound
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetMacroReadinessResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMacroReadinessResponse) GetJSON200() *SequenceReadiness {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMacroReadinessResponse) GetJSON400() *Err400BadRequest {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMacroReadinessResponse) GetJSON401() *Err401Unauthorized {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMacroReadinessResponse) GetJSON403() *Err403Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMacroReadinessResponse) GetJSON404() *Err404NotFound {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMacroReadinessResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMacroReadinessResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMacroReadinessResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMacroReadinessResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -28434,9 +33983,59 @@ func (c *ClientWithResponses) GetActivityButtonPressMappingWithResponse(ctx cont
 	return ParseGetActivityButtonPressMappingResponse(rsp)
 }
 
+// GetActivityReadinessWithResponse Check whether an activity command can run right now.
+//
+// Pre-flight check of an activity's `on` / `start` or `off` command: predicts the steps the run would execute
+// **right now** and checks for every command step whether its target can receive the command — entity present,
+// integration enabled and connected, IR emitter available, Bluetooth stack connected.
+//
+//   - The prediction is what the engine would execute, including the power-off steps an activity-group switch
+//     prepends for the activity switched away from (`part: transition`, `switch_from`) and without the power-on steps
+//     of devices already on — those are reported in `omitted` instead, so the plan can be reconciled with the
+//     sequence as authored. Nested activities and macros are expanded to their commands (`parents`).
+//   - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+//     would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+//     not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+//     step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+//   - Read-only: nothing is executed, stopped or changed. The check may be called while a sequence is running.
+//   - It does **not** gate starting the activity: `activity.on` runs exactly as before, whatever the report says.
+//   - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+//     `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+//     causes it — discard the report rather than re-use its positions once the sequence is edited.
+//   - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+//     blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+//   - Every friendly name in the report is resolved for `lang`, the checked activity's own `name` included.
+//   - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+//     own steps are not listed — the run would be refused there rather than execute them.
+//   - A step is checked against its target entity's own availability as well as its integration's: an entity the
+//     system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+//   - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+//     be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+//     `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+//     under a stored port.
+//   - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+//   - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+//     consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+//     `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+//     covers availability only; which devices are already on also shapes the run.
+//   - A not-ready report is a `200`. An unknown activity is `404`; a macro identifier, an unsupported `command` or a
+//     malformed `lang` is `400`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /activities/{entityId}/readiness (the `GetActivityReadiness` operationId).
+func (c *ClientWithResponses) GetActivityReadinessWithResponse(ctx context.Context, entityId EntityId, params *GetActivityReadinessParams, reqEditors ...RequestEditorFn) (*GetActivityReadinessResponse, error) {
+	rsp, err := c.GetActivityReadiness(ctx, entityId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetActivityReadinessResponse(rsp)
+}
+
 // DeleteActivityUiWithResponse Reset an activity user interface to its default state.
 //
-// ⚠️ The customization of the activity user interface is irrevocably deleted.
+// ⚠️ The customization of the activity user interface is irrevocably deleted, including the default background of
+// the pages.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28451,9 +34050,8 @@ func (c *ClientWithResponses) DeleteActivityUiWithResponse(ctx context.Context, 
 
 // GetActivityUiWithResponse Get the user interface definition of an activity.
 //
-// Returns all the information required to manage an existing activity user interface.
-//
-// At the moment a user interface only consists of pages.
+// Returns all the information required to manage an existing activity user interface: the pages and the default
+// background of the pages.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28466,11 +34064,48 @@ func (c *ClientWithResponses) GetActivityUiWithResponse(ctx context.Context, ent
 	return ParseGetActivityUiResponse(rsp)
 }
 
+// UpdateActivityUiWithBodyWithResponse Update the user interface of an activity.
+//
+// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+//
+// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+func (c *ClientWithResponses) UpdateActivityUiWithBodyWithResponse(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateActivityUiResponse, error) {
+	rsp, err := c.UpdateActivityUiWithBody(ctx, entityId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActivityUiResponse(rsp)
+}
+
+// UpdateActivityUiWithResponse Update the user interface of an activity.
+//
+// Update the properties of the user interface that apply to all its pages. The omitted properties are ignored
+// and not changed. The pages are managed with the `/activities/{entityId}/ui/pages` operations.
+//
+// At the moment this is the default background of the pages, see `ActivityUserInterface.background`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /activities/{entityId}/ui (the `UpdateActivityUi` operationId).
+func (c *ClientWithResponses) UpdateActivityUiWithResponse(ctx context.Context, entityId EntityId, body UpdateActivityUiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActivityUiResponse, error) {
+	rsp, err := c.UpdateActivityUi(ctx, entityId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateActivityUiResponse(rsp)
+}
+
 // ResetActivityUiPagesWithResponse Reset the activity user interface pages to the default state.
 //
 // The default page(s) is created and the page array returned.
 //
-// ⚠️ The customization of the activity user interface is irrevocably deleted.
+// ⚠️ The customization of the activity user interface pages is irrevocably deleted. The default background of the
+// pages is kept: use `DELETE /activities/{entityId}/ui` to reset it too.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -28534,6 +34169,9 @@ func (c *ClientWithResponses) UpdateActivityUiPageOrderWithResponse(ctx context.
 // `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 // the screen metadata layout in `GET /cfg/device/screen_layout`
 //
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /activities/{entityId}/ui/pages (the `CreateActivityUiPage` operationId).
@@ -28552,6 +34190,9 @@ func (c *ClientWithResponses) CreateActivityUiPageWithBodyWithResponse(ctx conte
 // The payload fields are optional. A page name and the items of the page can be specified, or later be added with
 // `PATCH /activities/{entityId}/ui/pages/{pageId}`. If `grid` is not specified, the default grid size is used from
 // the screen metadata layout in `GET /cfg/device/screen_layout`
+//
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28599,6 +34240,9 @@ func (c *ClientWithResponses) GetActivityUiPageWithResponse(ctx context.Context,
 // Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 // deleted. To clear an array simply provide an empty array.
 //
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /activities/{entityId}/ui/pages/{pageId} (the `UpdateActivityUiPage` operationId).
@@ -28614,6 +34258,9 @@ func (c *ClientWithResponses) UpdateActivityUiPageWithBodyWithResponse(ctx conte
 //
 // Update one or multiple properties of an activity user interface page. The omitted properties are ignored and not
 // deleted. To clear an array simply provide an empty array.
+//
+// A web view item is checked against the rules of `UserInterfaceItemWebview`, including the limit of one web
+// view item per activity over all pages.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28768,6 +34415,9 @@ func (c *ClientWithResponses) UpdateActivityGroupWithResponse(ctx context.Contex
 // ResetAllSettingsWithResponse Reset all settings to default values.
 //
 // This resets all system configuration settings to factory defaults. Integration & profile settings are not affected.
+//
+// Error codes:
+// - `403`: forbidden, only an administrator account or an API key with the `admin` scope may reset the settings.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29085,7 +34735,17 @@ func (c *ClientWithResponses) UpdateDisplaySettingsWithResponse(ctx context.Cont
 
 // GetEntityCommandMetadataWithResponse Get entity command definitions.
 //
-// Meta-information about the entity commands.
+// Meta-information about the entity commands of all entity types.
+//
+// The command metadata is used to build commands with parameters in a client, e.g. in button mappings, UI items and
+// sequence steps of an activity or macro. It describes the command parameters and how to show and validate them in
+// an editor.
+//
+// The metadata is defined per entity type and doesn't refer to a specific entity. Some parameters load their limits
+// or selection lists from the entity the command is configured for, see `limits` in `EntityCmdParamNumber` and
+// `items` in `EntityCmdParamSelection`.
+//
+// The commands available for a specific entity can be retrieved with the WebSocket `get_entity_commands` message.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -29207,6 +34867,9 @@ func (c *ClientWithResponses) GetLocalizationSettingsWithResponse(ctx context.Co
 //
 // Change one or multiple localization settings.
 //
+// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+// for a few seconds and reconnects. A change while not connected is applied immediately.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /cfg/localization (the `UpdateLocalizationSettings` operationId).
@@ -29221,6 +34884,9 @@ func (c *ClientWithResponses) UpdateLocalizationSettingsWithBodyWithResponse(ctx
 // UpdateLocalizationSettingsWithResponse Modify localization settings.
 //
 // Change one or multiple localization settings.
+//
+// A WiFi country change while the device is connected to a WiFi network disconnects WiFi
+// for a few seconds and reconnects. A change while not connected is applied immediately.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29313,6 +34979,11 @@ func (c *ClientWithResponses) GetNetworkSettingsWithResponse(ctx context.Context
 //
 // Change one or multiple network settings.
 //
+// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
+//
 // ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 // - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
 //
@@ -29338,6 +35009,11 @@ func (c *ClientWithResponses) UpdateNetworkSettingsWithBodyWithResponse(ctx cont
 // UpdateNetworkSettingsWithResponse Modify network settings.
 //
 // Change one or multiple network settings.
+//
+// A `wifi.band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
 //
 // ⚠️ The `wake_on_wlan` field is deprecated, please use `wifi.wake_on_wlan` instead.
 // - If `wake_on_wlan` is specified, it will also be stored in `wifi.wake_on_wlan`!
@@ -29395,6 +35071,11 @@ func (c *ClientWithResponses) GetWifiNetworkSettingsWithResponse(ctx context.Con
 //
 // Change one or multiple advanced wifi network settings.
 //
+// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /cfg/network/wifi (the `UpdateWifiNetworkSettings` operationId).
@@ -29409,6 +35090,11 @@ func (c *ClientWithResponses) UpdateWifiNetworkSettingsWithBodyWithResponse(ctx 
 // UpdateWifiNetworkSettingsWithResponse Modify advanced wifi network settings.
 //
 // Change one or multiple advanced wifi network settings.
+//
+// A `band` the device cannot use (`a` on a device whose `bands` list does not contain it)
+// is rejected with `400`. A band change takes effect after the next restart: the running
+// WiFi connection is not touched and the configuration reports `restart_required` until
+// the device restarts.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29751,6 +35437,80 @@ func (c *ClientWithResponses) GetVoiceAssistantCountWithResponse(ctx context.Con
 	return ParseGetVoiceAssistantCountResponse(rsp)
 }
 
+// GetWebviewSettingsWithResponse Get global web view settings.
+//
+// Global settings for all web views on the Remote: user-defined web views and web views from integrations.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /cfg/webview (the `GetWebviewSettings` operationId).
+func (c *ClientWithResponses) GetWebviewSettingsWithResponse(ctx context.Context, params *GetWebviewSettingsParams, reqEditors ...RequestEditorFn) (*GetWebviewSettingsResponse, error) {
+	rsp, err := c.GetWebviewSettings(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWebviewSettingsResponse(rsp)
+}
+
+// UpdateWebviewSettingsWithBodyWithResponse Modify global web view settings.
+//
+// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+// `allow_invalid_certificates`.
+//
+// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+// - A change is reported with the WS `configuration_change` event.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+func (c *ClientWithResponses) UpdateWebviewSettingsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWebviewSettingsResponse, error) {
+	rsp, err := c.UpdateWebviewSettingsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebviewSettingsResponse(rsp)
+}
+
+// UpdateWebviewSettingsWithResponse Modify global web view settings.
+//
+// Change one or multiple global web view settings. See `CfgWebview` for the security implications of
+// `allow_invalid_certificates`.
+//
+// - Access: requires the `admin` scope; other API keys are refused with error code `403`.
+// - A change is reported with the WS `configuration_change` event.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /cfg/webview (the `UpdateWebviewSettings` operationId).
+func (c *ClientWithResponses) UpdateWebviewSettingsWithResponse(ctx context.Context, body UpdateWebviewSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWebviewSettingsResponse, error) {
+	rsp, err := c.UpdateWebviewSettings(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWebviewSettingsResponse(rsp)
+}
+
+// GetWebviewButtonPresetsWithResponse Get the web view button presets.
+//
+// Presets of button actions for the fullscreen web view, to set several buttons at once. Each preset only contains
+// the buttons it covers, and only the buttons of the Remote model. See `WebviewButtonPreset` for the presets.
+//
+// A client applies a preset with an existing button update, e.g. `PATCH /cfg/webview` with the `buttons` of the
+// preset: only these buttons change, every other button keeps its action. There is no operation to apply a preset.
+//
+// - Access: like `GET /cfg/webview`, the presets can be read without the `admin` scope.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /cfg/webview/button_presets (the `GetWebviewButtonPresets` operationId).
+func (c *ClientWithResponses) GetWebviewButtonPresetsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetWebviewButtonPresetsResponse, error) {
+	rsp, err := c.GetWebviewButtonPresets(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWebviewButtonPresetsResponse(rsp)
+}
+
 // DeleteEntitiesWithBodyWithResponse Remove configured entities.
 //
 // Unloads and deletes multiple configured entities, either by integration identifier or by entity identifiers.
@@ -29905,6 +35665,14 @@ func (c *ClientWithResponses) UpdateEntityWithResponse(ctx context.Context, enti
 
 // ExecuteEntityCommandWithBodyWithResponse Execute an entity command.
 //
+// Execute a command of the entity. See the `EntityCommand` object for details.
+//
+// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+//   - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+//   - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+//     interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /entities/{entityId}/command (the `ExecuteEntityCommand` operationId).
@@ -29917,6 +35685,14 @@ func (c *ClientWithResponses) ExecuteEntityCommandWithBodyWithResponse(ctx conte
 }
 
 // ExecuteEntityCommandWithResponse Execute an entity command.
+//
+// Execute a command of the entity. See the `EntityCommand` object for details.
+//
+// The commands of a `webview` entity are executed by the user interface of the Remote. It answers when it has
+// accepted the command, not when the page has loaded. Common error status codes for web view commands:
+//   - `408 Request Timeout`: the user interface didn't answer within 5 seconds.
+//   - `503 Service Unavailable`: no user interface that executes web view commands is connected, or the user
+//     interface can't show a web view, e.g. `webview.open` during the onboarding of the Remote.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -30015,6 +35791,68 @@ func (c *ClientWithResponses) SearchMediaWithResponse(ctx context.Context, entit
 		return nil, err
 	}
 	return ParseSearchMediaResponse(rsp)
+}
+
+// SetEntityStateWithBodyWithResponse Set the power state of an entity.
+//
+// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+// IR-controlled device that was switched with its original remote.
+//
+//   - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+//     integration driver replaces it.
+//   - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+//   - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+//     type is refused with `422`.
+//   - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+//     are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+//     removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+//     first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+//     e.g. an `activity.off` command runs the off-sequence.
+//   - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+//   - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+//   - An invalid value is refused with `400`, an unknown entity with `404`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+func (c *ClientWithResponses) SetEntityStateWithBodyWithResponse(ctx context.Context, entityId EntityId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetEntityStateResponse, error) {
+	rsp, err := c.SetEntityStateWithBody(ctx, entityId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetEntityStateResponse(rsp)
+}
+
+// SetEntityStateWithResponse Set the power state of an entity.
+//
+// Corrects the runtime power state of an entity ("fix entity state"): sets the `state` attribute to `ON` or `OFF`
+// **without sending any command to the device**. Use it when the recorded state drifted from reality, e.g. an
+// IR-controlled device that was switched with its original remote.
+//
+//   - The correction is runtime-only: it is not persisted, it is lost on restart, and a later state report from the
+//     integration driver replaces it.
+//   - An `entity_change` event with the full entity in `new_state` is emitted if the state actually changed.
+//   - Supported entity types: `switch`, `light`, `climate`, `media_player`, `remote`, `activity`. Any other entity
+//     type is refused with `422`.
+//   - `activity`: the state is set without running the on- or off-sequence. Progress attributes from an earlier run
+//     are removed. The prevent-sleep standby inhibitor is added (`ON`, if the activity has `prevent_sleep` set) or
+//     removed (`OFF`). The request is refused with `409` while a sequence of that activity is still running — stop it
+//     first with `activity.stop`. Afterwards the activity behaves as if its sequence had ended in the given state,
+//     e.g. an `activity.off` command runs the off-sequence.
+//   - `409` is also returned if the entity currently reports `UNAVAILABLE` (integration not connected).
+//   - Access: requires the `admin` or `remote-ui` scope; other API keys are refused with `403`.
+//   - An invalid value is refused with `400`, an unknown entity with `404`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /entities/{entityId}/state (the `SetEntityState` operationId).
+func (c *ClientWithResponses) SetEntityStateWithResponse(ctx context.Context, entityId EntityId, body SetEntityStateJSONRequestBody, reqEditors ...RequestEditorFn) (*SetEntityStateResponse, error) {
+	rsp, err := c.SetEntityState(ctx, entityId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetEntityStateResponse(rsp)
 }
 
 // GetIntegrationStatusWithResponse Get overview of configured and external integrations.
@@ -30881,6 +36719,24 @@ func (c *ClientWithResponses) GetIntegrationSetupProcessesWithResponse(ctx conte
 //
 // Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 //
+// Session lifetime:
+//   - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+//     alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+//     response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+//     with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+//     (`error: DRIVER_UNAVAILABLE`).
+//   - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+//     battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+//     device went on battery — the start of the session, or the moment the charger was removed — and it is
+//     removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+//     than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+//     `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+//     `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+//     `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+//     `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+//   - `language`: optional user interface language passed to the driver, so it can return page texts and error
+//     messages in one language. Defaults to the configured device language.
+//
 // Request body:
 //   - `name`: optional integration name. If not specified the name of the integration driver is used.
 //   - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -30921,6 +36777,24 @@ func (c *ClientWithResponses) SetupIntegrationWithBodyWithResponse(ctx context.C
 //
 // Emits the WebSocket event `integration_setup_change` with `event_type: START`.
 //
+// Session lifetime:
+//   - While the device is charging a setup session has no maximum duration. It lives while a client keeps it
+//     alive with the `PUT /intg/setup/:driver_id/keepalive` operation (see `keepalive_timeout_sec` in the
+//     response) and ends on completion, on abort (`DELETE`), when the keep-alive lease expires (`STOP` event
+//     with `state: ERROR`, `error: TIMEOUT`), or when the integration driver becomes unavailable
+//     (`error: DRIVER_UNAVAILABLE`).
+//   - While the device runs on battery the session is additionally bounded by a budget: 5 minutes below 10 %
+//     battery, 10 minutes below 20 %, 20 minutes below 30 %, otherwise 30 minutes. The budget starts when the
+//     device went on battery — the start of the session, or the moment the charger was removed — and it is
+//     removed again as soon as the device charges. A falling battery level can shorten it, but never to less
+//     than a minute from the present. When it expires the session ends like a keep-alive lease expiry, with
+//     `state: ERROR` and `error: TIMEOUT`; `setup_limit_reason` tells the two apart. The budget is reported by
+//     `setup_limit_active`, `setup_expires_in_sec` and `setup_limit_reason` in every setup response and every
+//     `integration_setup_change` event. What a setup started now would get is reported before it starts, as
+//     `operation_budget_sec` / `operation_budget_reason` in `GET /system/power`.
+//   - `language`: optional user interface language passed to the driver, so it can return page texts and error
+//     messages in one language. Defaults to the configured device language.
+//
 // Request body:
 //   - `name`: optional integration name. If not specified the name of the integration driver is used.
 //   - `setup_data`: optional driver setting values corresponding to the driver's `setup_data_schema` object.
@@ -30953,7 +36827,8 @@ func (c *ClientWithResponses) SetupIntegrationWithResponse(ctx context.Context, 
 //
 // Depending on the integration driver, a started setup process cannot be aborted.
 //
-// Emits the WebSocket event `integration_setup_change` with `event_type: STOP`.
+// Emits the WebSocket event `integration_setup_change` with `event_type: STOP` and, for a session that was still
+// running, `state: ERROR` and `error: ABORTED`.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30972,12 +36847,10 @@ func (c *ClientWithResponses) StopIntegrationSetupWithResponse(ctx context.Conte
 // response message. There are also WebSocket `integration_setup_change` event messages for state changes to avoid
 // polling.
 //
-// Defined setup states:
-//   - `SETUP`: setup is running and configuring the integration.
-//   - `WAIT_USER_ACTION`: user input is required to continue the setup process. See `require_user_action` in response
-//     for the required user input. Provide the requested data with the `PUT` operation.
-//   - `OK`: setup process has been completed successfully, the integration driver can now be used.
-//   - `ERROR`: the setup process failed. Check the `error` field for more information.
+// See `IntegrationSetupState` for the defined setup states and `IntegrationSetupError` for the error codes.
+//
+// Reading the status does not renew the keep-alive lease of the session, use
+// `PUT /intg/setup/:driver_id/keepalive` for that.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -30992,18 +36865,28 @@ func (c *ClientWithResponses) GetIntegrationSetupStatusWithResponse(ctx context.
 
 // SetIntegrationUserDataWithBodyWithResponse Provide requested integration setup data.
 //
-// Set required data to configure the integration driver or continue the setup process.
-//
-// Defined user actions to set in the request body `action` field:
-//   - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-//     or service.
-//   - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-//     pressing a button on a device and then confirms the action with continuing the setup process.
+// Set required data to configure the integration driver or continue the setup process. The session must be in
+// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+//   - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+//     or credential parameters to a device or service.
+//   - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+//     perform an action like pressing a button on a device and then confirms the action with continuing the setup
+//     process.
 //     The `false` value is prepared for yes / no choices.
 //
-// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-// `event_type: SETUP`.
+// Providing user data renews the keep-alive lease of the session.
+//
+// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+// setup continues and the user can correct the input.
+//
+// Response status codes:
+//   - `400`: the session is not waiting for user input, or the request body does not match the requested user
+//     action, or the driver rejected the input values.
+//   - `404`: no setup session exists for the given `driver_id`.
+//   - `503`: the integration driver is not connected.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31018,18 +36901,28 @@ func (c *ClientWithResponses) SetIntegrationUserDataWithBodyWithResponse(ctx con
 
 // SetIntegrationUserDataWithResponse Provide requested integration setup data.
 //
-// Set required data to configure the integration driver or continue the setup process.
-//
-// Defined user actions to set in the request body `action` field:
-//   - `input_values`: if the user was requested to enter settings, e.g. connection or credential parameters to a device
-//     or service.
-//   - `confirm`: response to the user action `confirmation`. Set to `true` if the user had to perform an action like
-//     pressing a button on a device and then confirms the action with continuing the setup process.
+// Set required data to configure the integration driver or continue the setup process. The session must be in
+// state `WAIT_USER_ACTION` and the request body must match the requested `require_user_action`:
+//   - `input_values`: if the user was requested to enter settings (`require_user_action.input`), e.g. connection
+//     or credential parameters to a device or service.
+//   - `confirm`: response to the user action `require_user_action.confirmation`. Set to `true` if the user had to
+//     perform an action like pressing a button on a device and then confirms the action with continuing the setup
+//     process.
 //     The `false` value is prepared for yes / no choices.
 //
-// The `state` field in the response message indicate the current state of the setup process. Use the `GET` operation
-// to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event messages with
-// `event_type: SETUP`.
+// Providing user data renews the keep-alive lease of the session.
+//
+// The `state` field in the response message indicates the current state of the setup process. Use the `GET`
+// operation to poll for state updates or listen to the corresponding WebSocket `integration_setup_change` event
+// messages with `event_type: SETUP`. If the driver rejects the input, the next change carries
+// `state: WAIT_USER_ACTION`, `error: INVALID_INPUT`, an optional `error_message` and the input page again: the
+// setup continues and the user can correct the input.
+//
+// Response status codes:
+//   - `400`: the session is not waiting for user input, or the request body does not match the requested user
+//     action, or the driver rejected the input values.
+//   - `404`: no setup session exists for the given `driver_id`.
+//   - `503`: the integration driver is not connected.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -31040,6 +36933,33 @@ func (c *ClientWithResponses) SetIntegrationUserDataWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseSetIntegrationUserDataResponse(rsp)
+}
+
+// KeepIntegrationSetupAliveWithResponse Keep the integration setup session alive.
+//
+// Renew the keep-alive lease of a running setup session.
+//
+// A setup session has no maximum duration, but it ends with `state: ERROR` and `error: TIMEOUT` if no client
+// renews it within `keepalive_timeout_sec` (reported in every `IntegrationSetupInfo`). Call this operation
+// periodically while the setup dialog is open — at most every `keepalive_timeout_sec / 3` — and immediately when
+// the client application returns to the foreground, since browsers throttle timers of hidden pages.
+//
+// Providing user data with `PUT /intg/setup/:driver_id` also renews the lease; reading the status with `GET` does
+// not. The lease can be renewed in any non-final state.
+//
+// Response status codes:
+//   - `404`: no setup session exists for the given `driver_id`, e.g. because the lease already expired. Start a new
+//     setup process.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /intg/setup/{driverId}/keepalive (the `KeepIntegrationSetupAlive` operationId).
+func (c *ClientWithResponses) KeepIntegrationSetupAliveWithResponse(ctx context.Context, driverId DriverId, reqEditors ...RequestEditorFn) (*KeepIntegrationSetupAliveResponse, error) {
+	rsp, err := c.KeepIntegrationSetupAlive(ctx, driverId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepIntegrationSetupAliveResponse(rsp)
 }
 
 // DeleteAllMacrosWithResponse Delete all macro entities.
@@ -31214,6 +37134,51 @@ func (c *ClientWithResponses) UpdateMacroWithResponse(ctx context.Context, entit
 		return nil, err
 	}
 	return ParseUpdateMacroResponse(rsp)
+}
+
+// GetMacroReadinessWithResponse Check whether a macro can run right now.
+//
+// Pre-flight check of a macro run: predicts the steps the run would execute **right now** and checks for every
+// command step whether its target can receive the command — entity present, integration enabled and connected,
+// IR emitter available, Bluetooth stack connected. Nested activities and macros are expanded to their commands
+// (`parents`).
+//
+//   - `ready` is the single verdict: `true` if the run would start and reach its final state, i.e. no blocked step
+//     would abort it under `error_policy` (`aborting_steps` is `0`). Blocked steps the policy continues past do
+//     not make it `false`; `blocked_steps` and the per-step `reason` show which devices would not be reached. A
+//     step whose entity no longer exists is reported as `skipped` and never blocks, because the run skips it.
+//   - Read-only: nothing is executed, stopped or changed. It does **not** gate `macro.run`.
+//   - Step indices use the same frame as the `step.index` of the sequence progress events. Every step also carries
+//     `authored_index`, its position in the sequence as stored, so a reported problem can be pointed at the row that
+//     causes it. A macro run rewrites nothing, so `omitted` is always empty here.
+//   - `reason.group_id` identifies the cause: it is equal for exactly those steps blocked by the same thing, so n
+//     blocked steps collapse to k problems without the client guessing the rule. Treat it as opaque.
+//   - Every friendly name in the report is resolved for `lang`, the checked macro's own `name` included.
+//   - A step that starts a nested activity or macro which is already running is reported blocked, and that target's
+//     own steps are not listed — the run would be refused there rather than execute them.
+//   - A step is checked against its target entity's own availability as well as its integration's: an entity the
+//     system has lost is reported `ENTITY_UNAVAILABLE` even while its driver is connected.
+//   - An internal IR remote-entity's step is checked against its configured IR output as a whole: the emitter must
+//     be available **and** the configured port must exist on it now (`REMOTE_IR_OUTPUT_INVALID`, with the port in
+//     `reason.port_id`). The port is validated when the remote is saved, but an emitter's port set can change
+//     under a stored port.
+//   - The report is a snapshot taken at `timestamp`. The response is not cacheable.
+//   - `depends_on` names the resources the verdict rests on — the integrations, IR emitters and docks the check
+//     consulted, and whether it consulted the Bluetooth stack. Re-check a report when a `dock_state`,
+//     `integration_state` or `ir_emitter_state` event names one of them, and leave every other report alone. It
+//     covers availability only; which devices are already on also shapes the run.
+//   - A not-ready report is a `200`. An unknown macro is `404`; an activity identifier or a malformed `lang` is
+//     `400`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /macros/{entityId}/readiness (the `GetMacroReadiness` operationId).
+func (c *ClientWithResponses) GetMacroReadinessWithResponse(ctx context.Context, entityId EntityId, params *GetMacroReadinessParams, reqEditors ...RequestEditorFn) (*GetMacroReadinessResponse, error) {
+	rsp, err := c.GetMacroReadiness(ctx, entityId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMacroReadinessResponse(rsp)
 }
 
 // HealthCheckWithResponse Retrieve health check information about the system and running services.
@@ -32092,6 +38057,73 @@ func ParseGetActivityButtonPressMappingResponse(rsp *http.Response) (*GetActivit
 	return response, nil
 }
 
+// ParseGetActivityReadinessResponse parses an HTTP response from a GetActivityReadinessWithResponse call
+func ParseGetActivityReadinessResponse(rsp *http.Response) (*GetActivityReadinessResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetActivityReadinessResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SequenceReadiness
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Err400BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Err404NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetActivityReadinessResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseDeleteActivityUiResponse parses an HTTP response from a DeleteActivityUiWithResponse call
 func ParseDeleteActivityUiResponse(rsp *http.Response) (*DeleteActivityUiResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -32148,6 +38180,60 @@ func ParseGetActivityUiResponse(rsp *http.Response) (*GetActivityUiResponse, err
 	}
 
 	response := &GetActivityUiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ActivityUserInterface
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Err400BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Err404NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateActivityUiResponse parses an HTTP response from a UpdateActivityUiWithResponse call
+func ParseUpdateActivityUiResponse(rsp *http.Response) (*UpdateActivityUiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateActivityUiResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -34802,6 +40888,133 @@ func ParseGetVoiceAssistantCountResponse(rsp *http.Response) (*GetVoiceAssistant
 	return response, nil
 }
 
+// ParseGetWebviewSettingsResponse parses an HTTP response from a GetWebviewSettingsWithResponse call
+func ParseGetWebviewSettingsResponse(rsp *http.Response) (*GetWebviewSettingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWebviewSettingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CfgWebview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateWebviewSettingsResponse parses an HTTP response from a UpdateWebviewSettingsWithResponse call
+func ParseUpdateWebviewSettingsResponse(rsp *http.Response) (*UpdateWebviewSettingsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWebviewSettingsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CfgWebview
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Err400BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWebviewButtonPresetsResponse parses an HTTP response from a GetWebviewButtonPresetsWithResponse call
+func ParseGetWebviewButtonPresetsResponse(rsp *http.Response) (*GetWebviewButtonPresetsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWebviewButtonPresetsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []WebviewButtonPreset
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteEntitiesResponse parses an HTTP response from a DeleteEntitiesWithResponse call
 func ParseDeleteEntitiesResponse(rsp *http.Response) (*DeleteEntitiesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -35176,12 +41389,26 @@ func ParseExecuteEntityCommandResponse(rsp *http.Response) (*ExecuteEntityComman
 		}
 		response.JSON404 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest Err408RequestTimeout
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Err422UnprocessableEntity
 		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Err503ServiceUnavailable
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -35401,6 +41628,74 @@ func ParseSearchMediaResponse(rsp *http.Response) (*SearchMediaResponse, error) 
 			headers.PaginationPage = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseSetEntityStateResponse parses an HTTP response from a SetEntityStateWithResponse call
+func ParseSetEntityStateResponse(rsp *http.Response) (*SetEntityStateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetEntityStateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Entity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Err400BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Err404NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Err409Conflict
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Err422UnprocessableEntity
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
 	}
 
 	return response, nil
@@ -37313,6 +43608,53 @@ func ParseSetIntegrationUserDataResponse(rsp *http.Response) (*SetIntegrationUse
 	return response, nil
 }
 
+// ParseKeepIntegrationSetupAliveResponse parses an HTTP response from a KeepIntegrationSetupAliveWithResponse call
+func ParseKeepIntegrationSetupAliveResponse(rsp *http.Response) (*KeepIntegrationSetupAliveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KeepIntegrationSetupAliveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest IntegrationSetupInfo
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Err404NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteAllMacrosResponse parses an HTTP response from a DeleteAllMacrosWithResponse call
 func ParseDeleteAllMacrosResponse(rsp *http.Response) (*DeleteAllMacrosResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37680,6 +44022,73 @@ func ParseUpdateMacroResponse(rsp *http.Response) (*UpdateMacroResponse, error) 
 		}
 		response.JSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseGetMacroReadinessResponse parses an HTTP response from a GetMacroReadinessWithResponse call
+func ParseGetMacroReadinessResponse(rsp *http.Response) (*GetMacroReadinessResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMacroReadinessResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SequenceReadiness
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Err400BadRequest
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Err401Unauthorized
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Err403Forbidden
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Err404NotFound
+		if err := runtime.JSONUnmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetMacroReadinessResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
