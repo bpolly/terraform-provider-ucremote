@@ -1,0 +1,13 @@
+# UC Core Simulator for acceptance tests (https://github.com/unfoldedcircle/core-simulator).
+# Apple Silicon runs the amd64 image under Rosetta (OrbStack / Docker Desktop).
+services:
+  core-simulator:
+    image: unfoldedcircle/core-simulator:latest
+    platform: linux/amd64
+    container_name: ucremote-acc-sim
+    ports:
+      - "18080:8080"
+    environment:
+      - UC_MODEL=UCR3
+    tmpfs:
+      - /data

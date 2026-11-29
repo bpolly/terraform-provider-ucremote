@@ -1,0 +1,8 @@
+package: coreapi
+output: internal/coreapi/coreapi.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  include-tags: [activities, macros, entities, integrations, info, cfg]
+  skip-prune: false

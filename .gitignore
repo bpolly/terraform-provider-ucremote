@@ -1,0 +1,11 @@
+/terraform-provider-ucremote
+/ucremote-export
+dist/
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+*.tfplan
+crash.log
+.DS_Store
