@@ -1,7 +1,7 @@
 # Upstream specification
 
 `core-api.json` is a YAML-to-JSON conversion (no semantic changes) of
-https://github.com/unfoldedcircle/core-api/blob/50d5dcab89675557acb023eab293d1cbc738cd37/core-api/rest/UCR-core-openapi.yaml
+https://github.com/unfoldedcircle/core-api/blob/527c1809a50f29e590b3b8bea7fe3b1f5ed48ec5/core-api/rest/UCR-core-openapi.yaml
 
 Copyright Unfolded Circle and contributors. Specification licensed CC-BY-SA-4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
