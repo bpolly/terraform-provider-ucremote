@@ -1,11 +1,11 @@
 # Upstream specification
 
 `core-api.json` is a YAML-to-JSON conversion (no semantic changes) of
-https://github.com/unfoldedcircle/core-api/blob/527c1809a50f29e590b3b8bea7fe3b1f5ed48ec5/core-api/rest/UCR-core-openapi.yaml
+https://github.com/unfoldedcircle/core-api/blob/1c20d58516ff94c289c59bbe4ddfe6322d03fc3a/core-api/rest/UCR-core-openapi.yaml
 
 Copyright Unfolded Circle and contributors. Specification licensed CC-BY-SA-4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Specification version: 0.60.0. This is not the same version identifier as the device's public `api` field. Generated wire types are derived from this specification. Hardware compatibility must be checked separately.
+Specification version: 0.61.1. This is not the same version identifier as the device's public `api` field. Generated wire types are derived from this specification. Hardware compatibility must be checked separately.
 
 To update: `make update-spec` (latest spec commit) or `make update-spec REF=<sha>`. It fetches the YAML, converts it, updates the pinned commit and version above, and runs `make generate` and `make docs`.
