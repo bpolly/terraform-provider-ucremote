@@ -185,6 +185,24 @@ func (e CfgWebviewUpdateWebsiteData) Valid() bool {
 	}
 }
 
+// Defines values for ColorWheelLabelPosition.
+const (
+	ColorWheelLabelPositionBottom ColorWheelLabelPosition = "bottom"
+	ColorWheelLabelPositionTop    ColorWheelLabelPosition = "top"
+)
+
+// Valid indicates whether the value is a known member of the ColorWheelLabelPosition enum.
+func (e ColorWheelLabelPosition) Valid() bool {
+	switch e {
+	case ColorWheelLabelPositionBottom:
+		return true
+	case ColorWheelLabelPositionTop:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DeviceButtonGroup.
 const (
 	Keypad          DeviceButtonGroup = "keypad"
@@ -1202,6 +1220,24 @@ func (e SliderUpdateMode) Valid() bool {
 	}
 }
 
+// Defines values for ToggleLabelPosition.
+const (
+	ToggleLabelPositionLeft ToggleLabelPosition = "left"
+	ToggleLabelPositionTop  ToggleLabelPosition = "top"
+)
+
+// Valid indicates whether the value is a known member of the ToggleLabelPosition enum.
+func (e ToggleLabelPosition) Valid() bool {
+	switch e {
+	case ToggleLabelPositionLeft:
+		return true
+	case ToggleLabelPositionTop:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TurnOffUnusedEntities.
 const (
 	TurnOffUnusedEntitiesAlways         TurnOffUnusedEntities = "always"
@@ -1270,6 +1306,7 @@ func (e UiPageBackgroundScale) Valid() bool {
 
 // Defines values for UserInterfaceItemType.
 const (
+	UserInterfaceItemTypeColorWheel  UserInterfaceItemType = "color_wheel"
 	UserInterfaceItemTypeIcon        UserInterfaceItemType = "icon"
 	UserInterfaceItemTypeMediaPlayer UserInterfaceItemType = "media_player"
 	UserInterfaceItemTypeNumber      UserInterfaceItemType = "number"
@@ -1278,12 +1315,15 @@ const (
 	UserInterfaceItemTypeSensor      UserInterfaceItemType = "sensor"
 	UserInterfaceItemTypeSlider      UserInterfaceItemType = "slider"
 	UserInterfaceItemTypeText        UserInterfaceItemType = "text"
+	UserInterfaceItemTypeToggle      UserInterfaceItemType = "toggle"
 	UserInterfaceItemTypeWebview     UserInterfaceItemType = "webview"
 )
 
 // Valid indicates whether the value is a known member of the UserInterfaceItemType enum.
 func (e UserInterfaceItemType) Valid() bool {
 	switch e {
+	case UserInterfaceItemTypeColorWheel:
+		return true
 	case UserInterfaceItemTypeIcon:
 		return true
 	case UserInterfaceItemTypeMediaPlayer:
@@ -1299,6 +1339,8 @@ func (e UserInterfaceItemType) Valid() bool {
 	case UserInterfaceItemTypeSlider:
 		return true
 	case UserInterfaceItemTypeText:
+		return true
+	case UserInterfaceItemTypeToggle:
 		return true
 	case UserInterfaceItemTypeWebview:
 		return true
@@ -2250,13 +2292,12 @@ type Activity struct {
 		ReadyCheck *bool              `json:"ready_check,omitempty"`
 		Sequences  *ActivitySequences `json:"sequences,omitempty"`
 
-		// TouchSlider Remote 3 touch slider configuration. Assign the touch slider to a specific entity feature on a UI screen.
+		// TouchSlider Remote 3 touch slider configuration. A missing `touch_slider` means `enabled: true` without a
+		// `target`: the default slider feature is active on the activity screen.
 		//
-		// If no target is specified, the default slider feature is active, unless disabled with the `enabled` property.
-		//
-		// - `enabled: false`: disables the touch slider on the UI screen. Any `target` configuration is removed during update.
-		// - `enabled: true` and no `target`: the default slider feature is active on the UI screen.
-		// - `enabled: true` and `target`: the `target` entity feature is active on the UI screen.
+		// - Remote 3: the activity requests report the missing option as `{"enabled": true}`. The entity
+		//   requests return the activity as stored and can omit it, with the same meaning.
+		// - Remote Two has no touch slider: the option is returned as stored and is not used.
 		TouchSlider   *TouchSliderUiCfg      `json:"touch_slider,omitempty"`
 		UserInterface *ActivityUserInterface `json:"user_interface,omitempty"`
 
@@ -3484,6 +3525,14 @@ type CfgWebviewUpdateColorScheme string
 // CfgWebviewUpdateWebsiteData What happens with the website data when a web view is closed. See `CfgWebview`.
 type CfgWebviewUpdateWebsiteData string
 
+// ColorWheelLabelPosition Position of the label of a color wheel widget:
+// - `top`: the label is shown above the wheel.
+// - `bottom`: the label is shown below the wheel.
+//
+// A client must treat an unknown value like the default value, so that new values can be added later. The Remote
+// rejects unknown values.
+type ColorWheelLabelPosition string
+
 // CommandSequence Sequence of commands to execute. Each step is tagged by its `type` constant (`command` or
 // `delay`), which selects the step schema.
 type CommandSequence = []CommandSequence_Item
@@ -4120,7 +4169,8 @@ type EntityDeleteRequest struct {
 }
 
 // EntityFeatureTarget Reference to a numeric entity feature which can be read and set, for example `light.dim` or
-// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget.
+// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget. The toggle widget
+// uses the same properties with its toggle-capable features.
 //
 // See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md) for the
 // supported features and the default feature of each entity type.
@@ -6067,6 +6117,14 @@ type StaticButtonColor struct {
 	Zones *[]string `json:"zones,omitempty"`
 }
 
+// ToggleLabelPosition Position of the label of a toggle widget:
+// - `left`: the label is shown left of the switch.
+// - `top`: the label is shown above the switch. Always used for an item with a width of 1.
+//
+// A client must treat an unknown value like the default value, so that new values can be added later. The Remote
+// rejects unknown values.
+type ToggleLabelPosition string
+
 // TouchSliderUiCfg Remote 3 touch slider configuration. Assign the touch slider to a specific entity feature on a UI screen.
 //
 // If no target is specified, the default slider feature is active, unless disabled with the `enabled` property.
@@ -6080,7 +6138,8 @@ type TouchSliderUiCfg struct {
 	Enabled bool `json:"enabled"`
 
 	// Target Reference to a numeric entity feature which can be read and set, for example `light.dim` or
-	// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget.
+	// `media_player.volume`. Used by the Remote 3 touch slider and the slider user interface widget. The toggle widget
+	// uses the same properties with its toggle-capable features.
 	//
 	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md) for the
 	// supported features and the default feature of each entity type.
@@ -6165,12 +6224,35 @@ type UiPageBackgroundAlign string
 //     black.
 type UiPageBackgroundScale string
 
-// UserInterfaceItem A user interface item is either an icon, text, sensor value, select box, slider, number entity, web page of a web
-// view entity or media information from a media-player entity.
+// UserInterfaceItem A user interface item is either an icon, text, sensor value, select box, slider, toggle switch, color wheel,
+// number entity, web page of a web view entity or media information from a media-player entity.
 // - Icon and text items can be static or linked to a command specified in the `command` field.
 // - The command object can only be used for `icon` and `text` items.
+// - The `icon` field is used by `icon` items, and as optional label icon by `toggle` items.
 // - Default size is 1x1 if not specified.
 type UserInterfaceItem struct {
+	// ColorWheel Color wheel item configuration: the hue and saturation of a light with the `color` feature.
+	// The Remote shows the current color from the `hue` and `saturation` attributes of the light and sends the `on`
+	// command with the picked `hue` and `saturation`.
+	// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+	// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+	//
+	// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+	// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+	// - The `color_wheel` configuration is required (`items[{pos}].color_wheel`: `REQUIRED`).
+	// - The entity must be an included entity of the activity (`items[{pos}].color_wheel.entity_id`: `NOT_FOUND`).
+	// - The entity must be a light with the `color` feature (`items[{pos}].color_wheel.entity_id`: `INVALID`).
+	// - The item needs at least 2 x 2 grid fields (`items[{pos}].size`: `RANGE`, parameters `min_width` and
+	//   `min_height`).
+	// - Not supported in the user interface of a remote entity (`items[{pos}].type`: `NOT_SUPPORTED`).
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#color-wheel)
+	// for more information.
+	//
+	//
+	// Examples: {"entity_id":"hass.main.light.living_room","label_position":"top","update_mode":"on_release"}
+	ColorWheel *UserInterfaceItemColorWheel `json:"color_wheel,omitempty"`
+
 	// Command Entity command object. The `entity_id` only has to be specified if it's not already included as a parameter in the URL.
 	//
 	//
@@ -6190,6 +6272,16 @@ type UserInterfaceItem struct {
 
 	// Location Button placement in the grid with 0-based coordinates.
 	Location GridLocation `json:"location"`
+
+	// MediaPlayer Media player item settings. Only used for item type `media_player`, whose media-player entity is set in the
+	// item's `media_player_id`. Without this object, all settings have their default.
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#media-player)
+	// for more information.
+	//
+	//
+	// Examples: {"show_controls":false}
+	MediaPlayer *UserInterfaceItemMediaPlayer `json:"media_player,omitempty"`
 
 	// MediaPlayerId Unique UC Remote identifier over all entities and integrations.
 	MediaPlayerId *EntityId `json:"media_player_id,omitempty"`
@@ -6242,6 +6334,36 @@ type UserInterfaceItem struct {
 	Slider *UserInterfaceItemSlider `json:"slider,omitempty"`
 	Text   *string                  `json:"text,omitempty"`
 
+	// Toggle Toggle item configuration.
+	// The toggle reads the current state from the entity attribute of the referenced feature and sends the
+	// corresponding entity command when the user taps it: the toggle command if the entity supports it, otherwise the
+	// on or off command.
+	// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+	// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+	// The item's optional `icon` is shown left of the label.
+	//
+	// The `entity_id` and `feature` properties are the ones of an `EntityFeatureTarget`, with the toggle-capable
+	// features of the entity.
+	//
+	// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+	// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+	// - Activity: the `toggle` configuration is required (`items[{pos}].toggle`: `REQUIRED`), and its `entity_id`
+	//   (`items[{pos}].toggle.entity_id`: `REQUIRED`).
+	// - Activity: the entity must be an included entity of the activity (`items[{pos}].toggle.entity_id`:
+	//   `NOT_FOUND`).
+	// - The entity type must have a toggle-capable feature (`items[{pos}].toggle.entity_id`: `INVALID`), a specified
+	//   `feature` must be one of them, and the entity must have the entity features it requires
+	//   (`items[{pos}].toggle.feature`, or `items[{pos}].toggle.entity_id` for the default feature: `INVALID`).
+	// - Remote entity: `entity_id` is removed, `feature` must be `on_off` or omitted (`items[{pos}].toggle.feature`:
+	//   `INVALID`), and the remote entity must have the `on_off` feature (`items[{pos}].toggle`: `INVALID`).
+	//
+	// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#toggle) for
+	// the supported entity features.
+	//
+	//
+	// Examples: {"entity_id":"denon.avr.zone_2","feature":"mute","label_position":"left"}, {}
+	Toggle *UserInterfaceItemToggle `json:"toggle,omitempty"`
+
 	// Type Type of the user interface item:
 	// - `icon`: show an icon, either a UC icon or a custom icon. Field `icon` must contain the icon identifier.
 	// - `text`: show text only from field `text`.
@@ -6254,6 +6376,11 @@ type UserInterfaceItem struct {
 	// - `webview`: show the web page of a web view entity, specified in the `webview` configuration object.
 	//   The web view entity must be part of the included entities in the activity. At most one per activity, minimum
 	//   size 3 x 3. Not supported in the user interface of a remote entity.
+	// - `toggle`: show a switch bound to a two-state entity feature specified in the `toggle` configuration object.
+	//   In the user interface of a remote entity the switch is bound to the remote entity itself.
+	// - `color_wheel`: show a color wheel for the light specified in the `color_wheel` configuration object.
+	//   The light must be part of the included entities in the activity. Minimum size 2 x 2. Not supported in the user
+	//   interface of a remote entity.
 	Type UserInterfaceItemType `json:"type"`
 
 	// Webview Web view item configuration: shows the web page of a web view entity.
@@ -6273,6 +6400,59 @@ type UserInterfaceItem struct {
 	//
 	// Examples: {"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11"}, {"interactive":false,"webview_id":"uc_web.main.0f3b6f0e-6b8c-4a43-9d38-2b1e8a3f0c11","zoom":60}
 	Webview *UserInterfaceItemWebview `json:"webview,omitempty"`
+}
+
+// UserInterfaceItemColorWheel Color wheel item configuration: the hue and saturation of a light with the `color` feature.
+// The Remote shows the current color from the `hue` and `saturation` attributes of the light and sends the `on`
+// command with the picked `hue` and `saturation`.
+// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+//
+// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+//   - The `color_wheel` configuration is required (`items[{pos}].color_wheel`: `REQUIRED`).
+//   - The entity must be an included entity of the activity (`items[{pos}].color_wheel.entity_id`: `NOT_FOUND`).
+//   - The entity must be a light with the `color` feature (`items[{pos}].color_wheel.entity_id`: `INVALID`).
+//   - The item needs at least 2 x 2 grid fields (`items[{pos}].size`: `RANGE`, parameters `min_width` and
+//     `min_height`).
+//   - Not supported in the user interface of a remote entity (`items[{pos}].type`: `NOT_SUPPORTED`).
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#color-wheel)
+// for more information.
+//
+// Examples: {"entity_id":"hass.main.light.living_room","label_position":"top","update_mode":"on_release"}
+type UserInterfaceItemColorWheel struct {
+	// EntityId The light entity to control. It must be part of the included entities of the activity.
+	EntityId EntityId `json:"entity_id"`
+
+	// LabelPosition Position of the label of a color wheel widget:
+	// - `top`: the label is shown above the wheel.
+	// - `bottom`: the label is shown below the wheel.
+	//
+	// A client must treat an unknown value like the default value, so that new values can be added later. The Remote
+	// rejects unknown values.
+	LabelPosition *ColorWheelLabelPosition `json:"label_position,omitempty"`
+
+	// ShowName Show the entity name as widget label instead of the user interface item's `text` field.
+	ShowName *bool `json:"show_name,omitempty"`
+
+	// UpdateMode When the slider value is sent to the entity:
+	// - `on_release`: the value is sent once when the slider is released.
+	// - `live`: values are sent while moving the slider, throttled by the remote, and the final value on release.
+	UpdateMode *SliderUpdateMode `json:"update_mode,omitempty"`
+}
+
+// UserInterfaceItemMediaPlayer Media player item settings. Only used for item type `media_player`, whose media-player entity is set in the
+// item's `media_player_id`. Without this object, all settings have their default.
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#media-player)
+// for more information.
+//
+// Examples: {"show_controls":false}
+type UserInterfaceItemMediaPlayer struct {
+	// ShowControls Show the row of control buttons: shuffle, repeat, media browsing and source selection. A button is only shown
+	// if the media-player entity supports its feature.
+	ShowControls *bool `json:"show_controls,omitempty"`
 }
 
 // UserInterfaceItemNumber Number item configuration.
@@ -6401,6 +6581,55 @@ type UserInterfaceItemSlider struct {
 	UpdateMode *SliderUpdateMode `json:"update_mode,omitempty"`
 }
 
+// UserInterfaceItemToggle Toggle item configuration.
+// The toggle reads the current state from the entity attribute of the referenced feature and sends the
+// corresponding entity command when the user taps it: the toggle command if the entity supports it, otherwise the
+// on or off command.
+// If the user interface `text` field is set, it is used as a widget label, except if `show_name` is set to true.
+// If no widget label should be shown, omit the item's `text` field and set `show_name` to false.
+// The item's optional `icon` is shown left of the label.
+//
+// The `entity_id` and `feature` properties are the ones of an `EntityFeatureTarget`, with the toggle-capable
+// features of the entity.
+//
+// Rules, checked when a user interface page is created or updated. A violation is refused with error code `400`
+// and `code: VALIDATION_ERROR`, with the field and field error code in `errors`:
+//   - Activity: the `toggle` configuration is required (`items[{pos}].toggle`: `REQUIRED`), and its `entity_id`
+//     (`items[{pos}].toggle.entity_id`: `REQUIRED`).
+//   - Activity: the entity must be an included entity of the activity (`items[{pos}].toggle.entity_id`:
+//     `NOT_FOUND`).
+//   - The entity type must have a toggle-capable feature (`items[{pos}].toggle.entity_id`: `INVALID`), a specified
+//     `feature` must be one of them, and the entity must have the entity features it requires
+//     (`items[{pos}].toggle.feature`, or `items[{pos}].toggle.entity_id` for the default feature: `INVALID`).
+//   - Remote entity: `entity_id` is removed, `feature` must be `on_off` or omitted (`items[{pos}].toggle.feature`:
+//     `INVALID`), and the remote entity must have the `on_off` feature (`items[{pos}].toggle`: `INVALID`).
+//
+// See [user interface widgets](https://github.com/unfoldedcircle/core-api/blob/main/doc/ui-widgets.md#toggle) for
+// the supported entity features.
+//
+// Examples: {"entity_id":"denon.avr.zone_2","feature":"mute","label_position":"left"}, {}
+type UserInterfaceItemToggle struct {
+	// EntityId The entity to control. Required in an activity: the entity must be part of the included entities.
+	// Not used in the user interface of a remote entity, where the remote entity itself is controlled; the
+	// value is removed.
+	EntityId *EntityId `json:"entity_id,omitempty"`
+
+	// Feature The feature to control. One of the toggle-capable features of the entity.
+	// The default toggle feature of the entity type (`on_off`) is controlled if not specified.
+	Feature *string `json:"feature,omitempty"`
+
+	// LabelPosition Position of the label of a toggle widget:
+	// - `left`: the label is shown left of the switch.
+	// - `top`: the label is shown above the switch. Always used for an item with a width of 1.
+	//
+	// A client must treat an unknown value like the default value, so that new values can be added later. The Remote
+	// rejects unknown values.
+	LabelPosition *ToggleLabelPosition `json:"label_position,omitempty"`
+
+	// ShowName Show the entity name as widget label instead of the user interface item's `text` field.
+	ShowName *bool `json:"show_name,omitempty"`
+}
+
 // UserInterfaceItemType Type of the user interface item:
 //   - `icon`: show an icon, either a UC icon or a custom icon. Field `icon` must contain the icon identifier.
 //   - `text`: show text only from field `text`.
@@ -6413,6 +6642,11 @@ type UserInterfaceItemSlider struct {
 //   - `webview`: show the web page of a web view entity, specified in the `webview` configuration object.
 //     The web view entity must be part of the included entities in the activity. At most one per activity, minimum
 //     size 3 x 3. Not supported in the user interface of a remote entity.
+//   - `toggle`: show a switch bound to a two-state entity feature specified in the `toggle` configuration object.
+//     In the user interface of a remote entity the switch is bound to the remote entity itself.
+//   - `color_wheel`: show a color wheel for the light specified in the `color_wheel` configuration object.
+//     The light must be part of the included entities in the activity. Minimum size 2 x 2. Not supported in the user
+//     interface of a remote entity.
 type UserInterfaceItemType string
 
 // UserInterfaceItemWebview Web view item configuration: shows the web page of a web view entity.
