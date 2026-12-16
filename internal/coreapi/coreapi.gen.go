@@ -1382,6 +1382,7 @@ const (
 	WebviewButtonDPADRIGHT   WebviewButton = "DPAD_RIGHT"
 	WebviewButtonDPADUP      WebviewButton = "DPAD_UP"
 	WebviewButtonGREEN       WebviewButton = "GREEN"
+	WebviewButtonHOME        WebviewButton = "HOME"
 	WebviewButtonMENU        WebviewButton = "MENU"
 	WebviewButtonMUTE        WebviewButton = "MUTE"
 	WebviewButtonNEXT        WebviewButton = "NEXT"
@@ -1417,6 +1418,8 @@ func (e WebviewButton) Valid() bool {
 	case WebviewButtonDPADUP:
 		return true
 	case WebviewButtonGREEN:
+		return true
+	case WebviewButtonHOME:
 		return true
 	case WebviewButtonMENU:
 		return true
@@ -1475,6 +1478,7 @@ const (
 	WebviewButtonFunctionFocusNext        WebviewButtonFunction = "focus_next"
 	WebviewButtonFunctionFocusPrevious    WebviewButtonFunction = "focus_previous"
 	WebviewButtonFunctionForward          WebviewButtonFunction = "forward"
+	WebviewButtonFunctionHome             WebviewButtonFunction = "home"
 	WebviewButtonFunctionNone             WebviewButtonFunction = "none"
 	WebviewButtonFunctionPageDown         WebviewButtonFunction = "page_down"
 	WebviewButtonFunctionPageUp           WebviewButtonFunction = "page_up"
@@ -1505,6 +1509,8 @@ func (e WebviewButtonFunction) Valid() bool {
 	case WebviewButtonFunctionFocusPrevious:
 		return true
 	case WebviewButtonFunctionForward:
+		return true
+	case WebviewButtonFunctionHome:
 		return true
 	case WebviewButtonFunctionNone:
 		return true
@@ -1547,6 +1553,7 @@ const (
 	WebviewButtonKeyBackspace          WebviewButtonKey = "Backspace"
 	WebviewButtonKeyBrowserBack        WebviewButtonKey = "BrowserBack"
 	WebviewButtonKeyBrowserForward     WebviewButtonKey = "BrowserForward"
+	WebviewButtonKeyBrowserHome        WebviewButtonKey = "BrowserHome"
 	WebviewButtonKeyBrowserRefresh     WebviewButtonKey = "BrowserRefresh"
 	WebviewButtonKeyBrowserStop        WebviewButtonKey = "BrowserStop"
 	WebviewButtonKeyChannelDown        WebviewButtonKey = "ChannelDown"
@@ -1597,6 +1604,8 @@ func (e WebviewButtonKey) Valid() bool {
 	case WebviewButtonKeyBrowserBack:
 		return true
 	case WebviewButtonKeyBrowserForward:
+		return true
+	case WebviewButtonKeyBrowserHome:
 		return true
 	case WebviewButtonKeyBrowserRefresh:
 		return true
@@ -3443,12 +3452,14 @@ type CfgWebview struct {
 	// | `DPAD_UP`, `DPAD_DOWN`, `DPAD_LEFT`, `DPAD_RIGHT`    | key `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` |
 	// | `DPAD_MIDDLE`                                        | key `Enter`                                         |
 	// | `BACK`                                               | function `close`                                    |
+	// | `HOME`                                               | function `home`                                     |
 	// | `VOLUME_UP`, `VOLUME_DOWN`                           | function `zoom_in`, `zoom_out`                      |
 	// | `CHANNEL_UP`, `CHANNEL_DOWN`                         | function `page_up`, `page_down`                     |
 	// | `MENU`                                               | key `ContextMenu`                                   |
 	// | All other buttons                                    | `pass`                                              |
 	//
-	// `HOME`, `POWER` and `VOICE` have a fixed function and are not part of the settings, see `WebviewButton`.
+	// `POWER` and `VOICE` have a fixed function and are not part of the settings. A long press of `HOME` always
+	// closes the web view, whatever the action of `HOME`, see `WebviewButton`.
 	//
 	// A backup of another Remote model only restores the buttons of the Remote model, like the button mappings of
 	// activities: the buttons which the model doesn't have are removed.
@@ -3505,8 +3516,8 @@ type CfgWebviewUpdate struct {
 	// `CfgWebview`.
 	//
 	// Only the buttons of the Remote model can be changed. A button which the model doesn't have, e.g. `MENU` on a
-	// Remote Two, an unknown button or a button with a fixed function (`HOME`, `POWER`, `VOICE`) is refused with
-	// error code `400` (`VALIDATION_ERROR`) with the field `buttons.<button>` and the code `INVALID`.
+	// Remote Two, an unknown button, a button with a fixed function (`POWER`, `VOICE`) or `pass` for `HOME` is
+	// refused with error code `400` (`VALIDATION_ERROR`) with the field `buttons.<button>` and the code `INVALID`.
 	//
 	//
 	// Examples: {"VOLUME_DOWN":{"action":"pass"},"VOLUME_UP":{"action":"pass"}}, {"BACK":{"action":"function","function":"back_or_close"},"CHANNEL_UP":null}
@@ -6836,8 +6847,13 @@ type VoiceAssistants = []VoiceAssistant
 // button mapping of an activity. Not every Remote model has all buttons: `RED`, `GREEN`, `YELLOW` and `BLUE` are
 // only on the Remote Two, `RECORD`, `STOP` and `MENU` only on the Remote 3.
 //
-// The other buttons have a fixed function in the web view and can't be changed: `HOME` always closes the web view
-// and shows the home screen, `POWER` and `VOICE` keep their normal function.
+// `HOME` closes the web view and shows the home screen by default (function `home`). It can have another action,
+// e.g. the `BrowserHome` key for a page which handles HOME itself, but not `pass`. A long press of HOME always
+// closes the web view and shows the home screen, whatever the action of HOME, so a web view can always be left.
+// With another action than the `home` function, a short press of HOME acts when HOME is released: a key is pressed
+// and released then, and a held HOME doesn't repeat.
+//
+// `POWER` and `VOICE` have a fixed function in the web view and can't be changed: they keep their normal function.
 type WebviewButton string
 
 // WebviewButtonAction Action of a physical button in the fullscreen web view:
@@ -6871,6 +6887,8 @@ type WebviewButtonAction struct {
 	// - `reload`: reload the page.
 	// - `stop`: stop loading the page.
 	// - `close`: close the web view and return to the previous screen.
+	// - `home`: close the web view, together with the activity screen or other screen below it, and show the home
+	//   screen. The default action of HOME.
 	// - `toggle_navigation`: show or hide the navigation controls, see the `show_navigation` option. The change isn't
 	//   saved to the entity.
 	// - `focus_next`, `focus_previous`: move the focus to the next or the previous element of the page, like `Tab` and
@@ -6904,6 +6922,8 @@ type WebviewButtonActionAction string
 //   - `reload`: reload the page.
 //   - `stop`: stop loading the page.
 //   - `close`: close the web view and return to the previous screen.
+//   - `home`: close the web view, together with the activity screen or other screen below it, and show the home
+//     screen. The default action of HOME.
 //   - `toggle_navigation`: show or hide the navigation controls, see the `show_navigation` option. The change isn't
 //     saved to the entity.
 //   - `focus_next`, `focus_previous`: move the focus to the next or the previous element of the page, like `Tab` and
