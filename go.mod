@@ -3,14 +3,14 @@ module github.com/bpolly/terraform-provider-ucremote
 go 1.27.5
 
 require (
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-framework-jsontypes v0.2.0
 	github.com/hashicorp/terraform-plugin-framework-validators v0.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
-	github.com/oapi-codegen/runtime v1.9.1
-	github.com/zclconf/go-cty v1.20.0
+	github.com/oapi-codegen/runtime v1.10.0
+	github.com/zclconf/go-cty v1.20.1
 )
 
 require (
